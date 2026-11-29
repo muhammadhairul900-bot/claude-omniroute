@@ -48,7 +48,7 @@ def canvas_(title, sub=None):
     d.text((SZ / 2, 120), title, font=FT(108), fill=INK, anchor="mm")
     if sub:
         d.text((SZ / 2, 225), sub, font=FB(54), fill=ACC, anchor="mm")
-    d.text((SZ / 2, SZ - 60), "Little Bloom Studio  •  Instant PDF download", font=FB(38), fill=GREY, anchor="mm")
+    d.text((SZ / 2, SZ - 60), "Little Blooms by Legacy  •  Instant PDF download", font=FB(38), fill=GREY, anchor="mm")
     return im, d
 
 

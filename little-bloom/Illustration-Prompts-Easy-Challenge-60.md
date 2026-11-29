@@ -2,7 +2,7 @@
 
 ## Flowers Coloring Book Vol. 1 – Edition 2.0
 
-> Little Bloom Studio · Copy each prompt into your AI image tool (e.g. ChatGPT, Midjourney, Ideogram, Canva Magic Media).
+> Little Blooms by Legacy · Copy each prompt into your AI image tool (e.g. ChatGPT, Midjourney, Ideogram, Canva Magic Media).
 
 > Easy pages: **p. 35–64** · Challenge pages: **p. 65–94** · Same order as the Medium flower pages (p. 5–34).
 

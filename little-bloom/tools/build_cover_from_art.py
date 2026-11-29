@@ -49,7 +49,7 @@ d.text((W - 270, cy + 5), "FACTS +", font=F("Nunito-Black.ttf", 42), fill=(255, 
 d.text((W - 270, cy + 50), "GAMES", font=F("Nunito-Black.ttf", 42), fill=(255, 225, 110), anchor="mm")
 # centre text
 d.text((W / 2, cy - 48), "Colour  •  Learn  •  Explore", font=F("Fredoka-SemiBold.ttf", 96), fill=(25, 45, 140), anchor="mm")
-d.text((W / 2, cy + 62), "LITTLE BLOOM STUDIO", font=F("Nunito-Black.ttf", 70), fill=(200, 30, 40), anchor="mm")
+d.text((W / 2, cy + 62), "LITTLE BLOOMS BY LEGACY", font=F("Nunito-Black.ttf", 70), fill=(200, 30, 40), anchor="mm")
 
 img.save(os.path.join(L, "cover.png"), optimize=True)
 from reportlab.pdfgen import canvas

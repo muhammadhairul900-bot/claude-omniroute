@@ -33,7 +33,7 @@ def para(c, text, x, y, width, font="Body", size=11.5, lead=16):
 
 c = canvas.Canvas(OUT, pagesize=A4)
 c.setTitle("Flowers Coloring Book Vol. 1 – Front Pages")
-c.setAuthor("Little Bloom Studio")
+c.setAuthor("Little Blooms by Legacy")
 
 # ===== P2 This book belongs to
 c.setFont("Title", 38)
@@ -158,7 +158,7 @@ footer(c, 3)
 c.showPage()
 
 # ===== P4 About
-header(c, "Hello from Little Bloom Studio!", "Greetings from sunny Malaysia", "")
+header(c, "Hello from Little Blooms!", "by Legacy  •  Greetings from sunny Malaysia", "")
 y = H - 132
 txt = ("Our country is home to some of the most amazing flowers on Earth: the bright red hibiscus, "
        "the sweet-smelling jasmine, and even the giant Rafflesia, the biggest single flower in the world! "
@@ -214,7 +214,7 @@ y -= 70
 c.setFont("Body", 12)
 c.drawString(M, y, "With love from Malaysia,")
 c.setFont("Title", 17)
-c.drawString(M, y - 22, "Little Bloom Studio")
+c.drawString(M, y - 22, "Little Blooms by Legacy")
 c.setFont("Bold", 11)
 c.drawString(M, y - 40, "littlebloomsbylegacy.etsy.com")
 bee(c, W - M - 60, y - 15, 0.9)

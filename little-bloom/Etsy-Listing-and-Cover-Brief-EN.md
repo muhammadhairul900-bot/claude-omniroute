@@ -1,7 +1,7 @@
 # Etsy Listing + New Cover Brief
 ## Flowers Coloring Book Vol. 1 – Edition 2.0 (English)
 
-> Little Bloom Studio · Draft v1
+> Little Blooms by Legacy · Draft v1
 > Keywords come from Etsy search suggestions (via Firecrawl): "flower coloring pages", "kids coloring book printable pdf", "botanical coloring pages printable", "homeschool printables", "homeschool unit study".
 > ⚠️ The description below matches what the book contains **today** (50 pages). Add the Easy/Challenge lines only when those pages are really finished.
 
@@ -112,7 +112,7 @@ Teachers: a Classroom Licence is available. Send me a message!
 ━━━━━━━━━━━━━━━━━━━━
 Having trouble downloading or printing? Message me and I'll help you within 24 hours. 🌸
 
-Made with love in Malaysia by Little Bloom Studio.
+Made with love in Malaysia by Little Blooms by Legacy.
 ⭐ Tap "Add to favourites" to see our next books: Tropical Fruits and Rainforest Animals!
 ```
 
@@ -209,7 +209,7 @@ The current cover is colourful, but the black-and-white half of the hibiscus is 
 │                Activities]      │
 │                                 │
 │  ✿ orchid  ✿ frangipani ✿ lotus │  ← smaller coloured flowers
-│      LITTLE BLOOM STUDIO        │
+│      LITTLE BLOOMS BY LEGACY        │
 └─────────────────────────────────┘
 ```
 

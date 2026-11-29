@@ -34,7 +34,7 @@ for p in parts:
 out.insert_pdf(orig, from_page=1, to_page=1)
 toc.append([1, "Back Cover", out.page_count])
 out.set_toc(toc)
-out.set_metadata({"title": "Flowers Coloring Book Vol. 1 – Edition 2.0 (English)", "author": "Little Bloom Studio"})
+out.set_metadata({"title": "Flowers Coloring Book Vol. 1 – Edition 2.0 (English)", "author": "Little Blooms by Legacy"})
 name = "Flowers-Coloring-Book-Vol1-Edition2-EN-" + ("FULL.pdf" if with_levels else "COMBINED.pdf")
 dst = os.path.join(L, name)
 out.save(dst, garbage=4, deflate=True)

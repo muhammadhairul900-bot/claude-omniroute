@@ -282,7 +282,7 @@ d.text((2195, 2415), "FACTS +", font=F("Nunito-Black.ttf", 66), fill=(255, 255, 
 d.text((2195, 2487), "GAMES", font=F("Nunito-Black.ttf", 66), fill=(255, 230, 120), anchor="mm")
 # brand
 f = F("Nunito-Black.ttf", 76)
-txt = "LITTLE BLOOM STUDIO"
+txt = "LITTLE BLOOMS BY LEGACY"
 tw = d.textlength(txt, font=f)
 d.rounded_rectangle((W / 2 - tw / 2 - 70, 3330, W / 2 + tw / 2 + 70, 3465), radius=68, fill=(255, 248, 228), outline=(214, 160, 50), width=10)
 d.text((W / 2, 3398), txt, font=f, fill=(200, 30, 40), anchor="mm")

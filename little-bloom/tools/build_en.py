@@ -1,4 +1,4 @@
-"""Little Bloom Studio – Flowers Coloring Book Vol. 1, Edition 2.0
+"""Little Blooms by Legacy – Flowers Coloring Book Vol. 1, Edition 2.0
 English activity pages (95-107) + answer key (108). A4."""
 import math, random, sys, os
 from reportlab.lib.pagesizes import A4
@@ -158,7 +158,7 @@ def header(c, title, sub, ins, ins2=None):
 def footer(c, page):
     c.setFont("Body", 9)
     c.setFillColor(GREY)
-    c.drawCentredString(W / 2, 38, "Little Bloom Studio  •  Flowers Coloring Book Vol. 1  •  Edition 2.0")
+    c.drawCentredString(W / 2, 38, "Little Blooms by Legacy  •  Flowers Coloring Book Vol. 1  •  Edition 2.0")
     c.setFillColor(black)
     c.setFont("Bold", 11)
     c.drawCentredString(W / 2, 20, str(page))
@@ -369,7 +369,7 @@ FLOWERS = ["Hibiscus", "Jasmine", "Orchid", "Rose", "Sunflower", "Bougainvillea"
 
 c = canvas.Canvas(OUT, pagesize=A4)
 c.setTitle("Flowers Coloring Book Vol. 1 – Activity Pages")
-c.setAuthor("Little Bloom Studio")
+c.setAuthor("Little Blooms by Legacy")
 
 # ===== 95 Parts of a flower
 header(c, "Petal Detective", "Parts of a Flower",
@@ -769,7 +769,7 @@ for (x0, lab) in [(LW / 2 - 232, "Date"), (LW / 2 + 72, "Signed by (grown-up)")]
 bee(c, LW / 2 + 250, LH - 300, 0.65)
 c.setFont("Body", 8.5)
 c.setFillColor(GREY)
-c.drawCentredString(LW / 2, 44, "Little Bloom Studio  •  Flowers Coloring Book Vol. 1  •  105")
+c.drawCentredString(LW / 2, 44, "Little Blooms by Legacy  •  Flowers Coloring Book Vol. 1  •  105")
 c.setFillColor(black)
 c.showPage()
 c.setPageSize(A4)

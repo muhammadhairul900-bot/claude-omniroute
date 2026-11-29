@@ -17,7 +17,7 @@ def para(c, text, x, y, width, font="Body", size=11.5, lead=16, center=False):
 
 c = canvas.Canvas(OUT, pagesize=A4)
 c.setTitle("Flowers Coloring Book Vol. 1 – Page 109")
-c.setAuthor("Little Bloom Studio")
+c.setAuthor("Little Blooms by Legacy")
 header(c, "Thank You, Flower Explorer!", "You coloured, learned and explored. We're so proud of you!", "")
 y = H - 128
 y = para(c, "Every flower you coloured made your garden a little brighter. Keep looking for flowers wherever you go: "
@@ -49,7 +49,7 @@ c.setDash(5, 3)
 c.roundRect(M, y - bh, W - 2 * M, bh, 14)
 c.setDash()
 c.setFont("Title", 16)
-c.drawString(M + 18, y - 28, "Coming next from Little Bloom Studio")
+c.drawString(M + 18, y - 28, "Coming next from Little Blooms by Legacy")
 nxt = [("Vol. 2", "Tropical Fruits of Malaysia"), ("Vol. 3", "Rainforest Animals of Malaysia")]
 for i, (a, b) in enumerate(nxt):
     xx = M + 18 + i * ((W - 2 * M) / 2)
@@ -83,7 +83,7 @@ for s_ in srcs:
 y -= 6
 c.setFont("Body", 8.5)
 c.setFillColor(GREY)
-c.drawString(M, y, "© Little Bloom Studio. For personal and family use only. Please do not share or resell this file. Thank you!")
+c.drawString(M, y, "© Little Blooms by Legacy. For personal and family use only. Please do not share or resell this file. Thank you!")
 c.setFillColor(black)
 footer(c, 109)
 c.showPage()

@@ -1,7 +1,7 @@
 # Flowers Coloring Book Vol. 1 – Edition 2.0
 ## Text content (English, ready to copy into Canva)
 
-> Little Bloom Studio · Draft v2 (English edition for international buyers)
+> Little Blooms by Legacy · Draft v2 (English edition for international buyers)
 > Text in [square brackets] = fill in your own details.
 > ⚠️ = something to fix or decide before publishing.
 
@@ -64,9 +64,9 @@ Every flower you colour makes your garden brighter!
 
 ---
 
-## P. 4 — ABOUT LITTLE BLOOM STUDIO
+## P. 4 — ABOUT LITTLE BLOOMS BY LEGACY
 
-**Title:** Hello from Little Bloom Studio! 🌸
+**Title:** Hello from Little Blooms! 🌸 (subtitle: by Legacy · Greetings from sunny Malaysia)
 
 **Paragraph 1 – Why we made this book**
 Greetings from sunny Malaysia! Our country is home to some of the most amazing flowers on Earth: the bright red hibiscus, the sweet-smelling jasmine, and even the giant Rafflesia, the biggest single flower in the world. We made this book so children everywhere can **colour, learn about and fall in love** with tropical flowers, and maybe find a few of them close to home, too.
@@ -90,7 +90,7 @@ Questions, a file problem, or a flower you'd love to see in Volume 2? We'd love 
 💛 Share a photo of your little artist's work in your Etsy review – we love seeing them!
 
 With love from Malaysia,
-Little Bloom Studio
+Little Blooms by Legacy
 littlebloomsbylegacy.etsy.com 🌸
 
 ---
@@ -203,7 +203,7 @@ littlebloomsbylegacy.etsy.com 🌸
 💡 Each tiny flower has a long, thin tube like a needle, and one cluster can hold dozens of little flowers!
 🎨 red, orange, green
 
-**27. CROWN OF THORNS** · *Bunga Janda Kaya* · *Euphorbia milii*  ⚠️ check the local name
+**27. CROWN OF THORNS** · *Bunga Mahkota Duri* · *Euphorbia milii*  ✅ name checked ("Janda Kaya" refers to other plants)
 💡 The red parts are special leaves, not petals. The stem is covered in thorns and its white sap can sting your skin.
 🎨 red, green, brown
 
@@ -229,7 +229,7 @@ littlebloomsbylegacy.etsy.com 🌸
 
 # PRE-PRINT CHECKLIST
 - [ ] Check every fact against trusted botanical sources and list them on p. 109
-- [ ] Confirm the local name "Janda Kaya" and the Rafflesia Malay name
+- [x] Local names checked: Crown of Thorns = Bunga Mahkota Duri, Rafflesia = Bunga Pakma (see reports/)
 - [ ] Fix labels on p. 8 (Water Lily) and p. 26 (Ixora)
 - [ ] Change Queen of the Night example colour to white
 - [ ] Decide: keep or replace Lavender/Tulip/Daffodil (if replaced, update word search p. 97, crossword p. 98 and hunt list p. 104)

@@ -1,6 +1,6 @@
 # Etsy Listing Images – Text & Notes (10 images)
 
-> Little Bloom Studio · Flowers Coloring Book Vol. 1 – Edition 2.0
+> Little Blooms by Legacy · Flowers Coloring Book Vol. 1 – Edition 2.0
 > Draft images (2000 × 2000 px) are in `listing-images/`, built from the real book pages.
 > Text rules: the headline must be readable on a phone thumbnail, so keep it to **5 words or fewer**, and never promise anything the file doesn't include.
 > **Alt text** = paste into Etsy's "Add alt text" for each photo (helps accessibility and SEO).

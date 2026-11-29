@@ -92,7 +92,7 @@ def build(level):
     out = os.path.join(OUTDIR, f"Level-{'Easy-p35-64' if easy else 'Challenge-p65-94'}-EN.pdf")
     c = canvas.Canvas(out, pagesize=A4)
     c.setTitle(f"Flowers Coloring Book Vol. 1 – {'Easy' if easy else 'Challenge'} Level")
-    c.setAuthor("Little Bloom Studio")
+    c.setAuthor("Little Blooms by Legacy")
     found = 0
     for i, name in enumerate(NAMES, 1):
         page = first + i - 1
