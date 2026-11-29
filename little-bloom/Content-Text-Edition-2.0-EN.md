@@ -180,13 +180,13 @@ Little Bloom Studio 🌸
 💡 "Daisy" comes from "day's eye" because the flower opens in the day and closes at night.
 🎨 white, yellow, green
 
-**21. MOSS ROSE** · *Bunga Mawar Jepun* · *Portulaca grandiflora*  ⚠️ same family as no. 22
+**21. MOSS ROSE** · *Bunga Mawar Jepun* · *Portulaca grandiflora*  (same family as no. 22, but now drawn differently)
 💡 Its thick little leaves store water, so it survives hot sun and needs very little watering.
 🎨 magenta, orange, yellow, green
 
-**22. TEN O'CLOCK FLOWER** · *Bunga Pukul Sepuluh* · *Portulaca*  ⚠️ same family as no. 21
+**22. TEN O'CLOCK FLOWER** · *Bunga Pukul Sepuluh* · *Portulaca*  ✅ redrawn to look different from no. 21 (flat paddle leaves, sprawling stems, 10 o'clock sun)
 💡 It got its name because it opens at around 10 o'clock in the morning when the sun is bright, then closes in the afternoon. ⏰
-🎨 pink, yellow, green
+🎨 pink, orange, yellow, green
 
 **23. GOLDEN TRUMPET** · *Bunga Alamanda* · *Allamanda cathartica*
 💡 Its flowers are shaped like a trumpet. Its sap is poisonous, so look but never taste!

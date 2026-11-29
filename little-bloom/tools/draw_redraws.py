@@ -1,4 +1,4 @@
-"""Redraw Water Lily (f08) and Canna Lily (f24) in the same style as draw_new_flowers_v3.py.
+"""Redraw Water Lily (f08), Ten O'Clock Flower (f22) and Canna Lily (f24) in the same style as draw_new_flowers_v3.py.
 Writes crops/f08.png, crops/f24.png, insets/s_i08.png, s_i24.png, assets/colour_new_08.png, _24.png."""
 import math, os, random
 import numpy as np
@@ -150,13 +150,122 @@ def canna():
     return A
 
 
+# ------------------------------------------------------------ Ten O'Clock Flower
+def ten_oclock():
+    A = Art(2100, 2000)
+    PINK, PINK2, ORA, YEL, LEAF, STEMC, SOIL = (240, 90, 160), (225, 70, 140), (250, 140, 60), (255, 215, 60), (95, 175, 90), (190, 90, 90), (150, 105, 70)
+    SUN, SUN2 = (255, 210, 60), (255, 235, 150)
+
+    def paddle(x0, y0, ang, L, W, fill):
+        P = []
+        for i in range(80):
+            th = 2 * math.pi * i / 80
+            x = L * 0.6 + L * 0.42 * math.cos(th)
+            y = W * 0.5 * math.sin(th)
+            if x < L * 0.4:
+                y *= 0.3 + 0.7 * (x / (L * 0.4)) ** 1.3
+            P.append((x, y))
+        A.poly(rot(P, x0, y0, ang), fill, 12)
+        A.line(rot([(L * 0.2, 0), (L * 0.75, 0)], x0, y0, ang), 5)
+        A.line(rot([(L * 0.55, -W * 0.25), (L * 0.75, -W * 0.3)], x0, y0, ang), 4)
+
+    def flower(cx, cy, R, rot0, fill):
+        for k in range(5):
+            a = rot0 + k * 2 * math.pi / 5
+            P = []
+            for i in range(120):
+                th = 2 * math.pi * i / 120
+                rr = 1 - 0.10 * math.exp(-(math.atan2(math.sin(th), math.cos(th))) ** 2 / 0.015)  # notch at tip
+                x = R * 0.55 + R * 0.47 * rr * math.cos(th)
+                y = R * 0.46 * math.sin(th)
+                if x < R * 0.22:
+                    y *= 0.45 + 0.55 * x / (R * 0.22)
+                P.append((x, y))
+            A.poly(rot(P, cx, cy, a), fill)
+            for off in (-0.14, 0, 0.14):
+                A.line(rot([(R * 0.3, off * R * 0.4), (R * 0.68, off * R)], cx, cy, a), 5)
+        A.circle(cx, cy, R * 0.26, YEL, 10)
+        for k in range(14):
+            a = k * 2 * math.pi / 14
+            A.circle(cx + R * 0.19 * math.cos(a), cy + R * 0.19 * math.sin(a), R * 0.045, (255, 240, 150), 5)
+        st = []
+        for k in range(10):
+            r = R * (0.10 if k % 2 == 0 else 0.04)
+            a = -math.pi / 2 + k * math.pi / 5
+            st.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+        A.poly(st, (255, 160, 60), 6)
+
+    # smiling sun with a clock face at 10 o'clock
+    sx, sy, SR = 1780, 330, 190
+    for k in range(12):
+        a = k * 2 * math.pi / 12
+        A.poly(rot([(SR + 20, -26), (SR + 95, 0), (SR + 20, 26)], sx, sy, a), SUN)
+    A.circle(sx, sy, SR, SUN)
+    A.circle(sx, sy, SR * 0.78, SUN2, 8)
+    for k in range(12):
+        a = -math.pi / 2 + k * 2 * math.pi / 12
+        A.line([(sx + SR * 0.66 * math.cos(a), sy + SR * 0.66 * math.sin(a)), (sx + SR * 0.74 * math.cos(a), sy + SR * 0.74 * math.sin(a))], 6)
+    a10 = -math.pi / 2 - 2 * 2 * math.pi / 12          # hour hand at 10
+    A.line([(sx, sy), (sx + SR * 0.38 * math.cos(a10), sy + SR * 0.38 * math.sin(a10))], 12)
+    A.line([(sx, sy), (sx, sy - SR * 0.58)], 9)          # minute hand at 12
+    A.line([(sx, sy), (sx + 0.5, sy)], 26)
+    for k in (-1, 1):
+        A.line([(sx + k * 62, sy + 40), (sx + k * 62 + 0.5, sy + 40)], 30)
+    A.line(bez((sx - 45, sy + 92), (sx, sy + 125), (sx + 45, sy + 92), 14), 8)
+    for k in (-1, 1):
+        A.circle(sx + k * 100, sy + 95, 18, (255, 160, 150), 4)
+
+    # soil mound
+    mound = bez((150, 1900), (1050, 1640), (1950, 1900)) + [(1950, 1960), (150, 1960)]
+    A.poly(mound, SOIL)
+    for (x, y) in [(500, 1890), (760, 1840), (1300, 1850), (1580, 1890), (1050, 1810)]:
+        A.circle(x, y, 14, (175, 130, 95), 5)
+
+    # fleshy sprawling stems
+    base = (1050, 1780)
+    stems = [bez(base, (700, 1640), (380, 1500)), bez(base, (1400, 1620), (1720, 1480)),
+             bez(base, (900, 1400), (700, 1080)), bez(base, (1200, 1380), (1380, 1050)),
+             bez(base, (1060, 1400), (1050, 900)), bez(base, (650, 1720), (300, 1760)),
+             bez(base, (1450, 1730), (1820, 1760))]
+    for p in stems:
+        stem(A, p, 15, STEMC)
+    # paddle leaves along the stems
+    rnd = random.Random(5)
+    for p in stems:
+        for t in (0.25, 0.45, 0.65, 0.85):
+            i = int(t * (len(p) - 1))
+            x, y = p[i]
+            x2, y2 = p[min(i + 1, len(p) - 1)]
+            sa = math.atan2(y2 - y, x2 - x)
+            for s in (1, -1):
+                if rnd.random() < 0.8:
+                    paddle(x, y, sa + s * rnd.uniform(0.7, 1.1), rnd.uniform(130, 175), rnd.uniform(70, 90), LEAF)
+    # closed bud (it closes in the afternoon) and a twisted bud
+    def bud(x, y, ang):
+        A.poly(lens(x, y, x + 150 * math.cos(ang), y + 150 * math.sin(ang), 80, tip=1.3), PINK2, 12)
+        for t in (0.35, 0.65):
+            bx, by = x + 150 * t * math.cos(ang), y + 150 * t * math.sin(ang)
+            A.line(bez((bx - 32 * math.sin(ang), by + 32 * math.cos(ang)),
+                       (bx + 26 * math.cos(ang), by + 26 * math.sin(ang)),
+                       (bx + 32 * math.sin(ang), by - 32 * math.cos(ang)), 10), 6)
+    bud(300, 1760, -2.6)
+    bud(1820, 1760, -0.5)
+    # open flowers at the stem tips
+    flower(700, 1000, 250, 0.3, PINK)
+    flower(1390, 960, 250, -0.2, ORA)
+    flower(1050, 780, 290, 0.0, PINK)
+    flower(380, 1430, 190, 0.6, PINK)
+    flower(1730, 1410, 190, -0.4, PINK)
+    return A
+
+
 def trim(im):
     a = np.array(im.convert("L"))
     ys, xs = np.where(a < 240)
     return im.crop((xs.min() - 4, ys.min() - 4, xs.max() + 5, ys.max() + 5))
 
 
-for num, maker in ((8, water_lily), (24, canna)):
+for num, maker in ((8, water_lily), (22, ten_oclock), (24, canna)):
     art = maker()
     line = trim(art.render(False)).convert("L")
     a = np.array(line)

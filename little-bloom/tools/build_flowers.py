@@ -33,7 +33,7 @@ DATA = [
  ("Lily", "Bunga Lili", "Lilium", "Lilies have 6 petals. Lily pollen is very dangerous for cats, so keep lilies away from your kitty!", [PNK, WHT, YEL, GRN]),
  ("Daisy", "Bunga Daisy", "Bellis perennis", "“Daisy” comes from “day's eye” because the flower opens in the day and closes at night.", [WHT, YEL, GRN]),
  ("Moss Rose", "Bunga Mawar Jepun", "Portulaca grandiflora", "Its thick little leaves store water, so it survives hot sun and needs very little watering.", ["#D81B60", ORG, YEL, GRN]),
- ("Ten O'Clock Flower", "Bunga Pukul Sepuluh", "Portulaca", "It got its name because it opens at around 10 o'clock in the morning when the sun is bright, then closes in the afternoon.", [PNK, YEL, GRN]),
+ ("Ten O'Clock Flower", "Bunga Pukul Sepuluh", "Portulaca", "It got its name because it opens at around 10 o'clock in the morning when the sun is bright, then closes in the afternoon.", ["#F05AA0", ORG, YEL, GRN]),
  ("Golden Trumpet", "Bunga Alamanda", "Allamanda cathartica", "Its flowers are shaped like a trumpet. Its sap is poisonous, so look but never taste!", [YEL, "#FFB74D", GRN]),
  ("Canna Lily", "Bunga Tasbih", "Canna indica", "Its round, hard, black seeds were once used to make prayer beads. That's how it got its Malay name, which means “prayer bead flower”!", [RED, ORG, YEL, GRN]),
  ("Coleus", "Pokok Ati-ati", "Coleus scutellarioides", "Coleus is famous for its colourful leaves, not its flowers. Its real flowers are tiny and bluish-purple.", ["#D81B60", "#C0CA33", PUR]),
