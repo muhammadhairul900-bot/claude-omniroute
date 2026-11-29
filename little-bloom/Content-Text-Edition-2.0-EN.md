@@ -128,7 +128,7 @@ Little Bloom Studio 🌸
 💡 Frangipani comes from Central America and is the national flower of Laos. It smells sweetest at night.
 🎨 white, yellow, green
 
-**8. WATER LILY** · *Bunga Teratai* · *Nymphaea*  ⚠️ change label from "Lotus" to "Water Lily"
+**8. WATER LILY** · *Bunga Teratai* · *Nymphaea*  ✅ redrawn as a real water lily (notched floating pads)
 💡 Water lily leaves float flat on the water and have a little notch. It is the national flower of Bangladesh.
 🎨 pink, white, yellow, green, water blue
 
@@ -192,7 +192,7 @@ Little Bloom Studio 🌸
 💡 Its flowers are shaped like a trumpet. Its sap is poisonous, so look but never taste!
 🎨 yellow, light orange, green
 
-**24. CANNA LILY** · *Bunga Tasbih* · *Canna indica*  ⚠️ redraw
+**24. CANNA LILY** · *Bunga Tasbih* · *Canna indica*  ✅ redrawn (ruffled flowers, banana-like leaves, seed capsule)
 💡 Its round, hard, black seeds were once used to make prayer beads. That's how it got its Malay name, which means "prayer bead flower"!
 🎨 red, orange, yellow, green
 
