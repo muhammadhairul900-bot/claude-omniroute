@@ -50,8 +50,6 @@ US spelling "coloring" is used because most Etsy searches use it. The UK spellin
 ## 3. Description
 
 > Etsy shows roughly the first 160 characters in search snippets and on Google, so the first two lines must sell the book on their own.
->
-> ⚠️ The description mentions the **Rafflesia**. Only publish after the Rafflesia illustration (p. 32) has been added, because right now that page is an empty placeholder.
 
 ```
 🌺 Take your child on a colouring trip to the tropics! 30 real flowers from Malaysia, each with a fun "Did You Know?" fact, plus puzzles, a Flower Passport and a certificate.
