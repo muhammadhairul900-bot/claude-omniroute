@@ -196,12 +196,12 @@ c.drawString(M, y, "Say hello!")
 y = para(c, "Questions, a file problem, or a flower you'd love to see in Volume 2? We'd love to hear from you!",
          M, y - 20, W - 2 * M, size=11, lead=15)
 y -= 6
-for lab, ph in [("Email:", "[your email]"), ("Instagram / Pinterest:", "[your handle]"), ("Shop:", "[your Etsy shop link]")]:
+for lab, ph in [("Email:", "zairielegacy@gmail.com"), ("Etsy shop:", "littlebloomsbylegacy.etsy.com")]:
     c.setFont("Bold", 11)
     c.drawString(M + 10, y, lab)
     c.setFont("Body", 11)
-    c.setFillColor(GREY)
-    c.drawString(M + 150, y, ph)
+    c.setFillColor(HexColor("#333333"))
+    c.drawString(M + 100, y, ph)
     c.setFillColor(black)
     y -= 18
 y -= 8
@@ -209,14 +209,14 @@ c.setLineWidth(1.4)
 c.roundRect(M, y - 34, W - 2 * M, 40, 10)
 doodle_flower(c, M + 20, y - 14, 6)
 c.setFont("Bold", 11)
-c.drawString(M + 36, y - 18, "Share your little artist's work with #LittleBloomStudio – we might feature it!")
+c.drawString(M + 36, y - 18, "Share a photo of your little artist's work in your Etsy review – we love seeing them!")
 y -= 70
 c.setFont("Body", 12)
 c.drawString(M, y, "With love from Malaysia,")
 c.setFont("Title", 17)
-c.drawString(M, y - 22, "[Your name]")
+c.drawString(M, y - 22, "Little Bloom Studio")
 c.setFont("Bold", 11)
-c.drawString(M, y - 40, "Little Bloom Studio")
+c.drawString(M, y - 40, "littlebloomsbylegacy.etsy.com")
 bee(c, W - M - 60, y - 15, 0.9)
 footer(c, 4)
 c.showPage()

@@ -60,7 +60,7 @@ for i, (a, b) in enumerate(nxt):
     c.drawString(xx + 22, y - 74, b)
 c.setFont("Body", 9.5)
 c.setFillColor(GREY)
-c.drawString(M + 18, y - bh + 14, "Follow our shop on Etsy so you don't miss them:  [your Etsy shop link]")
+c.drawString(M + 18, y - bh + 14, "Follow our shop on Etsy so you don't miss them:  littlebloomsbylegacy.etsy.com")
 c.setFillColor(black)
 y -= bh + 34
 

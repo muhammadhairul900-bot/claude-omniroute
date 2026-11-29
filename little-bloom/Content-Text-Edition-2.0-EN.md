@@ -84,15 +84,14 @@ The illustrations in this book were created with the help of digital tools, then
 
 **Paragraph 4 – Say hello!**
 Questions, a file problem, or a flower you'd love to see in Volume 2? We'd love to hear from you!
-📧 [your email]
-📱 [Instagram / TikTok / Pinterest]
-🛒 [your Etsy shop link]
+📧 zairielegacy@gmail.com
+🛒 littlebloomsbylegacy.etsy.com
 
-💛 Share your little artist's work with **#LittleBloomStudio**. We might feature it!
+💛 Share a photo of your little artist's work in your Etsy review – we love seeing them!
 
 With love from Malaysia,
-[Your name]
-Little Bloom Studio 🌸
+Little Bloom Studio
+littlebloomsbylegacy.etsy.com 🌸
 
 ---
 
@@ -235,5 +234,5 @@ Little Bloom Studio 🌸
 - [ ] Change Queen of the Night example colour to white
 - [ ] Decide: keep or replace Lavender/Tulip/Daffodil (if replaced, update word search p. 97, crossword p. 98 and hunt list p. 104)
 - [ ] Only keep "Kid-tested" after real testing
-- [ ] Fill in contact details on p. 4
+- [x] Fill in contact details on p. 4 and shop link on p. 109
 - [ ] Make a US Letter version for American buyers
