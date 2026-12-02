@@ -1,0 +1,26 @@
+{
+  ".claude/skills/find-skills/SKILL.md": {
+    "mtime": 1796048502.717095,
+    "seen": 1796254755.5396214,
+    "ast_hash": "62b297abdee9aea84c577ab2e04e1974",
+    "semantic_hash": "62b297abdee9aea84c577ab2e04e1974"
+  },
+  "README.md": {
+    "mtime": 1795660189.6170504,
+    "seen": 1796254755.5396285,
+    "ast_hash": "54a375c8fe12ad3a826324a01bf12bb3",
+    "semantic_hash": "54a375c8fe12ad3a826324a01bf12bb3"
+  },
+  "books/Flowers-Coloring-Book-Vol1-Edition2-FIXED.pdf": {
+    "mtime": 1796053415.6066117,
+    "seen": 1796254755.5396318,
+    "ast_hash": "e0bd2183ecb2ae32045fd4daaa4ee19c",
+    "semantic_hash": "e0bd2183ecb2ae32045fd4daaa4ee19c"
+  },
+  "books/Flowers_Coloring_Book_Vol1_Edition3.0_FINAL.pdf": {
+    "mtime": 1796223487.043303,
+    "seen": 1796254755.5396335,
+    "ast_hash": "509c4bbfb89ed4287dc67d21b4acbb4b",
+    "semantic_hash": "509c4bbfb89ed4287dc67d21b4acbb4b"
+  }
+}
