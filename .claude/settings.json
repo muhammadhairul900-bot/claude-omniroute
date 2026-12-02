@@ -1,4 +1,10 @@
 {
+  "enabledMcpjsonServers": [
+    "granola",
+    "kondo",
+    "higgsfield",
+    "vibe-kanban"
+  ],
   "enabledPlugins": {
     "claude-seo@agricidaniel-claude-seo": true,
     "seo-cockpit@agricidaniel-claude-seo": true,
@@ -259,7 +265,21 @@
     "ship-mate@claude-code-workflows": true,
     "file-conversion@claude-code-workflows": true,
     "skill-forge-essentials@claude-code-workflows": true,
-    "pptx-deck-creation@claude-code-workflows": true
+    "pptx-deck-creation@claude-code-workflows": true,
+    "slack@claude-plugins-official": true,
+    "notion@claude-plugins-official": true,
+    "zapier@claude-plugins-official": true,
+    "github@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true,
+    "firecrawl@claude-plugins-official": true,
+    "perplexity@perplexity-mcp-server": true,
+    "andrej-karpathy-skills@karpathy-skills": true,
+    "claude-mem@thedotmack": true,
+    "oh-my-claudecode@omc": true,
+    "context7@context7-marketplace": true,
+    "repomix-mcp@repomix": true,
+    "repomix-commands@repomix": true,
+    "repomix-explorer@repomix": true
   },
   "extraKnownMarketplaces": {
     "agricidaniel-claude-seo": {
@@ -332,6 +352,48 @@
       "source": {
         "source": "github",
         "repo": "wshobson/agents"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "karpathy-skills": {
+      "source": {
+        "source": "github",
+        "repo": "forrestchang/andrej-karpathy-skills"
+      }
+    },
+    "thedotmack": {
+      "source": {
+        "source": "github",
+        "repo": "thedotmack/claude-mem"
+      }
+    },
+    "omc": {
+      "source": {
+        "source": "github",
+        "repo": "Yeachan-Heo/oh-my-claudecode"
+      }
+    },
+    "context7-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "upstash/context7"
+      }
+    },
+    "repomix": {
+      "source": {
+        "source": "github",
+        "repo": "yamadashy/repomix"
+      }
+    },
+    "perplexity-mcp-server": {
+      "source": {
+        "source": "github",
+        "repo": "perplexityai/modelcontextprotocol"
       }
     }
   }

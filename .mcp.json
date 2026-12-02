@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "granola": {
+      "type": "http",
+      "url": "https://mcp.granola.ai/mcp"
+    },
+    "kondo": {
+      "type": "http",
+      "url": "https://relay.trykondo.com/mcp"
+    },
+    "higgsfield": {
+      "type": "http",
+      "url": "https://mcp.higgsfield.ai/mcp"
+    },
+    "vibe-kanban": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "vibe-kanban@latest",
+        "--mcp"
+      ]
+    }
+  }
+}
