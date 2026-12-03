@@ -154,3 +154,4 @@
 ## Changelog
 - v1.1 (2026-12-03) — Book fact-checked; footer edition, Heliconia, Ten O'Clock, Moss Rose and Flame Lily corrections applied.
 - v1 (2026-12-03) — Initial context, drafted from the book and a 16-listing competitor scan.
+- v1.2 (2026-12-03) — Front cover now says Ages 6–8 and "30 Beautiful Flowers of Malaysia & the World" (8 of the 30 flowers are not tropical). Back cover no longer says "tropical". Easy/Challenge editions marked "coming soon". PDF reduced to 17 MB (Etsy limit 20 MB). Listing photos and copy in `marketing/etsy_listing/`; test plan in `marketing/AB_TEST_LOG.md`.
