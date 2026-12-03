@@ -149,7 +149,8 @@
 | 2026-12-03 | Buyers explicitly reward "not AI-looking" art | TimelessColoring reviews | Visuals, copy | Weak signal (1 review) |
 
 ## Known issues to fix
-- Page footers in the Edition 3.0 file still say "Edition 2.0". This is a trust detail; fix before listing as 3.0.
+- ~~Page footers said "Edition 2.0".~~ Fixed 2026-12-03, together with three fact corrections (see `books/FACT_CHECK_Edition3.0.md`).
 
 ## Changelog
+- v1.1 (2026-12-03) — Book fact-checked; footer edition, Heliconia, Ten O'Clock, Moss Rose and Flame Lily corrections applied.
 - v1 (2026-12-03) — Initial context, drafted from the book and a 16-listing competitor scan.

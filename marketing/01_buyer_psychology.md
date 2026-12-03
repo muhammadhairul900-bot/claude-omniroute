@@ -68,7 +68,7 @@ Pembeli **bukan** kanak-kanak. Pembeli ialah ibu bapa, guru atau homeschooler. M
 
 ## 7. Penemuan yang perlu tindakan segera
 
-1. **Kaki halaman fail Edition 3.0 masih tertulis "Edition 2.0".** Ini butiran kepercayaan; betulkan sebelum produk dijual sebagai 3.0.
+1. ~~Kaki halaman fail Edition 3.0 masih tertulis "Edition 2.0".~~ **Sudah dibetulkan 2026-12-03** (lihat `books/FACT_CHECK_Edition3.0.md`).
 2. **Harga:** data menunjukkan buku berasaskan fakta bertahan pada **$6** tanpa diskaun. Buku ini mempunyai lebih banyak kandungan, jadi julat **$6.50–$8.50** wajar diuji dalam Fasa 4.
 3. **Peluang produk:** versi **A5 / 2-per-page** dan **Classroom Licence**.
 
