@@ -25,19 +25,19 @@ Etsy has no built-in A/B testing, and a new shop does not get enough views for s
 | # | Weeks | What changes | Version A | Version B | Primary metric |
 |---|---|---|---|---|---|
 | 1 | 1–2 | First photo | `01_cover.jpg` (cover + benefits) | (baseline period) | Click rate |
-| 2 | 3–4 | First photo | (keep 01 as photo 2) | `02_mockup.jpg` as photo 1 | Click rate |
+| 2 | 3–4 | First photo | (keep 01 as photo 2) | `02_before_after.jpg` as photo 1 | Click rate |
 | 3 | 5–6 | Title (keep the winning photo) | Current title | `Malaysian Flowers Coloring Pages for Kids, 30 Real Flowers Printable with Facts & Activities, Homeschool Botany, Ages 6-8` | Click rate |
 | 4 | 7–8 | Title | Winner of test 3 | (baseline confirmation) | Click rate |
 | 5 | After 20 sales | Price | USD 5.99 | USD 6.99 | Conversion rate **and** revenue per visit |
 
-**Hypothesis for test 2:** Because shoppers scroll quickly through search results, we believe a photo of real printed pages with pencils will raise the click rate compared with the plain cover, for people searching "flower coloring pages for kids". We'll know this is true if visits ÷ views is at least 30% higher over 14 days, with at least 500 views per period.
+**Hypothesis for test 2:** Because shoppers scroll quickly through search results, we believe a before/after photo (blank page next to the same page coloured in) will raise the click rate compared with the cover photo, for people searching "flower coloring pages for kids". We'll know this is true if visits ÷ views is at least 30% higher over 14 days, with at least 500 views per period.
 
 ## Log
 
 | Start date | End date | Test # | Version live | Views | Visits | Click rate | Orders | Conversion | Favourites | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | | | 1 | A: 01_cover first | | | | | | | Listing published |
-| | | 2 | B: 02_mockup first | | | | | | | |
+| | | 2 | B: 02_before_after first | | | | | | | |
 | | | 3 | | | | | | | | |
 | | | 4 | | | | | | | | |
 | | | 5 | | | | | | | | |

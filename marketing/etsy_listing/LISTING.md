@@ -8,7 +8,7 @@ Ready to copy and paste into Etsy. Prepared 2026-12-03.
 |---|---|
 | Digital file (1 of 1) | `books/Flowers_Coloring_Book_Vol1_Edition3.0_FINAL.pdf` (17 MB, under Etsy's 20 MB limit) |
 | Photo 1 (thumbnail) | `01_cover.jpg` |
-| Photo 2 | `02_mockup.jpg` |
+| Photo 2 | `02_before_after.jpg` |
 | Photo 3 | `03_whats_inside.jpg` |
 | Photo 4 | `04_flower_page.jpg` |
 | Photo 5 | `05_activities.jpg` |
@@ -91,13 +91,13 @@ Little Blooms by Legacy 🌸
 
 ## Photo alt text (for each image in Etsy)
 
-1. Front cover of the Flowers Coloring Book with tropical flowers, a butterfly and the text Ages 6–8.
-2. Printed flower colouring pages fanned on a table with coloured pencils.
+1. Front cover of the Flowers Coloring Book next to the headline Colour & Learn 30 Real Flowers, with a 50 pages badge.
+2. Sacred Lotus page shown blank and then fully coloured in, with an arrow between them.
 3. Grid of pages inside the book: flower pages, word search, crossword, passport and certificate.
 4. Hibiscus colouring page with labels for the fact box, real colours and name tracing.
 5. Activity pages: word search, crossword, matching and Rainbow Garden.
 6. Flower Passport, Flower Hunt Mission and Flower Expert Certificate pages.
-7. List of the 30 flowers in the book.
+7. Coloured pictures of all 30 flowers in the book with their names.
 8. Four steps: buy, download, print and colour.
 
 ## Before you publish
