@@ -12,8 +12,8 @@ The script fetches each source at the commit listed below and copies files only.
 
 | Source | Stars / licence | Commit | Skills |
 |---|---|---|---|
-| mattpocock/skills | 338k, MIT | fe3b143 | grill-me, grill-with-docs, to-spec, to-tickets, handoff, teach, to-questionnaire, wait-what |
-| obra/superpowers | 331k, MIT | 22f0b46 | brainstorming, writing-plans |
+| mattpocock/skills | 338k, MIT | fe3b143 | grill-me, grill-with-docs, to-spec, to-tickets, handoff, teach, to-questionnaire, wait-what, setup-matt-pocock-skills (dependency) |
+| obra/superpowers | 331k, MIT | 22f0b46 | brainstorming, writing-plans, executing-plans, subagent-driven-development, using-git-worktrees (dependencies of writing-plans) |
 | blader/humanizer | 76k, MIT | a32f244 | humanizer |
 | daymade/claude-code-skills | 1.5k, MIT | f3afb2b | fact-checker |
 | nidhinjs/prompt-master | 16.5k, MIT | 49b3a72 | prompt-master |
@@ -24,7 +24,7 @@ The script fetches each source at the commit listed below and copies files only.
 
 ### Slash-command-only skills
 
-The 8 mattpocock skills set `disable-model-invocation: true`. They run only when you type them, for example `/grill-me` or `/handoff`.
+The mattpocock skills set `disable-model-invocation: true`. They run only when you type them, for example `/grill-me` or `/handoff`. Run `/setup-matt-pocock-skills` once before `/to-spec` or `/to-tickets`.
 
 ### Overlap with built-in skills
 

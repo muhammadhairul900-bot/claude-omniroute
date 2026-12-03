@@ -19,9 +19,10 @@ fetch() { # owner/repo sha
 M=$(fetch mattpocock/skills fe3b143d813e0d9f0b22531e4e4c5f239745d643)
 for n in grill-me handoff teach to-questionnaire wait-what; do cp -r "$M/skills/productivity/$n" "$DEST/"; done
 for n in grill-with-docs to-spec to-tickets; do cp -r "$M/skills/engineering/$n" "$DEST/"; done
+cp -r "$M/skills/engineering/setup-matt-pocock-skills" "$DEST/"  # needed by to-spec / to-tickets
 
 O=$(fetch obra/superpowers 22f0b463e7a5e579904dd6211a520321035526f7)
-for n in brainstorming writing-plans; do cp -r "$O/skills/$n" "$DEST/"; done
+for n in brainstorming writing-plans executing-plans subagent-driven-development using-git-worktrees; do cp -r "$O/skills/$n" "$DEST/"; done
 
 H=$(fetch blader/humanizer a32f24407364c74c812b43c15926d638bee1e072)
 mkdir -p "$DEST/humanizer"; cp "$H/SKILL.md" "$H/LICENSE" "$DEST/humanizer/"
