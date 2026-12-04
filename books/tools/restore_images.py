@@ -6,7 +6,8 @@ B='/home/user/claude-omniroute/books/'
 SRC=B+'Flowers_Coloring_Book_Vol1_Edition3.0_FINAL.pdf'
 ed2=fitz.open(B+'Flowers-Coloring-Book-Vol1-Edition2-FIXED.pdf')
 # Cleaned copies of the Edition 2 art (tools/art/): vein lines that ran past the sunflower leaf
-# outlines removed (art_clean.py), and the cut in the orchid's right leaf outline joined (art_orchid_fix.py).
+# outlines removed (art_clean.py), the cut in the orchid's right leaf outline joined (art_orchid_fix.py),
+# and the orchid's top petal tip, cut off by the image edge, closed (art_orchid_tip.py, +80 px on top).
 SUN=open(B+'tools/art/sunflower.png','rb').read(); ORC=open(B+'tools/art/orchid.png','rb').read()
 d=fitz.open(SRC)
 def ph(page):  # placeholder rects on this page
@@ -20,6 +21,8 @@ plan={45:[ORC],47:[SUN],49:[SUN,ORC]}   # p49: sunflower left, orchid right (as 
 for n,imgs in plan.items():
     rs=ph(d[n-1]); assert len(rs)==len(imgs),(n,rs)
     for r,img in zip(rs,imgs):
+        if img is ORC:   # orchid art has 80 extra rows on top (closed petal tip); grow the box up so the flower keeps its size and spot
+            r=fitz.Rect(r.x0, r.y0-r.height*80/3468, r.x1, r.y1)
         d[n-1].insert_image(r,stream=img,keep_proportion=True); print(n,r)
 tmp=SRC+".tmp"; d.save(tmp,garbage=3,deflate=True,deflate_images=False); d.close(); shutil.move(tmp,SRC)
 us=B+'US-Letter/Little-Blooms-Flowers-Coloring-Book-US-Letter.pdf'
