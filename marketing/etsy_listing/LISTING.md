@@ -40,7 +40,7 @@ flower coloring book, kids coloring pages, printable coloring, flower coloring p
 - **What is it:** A finished product
 - **When was it made:** 2020–2026
 - **Materials:** Digital PDF, printable, US Letter, A4
-- **Price:** **USD 3.99 launch price** (goal: first reviews). Raise to **USD 5.99** after 10 sales or 5 reviews, whichever comes first. Use a plain price change, not an Etsy sale, so the listing never shows a permanent discount. Fact-based educational books on Etsy sit at $6 without discounts; generic packs sit at $1.30–$4. Test USD 6.99 only after 20 sales at 5.99 (see `marketing/AB_TEST_LOG.md`).
+- **Price:** **USD 4.99 launch price** (goal: first reviews). Raise to **USD 5.99** after 10 sales or 5 reviews, whichever comes first. Use a plain price change, not an Etsy sale, so the listing never shows a permanent discount. Fact-based educational books on Etsy sit at $6 without discounts; generic packs sit at $1.30–$4. Test USD 6.99 only after 20 sales at 5.99 (see `marketing/AB_TEST_LOG.md`).
 
 ## Description
 
