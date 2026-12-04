@@ -311,11 +311,11 @@ def img02():
     frame(c, 'BEFORE & AFTER', 2)
     headline(c, 330, 'Watch every page', 'come to life', size=104)
     ph = 1200
-    before = page(33, ph)
+    before = page(12, ph)
     after = before.copy()
-    col = Image.open(S + '/color/lotus_full.png').convert('RGB')
+    col = Image.open(S + '/color/heli_full.png').convert('RGB')
     sc = after.height / 792
-    r = (113.5, 134.1, 498.3, 513.2)
+    r = (102.57, 144.29, 509.43, 502.82)
     bw, bh = round((r[2] - r[0]) * sc), round((r[3] - r[1]) * sc)
     col.thumbnail((bw, bh), Image.LANCZOS)
     after.paste(col, (round(r[0] * sc) + (bw - col.width) // 2, round(r[1] * sc) + (bh - col.height) // 2))
@@ -326,8 +326,8 @@ def img02():
     arrow(c, xl + pw + 90, y + 560, xr - 90, y + 560, GOLD, 9, bend=-150)
     c.text((xl + pw / 2, y + ph + 95), 'Before', ITAL, 70, MUTED, 'ms')
     c.text((xr + pw / 2, y + ph + 95), 'After', ITAL, 70, ROSE, 'ms')
-    c.text((W // 2, 1250), 'Sacred Lotus', SERIF, 62, GREEN, 'ms')
-    c.text((W // 2, 1320), 'page 33', SANS_M, 42, MUTED, 'ms')
+    c.text((W // 2, 1250), 'Heliconia', SERIF, 62, GREEN, 'ms')
+    c.text((W // 2, 1320), 'page 12', SANS_M, 42, MUTED, 'ms')
     c.text((W // 2, H - 185), 'Colour sample shown. Children choose their own colours.', SANS_M, 38, MUTED, 'ms')
     return c.save('02_before_after.jpg')
 

@@ -92,7 +92,7 @@ Little Blooms by Legacy 🌸
 ## Photo alt text (for each image in Etsy)
 
 1. Front cover of the Flowers Coloring Book on a pink arch, next to the headline Colour & Learn 30 Real Flowers, with 50-page printable PDF and ages 6–8 badges.
-2. Sacred Lotus page shown blank and then coloured in, joined by a curved gold arrow.
+2. Heliconia page shown blank and then coloured in red, yellow and green, joined by a curved gold arrow.
 3. Three cards with big numbers: 30 real flowers, 6 activities and 3 puzzles.
 4. Open book showing the Hibiscus and Torch Ginger pages with fun facts, real colours and name tracing.
 5. Six activity pages: two word searches, a crossword, Petal Detective, Who's Who in the Garden and Rainbow Garden.
