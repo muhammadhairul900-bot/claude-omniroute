@@ -29,7 +29,7 @@ Printable Flower Coloring Book for Kids: 30 Real Blooms of Malaysia & the World,
 ## Tags (13, each 20 characters or fewer)
 
 ```
-flower coloring book, kids coloring pages, printable coloring, flower coloring page, homeschool science, nature study kids, malaysian flowers, botany for kids, screen free activity, kids activity book, parts of a flower, flower worksheet, spring coloring page
+flower coloring book, kids coloring pages, printable coloring, homeschool printable, nature study kids, botany for kids, parts of a flower, malaysian flowers, tropical flowers, flower facts kids, screen free activity, rainy day activity, first grade activity
 ```
 
 ## Category and attributes
