@@ -121,6 +121,8 @@ class Canvas:
     def save(self, name):
         out = self.im.resize((W, H), Image.LANCZOS)
         out.save(OUT + name, quality=93, subsampling=0)
+        import os; os.makedirs(OUT + 'png', exist_ok=True)
+        out.save(OUT + 'png/' + name.replace('.jpg', '.png'), optimize=True)
         return out
 
 
