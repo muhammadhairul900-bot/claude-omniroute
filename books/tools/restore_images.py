@@ -5,7 +5,9 @@ import fitz, sys, shutil
 B='/home/user/claude-omniroute/books/'
 SRC=B+'Flowers_Coloring_Book_Vol1_Edition3.0_FINAL.pdf'
 ed2=fitz.open(B+'Flowers-Coloring-Book-Vol1-Edition2-FIXED.pdf')
-SUN=fitz.Pixmap(ed2,195).tobytes('png'); ORC=fitz.Pixmap(ed2,192).tobytes('png')
+# Cleaned copies of the Edition 2 art (tools/art/): vein lines that ran past the sunflower leaf
+# outlines removed (art_clean.py), and the cut in the orchid's right leaf outline joined (art_orchid_fix.py).
+SUN=open(B+'tools/art/sunflower.png','rb').read(); ORC=open(B+'tools/art/orchid.png','rb').read()
 d=fitz.open(SRC)
 def ph(page):  # placeholder rects on this page
     out=[]
