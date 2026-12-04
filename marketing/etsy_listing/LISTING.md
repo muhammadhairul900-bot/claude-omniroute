@@ -97,8 +97,8 @@ Little Blooms by Legacy 🌸
 4. Open book showing the Hibiscus and Torch Ginger pages with fun facts, real colours and name tracing.
 5. Six activity pages: two word searches, a crossword, Petal Detective, Who's Who in the Garden and Rainbow Garden.
 6. Six learning benefits with icons: nature, early writing, two languages, creativity, curiosity outdoors and reward.
-7. Product details: printable PDF, 50 pages, US Letter and A4, contents, language, ages 6–8 and file size.
-8. Three steps (download, print, colour) and badges: Instant Digital Download, Printable PDF, Creative Learning Activity, Fun Educational Experience.
+7. Product details: printable PDF, 50 pages including covers, 30 flower pages, 6 activities and 3 puzzles, bonus pages, US Letter or A4 paper, English with Malay and scientific names, ages 6–8, 17 MB.
+8. Three steps (download from Etsy Purchases, print at 100% on A4 or US Letter, colour) and badges: Instant Digital Download, Printable PDF, Creative Learning Activity, Fun Educational Experience.
 
 Earlier versions of photos 4–8 are kept in `previous_v2/` for comparison; delete them when no longer needed.
 

@@ -330,7 +330,7 @@ def img02():
     c.text((xr + pw / 2, y + ph + 95), 'After', ITAL, 70, ROSE, 'ms')
     c.text((W // 2, 1250), 'Heliconia', SERIF, 62, GREEN, 'ms')
     c.text((W // 2, 1320), 'page 12', SANS_M, 42, MUTED, 'ms')
-    c.text((W // 2, H - 185), 'Colour sample shown. Children choose their own colours.', SANS_M, 38, MUTED, 'ms')
+    c.text((W // 2, H - 185), 'Colour sample shown. Children choose their own colours.', SANS_M, 46, MUTED, 'ms')
     return c.save('02_before_after.jpg')
 
 
@@ -351,8 +351,8 @@ def img03():
         c.text((x + 410, 1160), num, SERIF_B, 300, fg, 'ms')
         c.text((x + 410, 1290), t, SERIF, 92, GREEN, 'ms')
         c.line([(x + 330, 1350), (x + 490, 1350)], GOLD, 4)
-        c.text((x + 410, 1450), l1, SANS_M, 44, INK, 'ms')
-        c.text((x + 410, 1515), l2, SANS_M, 44, INK, 'ms')
+        c.text((x + 410, 1450), l1, SANS_M, 50, INK, 'ms')
+        c.text((x + 410, 1520), l2, SANS_M, 50, INK, 'ms')
     c.text((W // 2, 1840), 'Plus: Flower Passport  •  Expert Certificate  •  Bookmarks  •  Postcards  •  Answer key', SANS, 46, MUTED, 'ms')
     return c.save('03_whats_inside.jpg')
 
@@ -421,8 +421,21 @@ def img05():
         c.paste(pg, x + (cw - pgw) / 2, y + 36, blur=14, off=(0, 10), alpha=50)
         ty = y + 36 + 530 + 90
         c.fit((x + cw / 2, ty), t, SERIF, 56, GREEN, cw - 60, 'ms')
-        c.text((x + cw / 2, ty + 60), sub, SANS_M, 40, MUTED, 'ms')
+        c.text((x + cw / 2, ty + 62), sub, SANS_M, 46, MUTED, 'ms')
     return c.save('05_puzzles_activities.jpg')
+
+
+# =================================================================== helpers
+def wrap(c, s, font, size, maxw):
+    words, lines, cur = s.split(), [], ''
+    for w_ in words:
+        t = (cur + ' ' + w_).strip()
+        if c.width(t, font, size) <= maxw or not cur:
+            cur = t
+        else:
+            lines.append(cur); cur = w_
+    lines.append(cur)
+    return lines
 
 
 # =================================================================== 06 EDUCATIONAL BENEFITS
@@ -431,23 +444,23 @@ def img06():
     c.blob((-500, 1500, 700, 2700), BLUSH, 255)
     c.blob((2400, 1600, 3500, 2700), LAV, 255)
     frame(c, 'WHY PARENTS LOVE IT', 6)
-    headline(c, 310, 'More than colouring', None, size=116)
-    c.text((W // 2, 400), 'Gentle learning built into every page', ITAL, 60, ROSE, 'ms')
-    items = [('leaf', 'Discover nature', 'Fact-checked facts about', '30 real flowers', SAGE, GREEN),
-             ('pencil', 'Early writing', 'Trace each flower’s name', 'on its page', BLUSH, ROSE),
-             ('bubble', 'Two languages', 'English names plus Malay', '& scientific names', LAV, (112, 86, 160)),
-             ('palette', 'Creativity', 'Real-colour guides, or', 'invent your own', BLUSH, ROSE),
-             ('search', 'Curiosity outdoors', 'A Flower Hunt Mission to', 'find real flowers', LAV, (112, 86, 160)),
-             ('medal', 'Pride & reward', '30 passport stamps and', 'an Expert Certificate', SAGE, GREEN)]
-    cw, ch = 800, 690
-    for k, (ic, t, l1, l2, bg, fg) in enumerate(items):
+    headline(c, 300, 'More than colouring', None, size=120)
+    c.text((W // 2, 395), 'Gentle learning built into every page', ITAL, 64, ROSE, 'ms')
+    items = [('leaf', 'Discover nature', 'Learn fun, fact-checked facts about 30 real flowers.', SAGE, GREEN),
+             ('pencil', 'Early writing', 'Practise writing by tracing every flower’s name.', BLUSH, ROSE),
+             ('bubble', 'Two languages', 'See each flower’s English, Malay and scientific names.', LAV, (112, 86, 160)),
+             ('palette', 'Creativity', 'Use real-colour guides or invent your own colours.', BLUSH, ROSE),
+             ('search', 'Curiosity outdoors', 'Find real flowers on a Flower Hunt Mission.', LAV, (112, 86, 160)),
+             ('medal', 'Pride & reward', 'Collect 30 passport stamps and earn a certificate.', SAGE, GREEN)]
+    cw, ch = 800, 680
+    for k, (ic, t, body, bg, fg) in enumerate(items):
         col, row = k % 3, k // 3
-        x = 230 + col * (cw + 70); y = 520 + row * (ch + 70)
+        x = 230 + col * (cw + 70); y = 510 + row * (ch + 80)
         c.rrect((x, y, x + cw, y + ch), 50, fill=IVORY)
-        icon(c, ic, x + cw / 2, y + 200, 120, fg, bg)
-        c.text((x + cw / 2, y + 440), t, SERIF, 72, GREEN, 'ms')
-        c.text((x + cw / 2, y + 530), l1, SANS_M, 44, INK, 'ms')
-        c.text((x + cw / 2, y + 592), l2, SANS_M, 44, INK, 'ms')
+        icon(c, ic, x + cw / 2, y + 165, 105, fg, bg)
+        c.text((x + cw / 2, y + 375), t, SERIF, 80, GREEN, 'ms')
+        for j, ln in enumerate(wrap(c, body, SANS, 54, cw - 110)):
+            c.text((x + cw / 2, y + 475 + j * 72), ln, SANS, 54, INK, 'ms')
     return c.save('06_educational_benefits.jpg')
 
 
@@ -456,35 +469,32 @@ def img07():
     c = Canvas(CREAM)
     c.blob((-250, 400, 1350, 2000), SAGE, 255)
     frame(c, 'PRODUCT DETAILS', 7)
-    # stack of pages behind cover
-    page_card(c, 45, 330, 640, 1150, angle=8)
-    page_card(c, 5, 300, 560, 1200, angle=-5)
-    cv = page(1, 1320)
-    c.paste(cv, 360, 470, blur=36, off=(10, 34), alpha=100)
-    x = 1560
-    c.text((x, 330), 'Product details', SERIF, 112, GREEN, 'ls')
-    c.line([(x, 390), (x + 240, 390)], GOLD, 5)
-    rows = [('file', 'Format', 'Printable PDF, instant download'),
-            ('star', 'Pages', '50 pages'),
-            ('printer', 'Paper size', 'US Letter (8.5 × 11 in), also prints on A4'),
-            ('flower', 'Contents', '30 flower pages, 6 activities, 3 puzzles,'),
-            (None, '', 'passport, certificate, bookmarks, postcards,'),
-            (None, '', 'answer key'),
-            ('bubble', 'Language', 'English, with Malay & scientific names'),
-            ('heart', 'Best for', 'Ages 6–8, at home or homeschool'),
-            ('download', 'File size', 'about 17 MB (one PDF file)')]
-    y = 520
+    page_card(c, 45, 280, 640, 1100, angle=8)
+    page_card(c, 5, 250, 560, 1150, angle=-5)
+    cv = page(1, 1260)
+    c.paste(cv, 300, 490, blur=36, off=(10, 34), alpha=100)
+    x = 1420
+    c.text((x, 320), 'Product details', SERIF, 116, GREEN, 'ls')
+    c.line([(x, 380), (x + 240, 380)], GOLD, 5)
+    rows = [('file', 'Format', 'Printable PDF (digital download)'),
+            ('star', 'Pages', '50 pages, including covers'),
+            ('flower', 'Flowers', '30 colouring pages with fun facts'),
+            ('puzzle', 'Activities', '6 activities and 3 puzzles'),
+            ('medal', 'Bonus', 'Flower Passport, certificate, bookmarks, postcards and answer key'),
+            ('printer', 'Paper', 'US Letter size; print on US Letter or A4'),
+            ('bubble', 'Language', 'English, with Malay and scientific names'),
+            ('heart', 'Age', 'Ages 6–8'),
+            ('download', 'File size', '17 MB (one PDF file)')]
+    y = 480
+    vx, vw, fs, lh = x + 470, W - 150 - (x + 470), 52, 66
     for ic, k_, v in rows:
-        if ic:
-            icon(c, ic, x + 50, y + 2, 56, GREEN, SAGE)
-            c.text((x + 130, y + 18), k_, SANS_X, 46, GREEN, 'ls')
-            c.text((x + 420, y + 18), v, SANS_M, 44, INK, 'ls')
-            y += 150
-        else:
-            c.text((x + 420, y - 150 + 18 + 62 * (1 if v.startswith('passport') else 2)), v, SANS_M, 44, INK, 'ls')
-            if v == 'answer key':
-                y += 120
-    c.text((x, H - 210), 'For personal & family use. This is a digital file; nothing is shipped.', SANS_M, 38, MUTED, 'ls')
+        icon(c, ic, x + 52, y - 16, 52, GREEN, SAGE)
+        c.text((x + 135, y), k_, SANS_X, 52, GREEN, 'ls')
+        lines = wrap(c, v, SANS_M, fs, vw)
+        for j, ln in enumerate(lines):
+            c.text((vx, y + j * lh), ln, SANS_M, fs, INK, 'ls')
+        y += 104 + (len(lines) - 1) * lh + 40
+    c.text((x, H - 180), 'Digital download only; nothing is shipped. For personal and family use.', SANS_M, 40, MUTED, 'ls')
     return c.save('07_product_details.jpg')
 
 
@@ -492,38 +502,36 @@ def img07():
 def img08():
     c = Canvas(CREAM)
     frame(c, 'READY IN MINUTES', 8)
-    c.rrect((560, 1240, W - 560, 2030), 70, fill=IVORY, outline=BLUSH, w=5)
-    headline(c, 330, 'Download. Print. Colour.', None, size=128)
-    c.text((W // 2, 430), 'A creative learning activity, ready today', ITAL, 62, ROSE, 'ms')
-    steps = [('download', 'Download', 'Your PDF is ready', 'right after purchase'),
-             ('printer', 'Print', 'At home on US Letter', 'or A4 paper'),
-             ('palette', 'Colour & learn', 'Pencils, crayons, markers', 'or watercolours')]
-    for k, (ic, t, l1, l2) in enumerate(steps):
+    c.rrect((560, 1300, W - 560, 2040), 70, fill=IVORY, outline=BLUSH, w=5)
+    headline(c, 320, 'Download. Print. Colour.', None, size=128)
+    c.text((W // 2, 420), 'A creative learning activity you can start today', ITAL, 62, ROSE, 'ms')
+    steps = [('download', 'Download', 'Once payment is confirmed, get the PDF from your Etsy Purchases.'),
+             ('printer', 'Print', 'Print at Actual size (100%) on A4 or US Letter, 80–120 gsm.'),
+             ('palette', 'Colour & learn', 'Use pencils, crayons or markers. For watercolours, print on card stock.')]
+    for k, (ic, t, body) in enumerate(steps):
         cx = 600 + k * 900
-        icon(c, ic, cx, 720, 150, GREEN, [SAGE, BLUSH, LAV][k])
-        c.text((cx, 990), t, SERIF, 82, GREEN, 'ms')
-        c.text((cx, 1070), l1, SANS_M, 46, INK, 'ms')
-        c.text((cx, 1135), l2, SANS_M, 46, INK, 'ms')
+        icon(c, ic, cx, 690, 140, GREEN, [SAGE, BLUSH, LAV][k])
+        c.text((cx, 945), t, SERIF, 84, GREEN, 'ms')
+        for j, ln in enumerate(wrap(c, body, SANS, 50, 720)):
+            c.text((cx, 1030 + j * 66), ln, SANS, 50, INK, 'ms')
         if k < 2:
             for dx in range(0, 160, 34):
-                c.ellipse((cx + 270 + dx, 715, cx + 282 + dx, 727), fill=GOLD)
+                c.ellipse((cx + 260 + dx, 685, cx + 272 + dx, 697), fill=GOLD)
     badges = [('Instant Digital Download', GREEN), ('Printable PDF', ROSE), ('Creative Learning Activity', (112, 86, 160)), ('Fun Educational Experience', GREEN)]
-    widths = [c.width(b, SANS_X, 42) + 110 for b, _ in badges]
     gap = 40
-    rows = [badges[:2], badges[2:]]
-    y = 1330
-    for r_i, row in enumerate(rows):
-        ws = [c.width(b, SANS_X, 42) + 110 for b, _ in row]
+    y = 1380
+    for row in [badges[:2], badges[2:]]:
+        ws = [c.width(b, SANS_X, 46) + 110 for b, _ in row]
         x = W / 2 - (sum(ws) + gap * (len(row) - 1)) / 2
         for (b, col), w in zip(row, ws):
-            c.rrect((x, y, x + w, y + 120), 60, fill=IVORY, outline=col, w=5)
-            c.text((x + w / 2, y + 60), b, SANS_X, 42, col, 'mm')
+            c.rrect((x, y, x + w, y + 124), 62, fill=IVORY, outline=col, w=5)
+            c.text((x + w / 2, y + 62), b, SANS_X, 46, col, 'mm')
             x += w + gap
-        y += 160
-    c.sticker(0, 330, 1420, 520, angle=-8)
-    c.sticker(28, 2380, 1460, 470, angle=6)
-    c.text((W // 2, 1880), 'With love from Malaysia', ITAL, 66, ROSE, 'ms')
-    c.text((W // 2, 1960), 'Little Blooms by Legacy', SERIF, 58, GREEN, 'ms')
+        y += 164
+    c.sticker(0, 300, 1480, 520, angle=-8)
+    c.sticker(28, 2400, 1520, 470, angle=6)
+    c.text((W // 2, 1860), 'With love from Malaysia', ITAL, 68, ROSE, 'ms')
+    c.text((W // 2, 1950), 'Little Blooms by Legacy', SERIF, 62, GREEN, 'ms')
     return c.save('08_digital_download.jpg')
 
 
