@@ -20,16 +20,16 @@ All photos are 3000 × 2250 px (4:3), which is the ratio Etsy uses for search th
 
 Do **not** upload `books/Flowers-Coloring-Book-Vol1-Edition2-FIXED.pdf`. That is the old edition.
 
-## Title (135 / 140 characters)
+## Title (140 / 140 characters)
 
 ```
-Flower Coloring Book for Kids Printable, 30 Flowers with Fun Facts, Malaysian Flowers Coloring Pages, Homeschool Nature Study, Ages 6-8
+Printable Flower Coloring Book for Kids, 30 Real Flowers with Fun Facts, Malaysian Flowers Coloring Pages, Homeschool Nature Study, Ages 6-8
 ```
 
 ## Tags (13, each 20 characters or fewer)
 
 ```
-flower coloring book, kids coloring pages, printable coloring, flower coloring page, homeschool science, nature study kids, malaysian flowers, botany for kids, coloring for kids, screen free activity, kids activity book, flower worksheet, parts of a flower
+flower coloring book, kids coloring pages, printable coloring, flower coloring page, homeschool science, nature study kids, malaysian flowers, botany for kids, screen free activity, kids activity book, parts of a flower, flower worksheet, spring coloring page
 ```
 
 ## Category and attributes
