@@ -10,11 +10,11 @@ Ready to copy and paste into Etsy. Prepared 2026-12-03.
 | Photo 1 (thumbnail) | `01_cover.jpg` |
 | Photo 2 | `02_before_after.jpg` |
 | Photo 3 | `03_whats_inside.jpg` |
-| Photo 4 | `04_flower_page.jpg` |
-| Photo 5 | `05_activities.jpg` |
-| Photo 6 | `06_rewards.jpg` |
-| Photo 7 | `07_flower_list.jpg` |
-| Photo 8 | `08_how_it_works.jpg` |
+| Photo 4 | `04_interior_preview.jpg` |
+| Photo 5 | `05_puzzles_activities.jpg` |
+| Photo 6 | `06_educational_benefits.jpg` |
+| Photo 7 | `07_product_details.jpg` |
+| Photo 8 | `08_digital_download.jpg` |
 
 All photos are 3000 × 2250 px (4:3), which is the ratio Etsy uses for search thumbnails.
 
@@ -91,14 +91,16 @@ Little Blooms by Legacy 🌸
 
 ## Photo alt text (for each image in Etsy)
 
-1. Front cover of the Flowers Coloring Book next to the headline Colour & Learn 30 Real Flowers, with a 50 pages badge.
-2. Sacred Lotus page shown blank and then fully coloured in, with an arrow between them.
-3. Grid of pages inside the book: flower pages, word search, crossword, passport and certificate.
-4. Hibiscus colouring page with labels for the fact box, real colours and name tracing.
-5. Activity pages: word search, crossword, matching and Rainbow Garden.
-6. Flower Passport, Flower Hunt Mission and Flower Expert Certificate pages.
-7. Coloured pictures of all 30 flowers in the book with their names.
-8. Four steps: buy, download, print and colour.
+1. Front cover of the Flowers Coloring Book on a pink arch, next to the headline Colour & Learn 30 Real Flowers, with 50-page printable PDF and ages 6–8 badges.
+2. Sacred Lotus page shown blank and then coloured in, joined by a curved gold arrow.
+3. Three cards with big numbers: 30 real flowers, 6 activities and 3 puzzles.
+4. Open book showing the Hibiscus and Torch Ginger pages with fun facts, real colours and name tracing.
+5. Six activity pages: two word searches, a crossword, Petal Detective, Who's Who in the Garden and Rainbow Garden.
+6. Six learning benefits with icons: nature, early writing, two languages, creativity, curiosity outdoors and reward.
+7. Product details: printable PDF, 50 pages, US Letter and A4, contents, language, ages 6–8 and file size.
+8. Three steps (download, print, colour) and badges: Instant Digital Download, Printable PDF, Creative Learning Activity, Fun Educational Experience.
+
+Earlier versions of photos 4–8 are kept in `previous_v2/` for comparison; delete them when no longer needed.
 
 ## Before you publish
 
