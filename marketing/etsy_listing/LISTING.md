@@ -20,10 +20,10 @@ All photos are 3000 × 2250 px (4:3), which is the ratio Etsy uses for search th
 
 Do **not** upload `books/Flowers-Coloring-Book-Vol1-Edition2-FIXED.pdf`. That is the old edition.
 
-## Title (140 / 140 characters)
+## Title (95 / 140 characters)
 
 ```
-Printable Flower Coloring Book for Kids, 30 Real Flowers with Fun Facts, Malaysian Flowers Coloring Pages, Homeschool Nature Study, Ages 6-8
+Printable Flower Coloring Book for Kids: 30 Real Blooms of Malaysia & the World, Fun Facts, PDF
 ```
 
 ## Tags (13, each 20 characters or fewer)
