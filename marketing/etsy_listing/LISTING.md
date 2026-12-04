@@ -26,10 +26,10 @@ Do **not** upload `books/Flowers-Coloring-Book-Vol1-Edition2-FIXED.pdf`. That is
 Printable Flower Coloring Book for Kids: 30 Real Blooms of Malaysia & the World, Fun Facts, PDF
 ```
 
-## Tags (13, each 20 characters or fewer)
+## Tags (13, each 20 characters or fewer; checked against Etsy search-box suggestions on 2026-12-04)
 
 ```
-flower coloring book, kids coloring pages, printable coloring, homeschool printable, nature study kids, botany for kids, parts of a flower, malaysian flowers, tropical flowers, flower facts kids, screen free activity, rainy day activity, first grade activity
+flower coloring book, flower coloring page, kids coloring book, kids coloring pages, printable coloring, botanical coloring, coloring bookmarks, homeschool printable, nature study kids, parts of a flower, screen free activity, rainy day activity, tropical flowers
 ```
 
 ## Category and attributes
