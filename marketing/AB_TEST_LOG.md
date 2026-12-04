@@ -28,7 +28,8 @@ Etsy has no built-in A/B testing, and a new shop does not get enough views for s
 | 2 | 3–4 | First photo | (keep 01 as photo 2) | `02_before_after.jpg` as photo 1 | Click rate |
 | 3 | 5–6 | Title (keep the winning photo) | Current title | `Malaysian Flowers Coloring Pages for Kids, 30 Real Flowers Printable with Facts & Activities, Homeschool Botany, Ages 6-8` | Click rate |
 | 4 | 7–8 | Title | Winner of test 3 | (baseline confirmation) | Click rate |
-| 5 | After 20 sales | Price | USD 5.99 | USD 6.99 | Conversion rate **and** revenue per visit |
+| 0 | From launch | Price (launch) | USD 3.99 | Raise to USD 5.99 after 10 sales or 5 reviews | Reviews count; log the raise date |
+| 5 | After 20 sales at 5.99 | Price | USD 5.99 | USD 6.99 | Conversion rate **and** revenue per visit |
 
 **Hypothesis for test 2:** Because shoppers scroll quickly through search results, we believe a before/after photo (blank page next to the same page coloured in) will raise the click rate compared with the cover photo, for people searching "flower coloring pages for kids". We'll know this is true if visits ÷ views is at least 30% higher over 14 days, with at least 500 views per period.
 
@@ -36,7 +37,7 @@ Etsy has no built-in A/B testing, and a new shop does not get enough views for s
 
 | Start date | End date | Test # | Version live | Views | Visits | Click rate | Orders | Conversion | Favourites | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| | | 1 | A: 01_cover first | | | | | | | Listing published |
+| | | 1 | A: 01_cover first | | | | | | | Listing published at USD 3.99 (launch price) |
 | | | 2 | B: 02_before_after first | | | | | | | |
 | | | 3 | | | | | | | | |
 | | | 4 | | | | | | | | |
@@ -47,3 +48,5 @@ Etsy has no built-in A/B testing, and a new shop does not get enough views for s
 | Date | Decision | Why |
 |---|---|---|
 | | | |
+
+- 2026-12-04: Launch at USD 3.99 to collect first reviews. Raise to USD 5.99 after 10 sales or 5 reviews. Compare tests 1–4 only within the same price, or note the price change in the log.
