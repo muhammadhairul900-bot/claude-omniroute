@@ -82,7 +82,7 @@ BACK = """\
 | 35 | **Match the Fruits** (inside and outside) | 8 whole fruits on the left, 8 cut-open insides on the right; draw a line. Durian, mangosteen, papaya, starfruit, dragon fruit, pomelo, guava, langsat | p47 |
 | 36 | **Tropical Fruit Colour Challenge** | 6 small fruits (rambutan, pineapple, watermelon, banana, mangosteen, salak). Colour each one using its Real Colours, then tick ✓ | No answers needed |
 | 37 | **Count the Fruits** | 5 rows: 6 rambutans, 4 starfruit, 5 mangosteens, 8 bananas, 9 dabai. Write the number in the box. Bonus: "How many points does a starfruit slice have?" (5) | p47 |
-| 38 | **Find the Hidden Fruits** | A B&W orchard scene with 10 fruits hidden in it: durian, rambutan, mangosteen, banana, papaya, pineapple, coconut, starfruit, jackfruit, salak. Tick the list | p47 (small marked copy) |
+| 38 | **Find the Hidden Fruits** | A B&W orchard scene with 10 fruits hidden in it: durian, rambutan, mangosteen, banana, papaya, pineapple, coconut, starfruit, ciku, salak. Tick the list | p47 (small marked copy) |
 | 39 | **Tropical Fruit Word Search** | 12×12 grid, words only across and down (ages 6–10): DURIAN, RAMBUTAN, MANGOSTEEN, LANGSAT, DUKU, PAPAYA, MANGO, GUAVA, COCONUT, POMELO, DABAI, TARAP | p47 (small grid) |
 | 40 | **Match Fruits to Their Names** | 8 lesser-known fruits with name labels to draw a line to: pulasan, mata kucing, sentul, ambarella, bambangan, kuini, soursop, sugar apple | p47 |
 
@@ -110,7 +110,7 @@ My call: the brief has two "match" activities (p35 and p40). To keep them from r
 1. What does "rambut" mean in Malay? → hair (p6)
 2. How can you tell how many white pieces are inside a mangosteen? → count the "flower" on the bottom (p7)
 3. What shape is a starfruit slice? → a star (p17)
-4. Which fruit is the biggest fruit that grows on a tree? → jackfruit (p11)
+4. Which fruit tree gave us the first chewing gum? → ciku (p11)
 5. What does "mata kucing" mean? → cat's eye (p26)
 6. True or false: langsat and duku are the same kind of plant. → true (p8–9)
 7. What do people do to dabai before eating it? → soak it in warm water (p27)

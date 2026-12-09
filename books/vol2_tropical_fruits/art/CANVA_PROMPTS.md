@@ -39,10 +39,10 @@ A short, loose bunch of 6 larger ROUND DUKU fruits (Lansium parasiticum, Malaysi
 A CEMPEDAK fruit (Artocarpus integer): one long cylinder-shaped fruit hanging from a short stalk on a tree trunk, skin covered in small flat hexagon-like bumps; one opened fruit showing many oval fleshy bulbs attached around a central core; two oval leaves. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent medium-thick outlines, smooth closed shapes, large open areas easy for a 7-year-old to colour, botanically accurate. No shading, no grey, no hatching, no gradients, no colour, no background scenery, no text, no watermark, no border. Centred with generous white margin, nothing cropped.
 ```
 
-## 7. Jackfruit  →  `07_jackfruit.png`
+## 7. Ciku  →  `07_ciku.png`
 
 ```
-A huge JACKFRUIT (Artocarpus heterophyllus) growing directly from a thick tree trunk, oblong, covered in tiny spiky hexagonal bumps; a small child's hand beside it for scale; one jackfruit cut in half lengthwise showing many bulbs with seeds around a core; a few leaves. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent medium-thick outlines, smooth closed shapes, large open areas easy for a 7-year-old to colour, botanically accurate. No shading, no grey, no hatching, no gradients, no colour, no background scenery, no text, no watermark, no border. Centred with generous white margin, nothing cropped.
+CIKU / sapodilla fruits (Manilkara zapota): three round-oval fruits with rough, matte, potato-like skin hanging on short stalks from a twig, with glossy oval leaves clustered at the twig tip; one fruit cut in half across showing soft grainy flesh with 5 small seed cells in a star and a few flat, shiny seeds. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent medium-thick outlines, smooth closed shapes, large open areas easy for a 7-year-old to colour, botanically accurate. No shading, no grey, no hatching, no gradients, no colour, no background scenery, no text, no watermark, no border. Centred with generous white margin, nothing cropped.
 ```
 
 ## 8. Banana  →  `08_banana.png`

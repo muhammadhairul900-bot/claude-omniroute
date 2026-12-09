@@ -126,17 +126,17 @@ Five steps, each with a small icon:
 - **Safety line:** Sticky sap when cut. Grown-ups cut it.
 - ⚠️ **Check:** Skin, flesh and seed colours; Shape (photo check); Sticky sap claim
 
-### Page 11: Jackfruit (Nangka) · *Artocarpus heterophyllus* · Moraceae · badge: **Traveller**
-- **Status:** Introduced (first came from south-west India)
-- **Illustration:** One huge oblong fruit growing straight from the trunk, a child-sized hand for scale; one cut half with bulbs and seeds.
-- **Keep it distinct:** Draw much bigger than cempedak, with a hand for scale.
+### Page 11: Ciku (Ciku) · *Manilkara zapota* · Sapotaceae · badge: **Traveller**
+- **Status:** Introduced (first came from southern Mexico and Central America)
+- **Illustration:** Three round-oval ciku with rough matte skin on a twig with glossy oval leaves clustered at the tip; one cut in half showing soft flesh and a few flat seeds in a star.
+- **Keep it distinct:** Small and egg-shaped with dull rough skin (bambangan is much bigger with its peel pulled back).
 - **Did You Know?**
-  - Jackfruit is the biggest fruit that grows on a tree. It can weigh 18 kg! ([source](https://www.britannica.com/plant/jackfruit))
-  - When you cut it, sticky sap comes out, so grown-ups oil the knife. ([source](https://www.slurrp.com/article/how-to-cut-jackfruit-simple-hacks-to-deal-with-the-sticky-latex-1726819101802))
-- **Real Colours:** Jackfruit green `#8FAE45`, Yellow-green `#C3C25A`, Bulb gold `#F2B533`, Seed brown `#8B6440`
-- **Trace:** JACKFRUIT
-- **Safety line:** Sticky sap. Grown-ups cut it.
-- ⚠️ **Check:** Skin, flesh and seed colours (Morton page blocked)
+  - Ciku trees make a milky sap called chicle. It was used to make the first chewing gum! ([source](https://www.britannica.com/plant/sapodilla))
+  - Ciku first came from southern Mexico and Central America. ([source](https://www.britannica.com/plant/sapodilla))
+  - Inside are a few flat, shiny black seeds. ([source](https://hort.purdue.edu/newcrop/morton/sapodilla.html))
+- **Real Colours:** Sandy brown `#9C7550`, Honey flesh `#C98B54`, Seed black `#2B2B2B`, Leaf green `#3F7D3A`
+- **Trace:** CIKU
+- **Safety line:** Do not swallow the seeds.
 
 ### Page 12: Banana (Pisang) · *Musa species* · Musaceae · badge: **Native**
 - **Status:** Native (wild banana parents grow naturally in this region)
@@ -428,7 +428,7 @@ Five steps, each with a small icon:
 | 35 | **Match the Fruits** (inside and outside) | 8 whole fruits on the left, 8 cut-open insides on the right; draw a line. Durian, mangosteen, papaya, starfruit, dragon fruit, pomelo, guava, langsat | p47 |
 | 36 | **Tropical Fruit Colour Challenge** | 6 small fruits (rambutan, pineapple, watermelon, banana, mangosteen, salak). Colour each one using its Real Colours, then tick ✓ | No answers needed |
 | 37 | **Count the Fruits** | 5 rows: 6 rambutans, 4 starfruit, 5 mangosteens, 8 bananas, 9 dabai. Write the number in the box. Bonus: "How many points does a starfruit slice have?" (5) | p47 |
-| 38 | **Find the Hidden Fruits** | A B&W orchard scene with 10 fruits hidden in it: durian, rambutan, mangosteen, banana, papaya, pineapple, coconut, starfruit, jackfruit, salak. Tick the list | p47 (small marked copy) |
+| 38 | **Find the Hidden Fruits** | A B&W orchard scene with 10 fruits hidden in it: durian, rambutan, mangosteen, banana, papaya, pineapple, coconut, starfruit, ciku, salak. Tick the list | p47 (small marked copy) |
 | 39 | **Tropical Fruit Word Search** | 12×12 grid, words only across and down (ages 6–10): DURIAN, RAMBUTAN, MANGOSTEEN, LANGSAT, DUKU, PAPAYA, MANGO, GUAVA, COCONUT, POMELO, DABAI, TARAP | p47 (small grid) |
 | 40 | **Match Fruits to Their Names** | 8 lesser-known fruits with name labels to draw a line to: pulasan, mata kucing, sentul, ambarella, bambangan, kuini, soursop, sugar apple | p47 |
 
@@ -456,7 +456,7 @@ My call: the brief has two "match" activities (p35 and p40). To keep them from r
 1. What does "rambut" mean in Malay? → hair (p6)
 2. How can you tell how many white pieces are inside a mangosteen? → count the "flower" on the bottom (p7)
 3. What shape is a starfruit slice? → a star (p17)
-4. Which fruit is the biggest fruit that grows on a tree? → jackfruit (p11)
+4. Which fruit tree gave us the first chewing gum? → ciku (p11)
 5. What does "mata kucing" mean? → cat's eye (p26)
 6. True or false: langsat and duku are the same kind of plant. → true (p8–9)
 7. What do people do to dabai before eating it? → soak it in warm water (p27)
