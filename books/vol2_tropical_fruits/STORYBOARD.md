@@ -220,7 +220,7 @@ Five steps, each with a small icon:
   - It came to Malaysia in 1999. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC10300860/))
 - **Real Colours:** Dragon pink `#E0457B`, Scale green `#7BB04A`, White flesh `#F7F7F2`, Magenta flesh `#B5195F`, Seed black `#222222`
 - **Trace:** DRAGON FRUIT
-- **Safety line:** Peels are slippery. Put them in the bin.
+- **Safety line:** Red flesh can stain clothes. Wear an old shirt.
 - ⚠️ **Check:** Climbing habit (not yet sourced, so not printed)
 
 ### Page 19: Watermelon (Tembikai) · *Citrullus lanatus* · Cucurbitaceae · badge: **Traveller**
@@ -232,7 +232,7 @@ Five steps, each with a small icon:
   - Watermelon first came from Africa. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:291938-1))
 - **Real Colours:** Rind green `#3E7A35`, Stripe green `#8DBF5A`, Melon red `#E2483D`, Seed black `#222222`
 - **Trace:** WATERMELON
-- **Safety line:** Peels are slippery. Put them in the bin.
+- **Safety line:** It is heavy and the rind is hard. Grown-ups cut it.
 - ⚠️ **Check:** Colours (standard, not fetched)
 
 ### Page 20: Coconut (Kelapa) · *Cocos nucifera* · Arecaceae · badge: **Traveller**
@@ -257,7 +257,7 @@ Five steps, each with a small icon:
   - Inside are 11 to 18 juicy segments. ([source](https://hort.purdue.edu/newcrop/morton/pummelo.html))
 - **Real Colours:** Pomelo green `#D4D96A`, Pith white `#FBF7EE`, Pink flesh `#F5A3A0`, Pale flesh `#F3E3A0`
 - **Trace:** POMELO
-- **Safety line:** Peels are slippery. Put them in the bin.
+- **Safety line:** The thick peel is hard to open. Ask a grown-up.
 - ⚠️ **Check:** POWO calls it introduced; Morton calls it native. Book follows POWO
 
 ### Page 22: Kuini (Kuini) · *Mangifera odorata* · Anacardiaceae · badge: **Traveller**
@@ -281,7 +281,7 @@ Five steps, each with a small icon:
   - Wax apple grows naturally from north-east India to the Pacific, including Malaysia. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:602209-1))
 - **Real Colours:** Wax red `#D63A3A`, Pink `#F08A9A`, Crisp white `#FAF6F0`, Leaf green `#5E8F3E`
 - **Trace:** WAX APPLE
-- **Safety line:** Peels are slippery. Put them in the bin.
+- **Safety line:** Wash it well before eating, as the skin is eaten too.
 - ⚠️ **Check:** IMPORTANT: research covered jambu air S. aqueum, not wax apple S. samarangense; new facts needed
 
 ### Page 24: Snake Fruit (Salak) · *Salacca zalacca* · Arecaceae · badge: **Traveller**
@@ -343,7 +343,7 @@ Five steps, each with a small icon:
   - It is a cousin of jackfruit and cempedak. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:850422-1))
 - **Real Colours:** Tarap green `#8AA64A`, Ripe brown-yellow `#C29A4E`, White flesh `#FAF8F0`, Seed brown `#8A6A4A`
 - **Trace:** TARAP
-- **Safety line:** Peels are slippery. Put them in the bin.
+- **Safety line:** Grown-ups open it. Eat the flesh, not the seeds.
 - ⚠️ **Check:** Seed colour
 
 ### Page 29: Bambangan (Bambangan) · *Mangifera pajang* · Anacardiaceae · badge: **Native**
