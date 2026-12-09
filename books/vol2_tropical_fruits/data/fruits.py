@@ -330,3 +330,8 @@ FRUITS = [
 ]
 
 assert len(FRUITS) == 30
+
+# Editorial v2 (2026-12-09): corrections, Family / How it grows / Where it grows fields
+# and Malaysian Heritage facts. Draft v1 data is unchanged above; see data/editorial_v2.py.
+from editorial_v2 import apply as _apply_v2  # noqa: E402
+_apply_v2(FRUITS)

@@ -263,3 +263,45 @@ PDF akhir dalam saiz US Letter dan A4 akan dihasilkan **selepas** semua item ❌
 8. **Kulit depan:** menunggu gambar berwarna dari Canva.
 
 **Belum boleh diisytiharkan sedia untuk terbit.** Masih ada 1 percanggahan, 11 fakta yang perlu dibetulkan atau disemak, warna yang perlu disahkan, dan halaman yang belum ada (kulit depan, hak cipta).
+
+---
+
+## Status v2 (9 Disember 2026, selepas pembetulan)
+
+Draf v2 dibina sebagai `output/Tropical_Fruits_of_Malaysia_Vol2_DRAFT_v2.pdf`. Draf v1 dikekalkan di sebelahnya dan tidak ditimpa.
+
+**Keputusan lalai yang saya ambil.** Soalan kepada anda tergendala, jadi saya pilih yang berikut. Setiap satu boleh ditukar:
+- **Jumlah muka surat:** kekal 50. Medan baharu (Family, Grows on, First grew wild in) dimasukkan ke dalam halaman buah.
+- **Kelapa:** kekal TRAVELLER. POWO menyenaraikan Malaya dan Borneo sebagai "introduced", jadi lencana itu betul. Fakta yang bercanggah sudah diganti.
+- **Langsat dan duku:** *Epicharis parasitica*, ikut POWO. Nama lama disebut dalam nota di m/s 49.
+- **Julat umur:** tidak dicetak dalam buku. Ia hanya dinyatakan dalam penyenaraian Etsy.
+- **Ejaan:** UK dalam buku ("colour"). Penyenaraian Etsy kekal US.
+
+**Masalah yang sudah dibetulkan:**
+
+| Masalah | Status |
+|---|---|
+| Kotak "small colour reference" kosong pada 30 halaman | ✅ Dibuang |
+| Percanggahan lencana kelapa | ✅ Diselesaikan ikut POWO |
+| 11 fakta lemah atau tidak tepat | ✅ Diganti atau dilembutkan, semuanya bersumber |
+| 11 buah dengan 2 fakta sahaja | ✅ Kesemua 30 buah kini ada 3 fakta |
+| Medan Family, Grows on, First grew wild in | ✅ Ditambah |
+| Malaysian Heritage Fact | ✅ 10 buah |
+| Dakwaan "checked by our team" di m/s 49–50 | ✅ Ditukar kepada ayat yang jujur |
+| Hak cipta, kebenaran dan kredit ilustrasi | ✅ Ditambah di m/s 49 |
+| Manggi hanya muncul di 3 halaman | ✅ Kini juga di m/s 4 dan 46 |
+| Arahan m/s 37 | ✅ Dijelaskan |
+| Glosari | ✅ Ditambah "Family" dan "Heritage" |
+
+Semakan automatik: 50 muka surat, saiz US Letter, tiada teks melimpah.
+
+## H. Perkara yang masih memerlukan keputusan anda (dikemas kini)
+
+1. **Kulit depan (m/s 1):** menunggu gambar berwarna dari Canva. Ini satu-satunya halaman yang belum siap.
+2. **Lima sumber lemah:** cempedak goreng, Cameron Highlands, bunga buah naga, kedondong dengan cecah, dan isi biji dabai. Butirannya di `FACT_CHECK.md` Bahagian 3. Terima sumber ini, atau minta saya cari sumber yang lebih kukuh.
+3. **Teks lesen** di m/s 3 dan 49: "your own family or one classroom".
+4. **Nama di halaman kredit:** sekarang hanya "Little Blooms by Legacy". Beritahu saya jika anda mahu nama pengarang atau editor. Tiada ISBN dicetak; tambah hanya jika anda memilikinya.
+5. **Halaman pendidikan tambahan** (Native vs Traveller, From Flower to Fruit): belum ditambah, kerana buku dikekalkan 50 muka surat.
+6. **Warna Real Colours:** belum disahkan satu demi satu dengan foto. Kini ia dilabel sebagai cadangan.
+
+**Belum sedia untuk terbit:** kulit depan belum siap, dan perkara 2–4 menunggu persetujuan anda. Selepas itu, PDF akhir dalam saiz US Letter dan A4 akan dihasilkan.

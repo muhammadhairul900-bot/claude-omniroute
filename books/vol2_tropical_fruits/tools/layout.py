@@ -31,6 +31,8 @@ html, body {{ background: #fff; color: {INK}; font-family: 'Andika', sans-serif;
 .head {{ display: flex; align-items: flex-start; justify-content: space-between; }}
 .title {{ font-family: 'Baloo 2'; font-weight: 800; font-size: 36pt; line-height: .95; letter-spacing: .5pt; }}
 .names {{ font-size: 12.5pt; margin-top: 4pt; }}
+.info {{ font-size: 10pt; margin-top: 3pt; color: {SOFT}; line-height: 1.3; padding-bottom: 2px; }}
+.info b {{ color: {JUNGLE}; font-weight: 700; }}
 .names b {{ color: {JUNGLE}; }}
 .names i {{ color: {INK}; }}
 .badge {{ width: 0.85in; height: 0.85in; flex: none; }}
@@ -47,18 +49,20 @@ html, body {{ background: #fff; color: {INK}; font-family: 'Andika', sans-serif;
 .card {{ border: 2px solid {INK}; border-radius: 14px; padding: 15pt 12pt 9pt; position: relative; }}
 .card .tab {{ position: absolute; top: -11pt; left: 12pt; background: #fff; padding: 0 6pt;
              font-family: 'Baloo 2'; font-weight: 700; font-size: 13pt; color: {JUNGLE}; display: flex; gap: 4pt; align-items: center; }}
-.notes {{ flex: 1.45; display: flex; flex-direction: column; }}
+.notes {{ flex: 2.1; display: flex; flex-direction: column; }}
 .tip {{ margin-top: auto; padding-top: 4pt; border-top: 1px dashed #BDBDBD; font-size: 9.5pt; line-height: 1.2; display: flex; gap: 5pt; align-items: flex-start; }}
 .tip svg {{ flex: none; margin-top: 1pt; }}
 .tip b {{ color: {JUNGLE}; }}
 .notes ul {{ list-style: none; font-size: 10.8pt; line-height: 1.25; }}
 .notes li {{ padding-left: 13pt; position: relative; margin-bottom: 3pt; }}
 .notes li::before {{ content: ''; position: absolute; left: 0; top: 5.5pt; width: 6pt; height: 6pt; border-radius: 50%; background: {MANGO}; }}
-.palette {{ flex: 1; display: flex; gap: 6pt; align-items: center; }}
+.palette {{ flex: 1; display: flex; gap: 6pt; align-items: center; padding-left: 10pt; }}
 .dots {{ display: grid; grid-template-columns: 1fr; gap: 3pt; flex: 1; }}
 .dot {{ display: flex; align-items: center; gap: 5pt; }}
 .dot span {{ flex: none; width: 15pt; height: 15pt; border-radius: 50%; border: 1.5px solid {INK}; }}
-.dot em {{ font-style: normal; font-size: 8.5pt; line-height: 1.05; }}
+.dot em {{ font-style: normal; font-size: 9.5pt; line-height: 1.05; }}
+.notes li.her::before {{ background: {JUNGLE}; border-radius: 1pt; transform: rotate(45deg); }}
+.her small {{ display: block; font-family: 'Baloo 2'; font-weight: 700; font-size: 8.5pt; letter-spacing: .6pt; color: {JUNGLE}; line-height: 1; margin-bottom: 1pt; }}
 .mini {{ width: 0.95in; height: 1.05in; flex: none; display: flex; align-items: center; justify-content: center; }}
 .mini img {{ max-height: 100%; }}
 .mini .ph {{ font-size: 8pt; color: #9A9A9A; border: 1.5px dashed #C9C9C9; border-radius: 10px; padding: 8pt; }}
@@ -126,24 +130,27 @@ def guide_svg(word):
 def fruit_page(f, page_no, art=None, mini=None):
     native = f["status"].startswith("Native")
     sci = html.escape(f["sci"])
-    sci = sci.replace(" (also called ", "</i> (also called <i>").replace(")", "</i>)") if "also called" in sci else sci
+    sci = sci.replace(" (", "</i> (", 1) + ("" if "(" in sci else "</i>")
     art_html = f'<img src="{art}">' if art else f'<div class="ph">Illustration: {html.escape(f["art"])}</div>'
-    mini_html = f'<img src="{mini}">' if mini else '<div class="ph">small colour reference</div>'
-    facts = "".join(f"<li>{html.escape(t)}</li>" for t, _ in f["facts"])
+    facts = "".join(f'<li class="her"><small>MALAYSIAN HERITAGE FACT</small>{html.escape(t)}</li>' if i == f.get("heritage")
+                    else f"<li>{html.escape(t)}</li>" for i, (t, _) in enumerate(f["facts"]))
+    fam = f'<b>Family:</b> <i>{html.escape(f["family"])}</i> ({html.escape(f.get("family_en", ""))})'
+    info = (f'<div class="info">{fam} &nbsp;·&nbsp; <b>Grows on:</b> {html.escape(f.get("habit", ""))}'
+            f'<br><b>First grew wild in:</b> {html.escape(f.get("home", ""))}</div>')
     dots = "".join(f'<div class="dot"><span style="background:{h}"></span><em>{html.escape(n)}</em></div>'
                    for n, h in f["colours"])
     return f"""
 <section class="page">
   <div class="head">
     <div><div class="title">{html.escape(f['en'].upper())}</div>
-      <div class="names"><b>Malay:</b> {html.escape(f['ms'])} &nbsp;·&nbsp; <i>{sci}</i></div></div>
+      <div class="names"><b>Malay:</b> {html.escape(f['ms'])} &nbsp;·&nbsp; <i>{sci}</div>{info}</div>
     {badge_svg(native)}
   </div>
   {vine_svg()}
   <div class="art">{art_html}</div>
   <div class="cards">
     <div class="card notes"><div class="tab">{LENS} Did You Know?</div><ul>{facts}</ul><div class="tip">{WARN}<span><b>Grown-up tip:</b> {html.escape(f['safety'])}</span></div></div>
-    <div class="card palette"><div class="tab">{BRUSH} Real Colours</div><div class="dots">{dots}</div><div class="mini">{mini_html}</div></div>
+    <div class="card palette"><div class="tab">{BRUSH} Real Colours</div><div class="dots">{dots}</div></div>
   </div>
   <div class="trace"><label>Trace the name</label>{guide_svg(f['en'])}</div>
   <div class="foot"><div>Colour · Learn · Explore</div>

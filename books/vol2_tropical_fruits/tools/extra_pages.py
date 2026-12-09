@@ -74,6 +74,13 @@ def manggi(size_in=1.6, glass=True):
 </svg>"""
 
 
+def manggi_says(text, size_in=1.05):
+    """Recurring mascot moment: Manggi with a short speech bubble."""
+    return (f'<div style="display:flex;align-items:center;gap:8pt;flex:none">{manggi(size_in, glass=False)}'
+            f'<div style="border:2px solid {INK};border-radius:14px;padding:6pt 11pt;font-size:12pt;position:relative;max-width:5.2in">'
+            f'<b style="font-family:\'Baloo 2\';color:{JUNGLE}">Manggi says:</b> {text}</div></div>')
+
+
 # --- Opening pages -----------------------------------------------------------
 def p2():
     body = f"""
@@ -90,7 +97,7 @@ def p2():
 def p3():
     steps = [("Colour", "the big picture with any colours you like."),
              ("Read", "“Did You Know?” to learn amazing facts."),
-             ("Look", "at “Real Colours” to see the fruit's true colours."),
+             ("Look", "at “Real Colours” for colours to try. Real fruits can vary!"),
              ("Trace", "the fruit's name on the dotted letters."),
              ("Stamp", "your Fruit Passport on page 43 after every fruit.")]
     rows = "".join(f'<div style="display:flex;gap:12pt;align-items:center;margin-bottom:22pt"><div class="num">{i}</div>'
@@ -100,14 +107,15 @@ def p3():
 <li>• <b>Printing:</b> print one page at a time at 100% scale (actual size) on plain white paper.</li>
 <li>• <b>Safety:</b> some seeds and saps in this book are not safe to eat. Always taste new fruit with a grown-up.</li>
 <li>• <b>Home and class:</b> try one fruit a day as a 30-day challenge. Pages 35–47 are activities with an answer key on page 47.</li>
+<li>• <b>Facts:</b> every fact has a listed source (page 49). Green <b>Malaysian Heritage Facts</b> share local food and names.</li>
 <li>• <b>Licence:</b> print as many copies as you need for your own family or one classroom.</li></ul>"""
     body = f"""
 <div style="display:flex;gap:10pt;align-items:center;margin-top:18pt;flex:1">
   <div style="flex:1">{rows}</div>{manggi(2.2)}
 </div>
 <div class="box" style="padding:18pt 16pt 12pt"><div class="tab">For grown-ups</div>{grown}</div>
-<div style="margin-top:12pt;font-size:11pt;color:{SOFT}">Look for the badge on each fruit page: <b style="color:{INK}">NATIVE</b> fruits grew in our region first.
-<b style="color:{INK}">TRAVELLER</b> fruits came from far away and now grow in Malaysia.</div>"""
+<div style="margin-top:12pt;font-size:11pt;color:{SOFT}">Look for the badge on each fruit page: <b style="color:{INK}">NATIVE</b> fruits first grew wild in Malaysia (Peninsular Malaysia or Borneo).
+<b style="color:{INK}">TRAVELLER</b> fruits first grew somewhere else and now grow in Malaysia.</div>"""
     return page("How To Use This Book", "", body, 3)
 
 
@@ -120,6 +128,7 @@ def p4():
     pics = "".join(f'<div class="thumb" style="flex:1;height:100%">'
                    f'<img src="{art(n)}"></div>' for n in ("Coconut", "Durian", "Banana"))
     body = f"""<p class="txt" style="font-size:14.5pt">{txt}</p>
+{manggi_says("Hi! I am Manggi the mangosteen. I will be your guide in this book.")}
 <div class="box" style="flex:1;display:flex;gap:6pt;padding:14pt 10pt;margin-top:8pt"><div class="tab">{BRUSH} Colour the fruit trees</div>{pics}</div>"""
     return page("Hello From Malaysia!", "", body, 4)
 
@@ -169,7 +178,7 @@ def p37():
     bonus = (f'<div class="box" style="padding:14pt 14pt 10pt;margin-top:12pt;display:flex;align-items:center;gap:10pt">'
              f'<div class="tab">Bonus</div><div style="font-size:14pt;flex:1">How many points does a starfruit slice have?</div><div class="wb"></div></div>')
     body = f'<div style="flex:1;display:flex;flex-direction:column">{rows}</div>{bonus}'
-    return page("Count the Fruits", "Count the pictures in each row. Write the number in the box.", body, 37)
+    return page("Count the Fruits", "Count the pictures (not the fruits inside them) in each row. Write the number in the box.", body, 37)
 
 
 HIDDEN = ["Durian", "Rambutan", "Mangosteen", "Banana", "Papaya", "Pineapple", "Coconut", "Starfruit", "Ciku", "Snake Fruit"]
@@ -355,7 +364,8 @@ def p46():
     rows = "".join(f'<div style="flex:1;display:flex;flex-direction:column;justify-content:center">'
                    f'<div style="display:flex;gap:10pt;align-items:center"><div class="num">{i}</div><div style="font-size:13.5pt">{E(q)}</div></div>'
                    f'<div style="border-bottom:1.6px solid {INK};margin:12pt 0 0 34pt"></div></div>' for i, (q, _) in enumerate(QUIZ, 1))
-    return page("Fruit Knowledge Quiz", "Every answer is hiding on a fruit page. Look back if you need help!", f'<div style="flex:1;display:flex;flex-direction:column">{rows}</div>', 46)
+    body = f'<div style="flex:1;display:flex;flex-direction:column">{rows}</div>{manggi_says("Every answer is hiding on a fruit page. Look back if you need help!", 0.9)}'
+    return page("Fruit Knowledge Quiz", "Ten questions for a Fruit Expert.", body, 46)
 
 
 def p47(key35, key40):
@@ -390,7 +400,8 @@ GLOSSARY = [("Native", "A plant that grew in a place first, all by itself."),
             ("Sap", "A sticky or milky juice inside a plant."),
             ("Pollen", "Tiny dust from a flower that helps make fruit."),
             ("Vine", "A plant with a long stem that climbs or creeps along the ground."),
-            ("Cluster", "A group of fruits growing close together, like a bunch."),
+            ("Family", "A group of plants that are related, like cousins."),
+            ("Heritage", "Foods, names and ways a community has passed down for a long time."),
             ("Ripe", "Ready to eat. Ripe fruit is often softer and sweeter."),
             ("Botanist", "A scientist who studies plants.")]
 
@@ -402,30 +413,40 @@ def p48():
     return page("Malaysian Fruit Glossary", "Big words made easy.", f'<div style="flex:1;display:flex;flex-direction:column">{rows}</div>', 48)
 
 
-SOURCES = [("Kew Plants of the World Online (POWO)", "powo.science.kew.org", "scientific names, families and native ranges"),
-           ("Julia F. Morton, Fruits of Warm Climates", "hort.purdue.edu/newcrop/morton", "fruit descriptions, seeds and flesh"),
-           ("PROSEA (Plant Resources of South-East Asia)", "prosea.prota4u.org", "Southeast Asian fruit species"),
-           ("NParks Flora & Fauna Web, Singapore", "nparks.gov.sg/florafaunaweb", "plant descriptions"),
-           ("MARDI and TFNet", "mardi.gov.my · tfnet.org", "Malaysian fruit varieties"),
+SOURCES = [("Kew Plants of the World Online (POWO)", "powo.science.kew.org", "names, families, native ranges"),
+           ("Julia F. Morton, Fruits of Warm Climates", "hort.purdue.edu/newcrop · growables.org", "fruits, seeds, flowers"),
+           ("PROSEA and NParks Flora & Fauna Web", "prosea.prota4u.org · nparks.gov.sg", "Southeast Asian species"),
+           ("MARDI, TFNet, ProMusa and FAO", "itfnet.org · promusa.org · fao.org", "varieties, bananas, farming"),
            ("Encyclopaedia Britannica", "britannica.com", "general fruit facts"),
            ("Pusat Rujukan Persuratan Melayu (DBP)", "prpm.dbp.gov.my", "Malay names and meanings"),
-           ("Peer-reviewed papers (PubMed Central)", "ncbi.nlm.nih.gov/pmc", "history and plant science")]
+           ("Peer-reviewed papers", "PubMed Central · ScienceDirect · NSF", "history, safety, heritage foods")]
+
+NOTES = [("Native or Traveller?", "We follow one standard: the native ranges in Kew POWO. NATIVE means POWO says the plant first "
+          "grew wild in Peninsular Malaysia or Borneo."),
+         ("Plant names", "Langsat and duku are printed as <i>Epicharis parasitica</i>, the name POWO accepts. Many books still "
+          "call them <i>Lansium parasiticum</i>. POWO lists pomelo and coconut as introduced to Malaysia; some older books say native."),
+         ("Facts and colours", "Facts were checked on 9 December 2026. Our research file links every fact to its source. "
+          "Real Colours are suggestions: real fruits vary.")]
 
 
 def p49():
-    rows = "".join(f'<div style="padding:7pt 0;border-bottom:1.5px dashed #BDBDBD"><b style="font-size:13pt">{E(t)}</b>'
-                   f'<div style="font-size:11pt;color:{SOFT}">{E(u)} · {E(w)}</div></div>' for t, u, w in SOURCES)
-    note = (f'<div class="box" style="padding:16pt 14pt 10pt;margin-top:auto"><div class="tab">Notes</div>'
-            f'<div style="font-size:11.5pt;line-height:1.45">Facts checked in December 2026. Each fact in this book is linked to its source in our research list. '
-            f'Native and Traveller badges follow Kew POWO native ranges.<br><b>Illustrations made with the help of digital tools.</b></div></div>')
-    return page("Research Sources & References", "Where our fruit facts come from.", f'<div style="flex:1;display:flex;flex-direction:column">{rows}{note}</div>', 49)
+    rows = "".join(f'<div style="padding:4.5pt 0;border-bottom:1.5px dashed #BDBDBD"><b style="font-size:12pt">{E(t)}</b>'
+                   f'<div style="font-size:10pt;color:{SOFT}">{E(u)} · {E(w)}</div></div>' for t, u, w in SOURCES)
+    notes = "".join(f'<div style="margin-bottom:5pt"><b style="color:{JUNGLE}">{t}</b> {d}</div>' for t, d in NOTES)
+    pub = ("© 2026 Little Blooms by Legacy. All rights reserved. Published by Little Blooms by Legacy, Malaysia. "
+           "You may print copies for your own family or one classroom. Please do not resell or share the file. "
+           "Original line art made with the help of digital tools.")
+    body = (f'<div style="flex:1;display:flex;flex-direction:column">{rows}'
+            f'<div class="box" style="padding:14pt 12pt 6pt;margin-top:12pt;font-size:10.3pt;line-height:1.32"><div class="tab">Botanical notes</div>{notes}</div>'
+            f'<div class="box" style="padding:14pt 12pt 8pt;margin-top:12pt;font-size:9.8pt;line-height:1.32"><div class="tab">About this book</div>{pub}</div></div>')
+    return page("Sources & Publishing Notes", "Where our fruit facts come from.", body, 49)
 
 
 def p50():
     pics = "".join(f'<div class="thumb" style="width:1.45in;height:1.45in;background:#fff;border-radius:50%;padding:10pt">'
                    f'<img src="{art(n)}"></div>' for n in ("Mangosteen", "Durian", "Rambutan"))
     blurb = ("Meet 30 amazing fruits from Malaysia, from spiky durian and hairy rambutan to Borneo's dabai and tarap. "
-             "Colour each fruit, read real facts checked by our team, trace its name and stamp your Fruit Passport. "
+             "Colour each fruit, read real facts from trusted sources, trace its name and stamp your Fruit Passport. "
              "With puzzles, a quiz and a Fruit Expert certificate.")
     body = f"""<div style="flex:1;background:{JUNGLE};border-radius:22px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40pt;text-align:center">
 <div style="font-family:'Baloo 2';font-weight:800;font-size:38pt;line-height:1">Tropical Fruits<br>of Malaysia</div>

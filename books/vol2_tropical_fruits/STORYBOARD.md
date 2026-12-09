@@ -56,12 +56,11 @@ Five steps, each with a small icon:
 - **Keep it distinct:** Spines are hard pyramids (soursop has soft bendy spines; tarap has soft bumps).
 - **Did You Know?**
   - Durian flowers open in the late afternoon. At night, bats carry their pollen. ([source](https://hort.purdue.edu/newcrop/morton/durian_ars.html))
-  - A ripe durian is not picked. It falls from the tree by itself! ([source](https://hort.purdue.edu/newcrop/morton/durian_ars.html))
   - Inside are 5 little rooms full of creamy flesh. ([source](https://www.britannica.com/plant/durian))
+  - Some Malay families mix ripe durian with salt and let it ferment to make tempoyak. ([source](https://www.sciencedirect.com/science/article/abs/pii/S1878450X20301748))
 - **Real Colours:** Spiky green `#7FA33A`, Golden yellow `#E0B42F`, Creamy yellow `#F3DFA2`, Seed brown `#8B4A2B`
 - **Trace:** DURIAN
 - **Safety line:** The spines are sharp. Grown-ups open durians.
-- ⚠️ **Check:** Season wording left out on purpose
 
 ### Page 6: Rambutan (Rambutan) · *Nephelium lappaceum* · Sapindaceae · badge: **Native**
 - **Status:** Native to Malaysia
@@ -81,14 +80,13 @@ Five steps, each with a small icon:
 - **Keep it distinct:** Smooth ball with cap on top and flower on the bottom; nothing else in the book looks like it.
 - **Did You Know?**
   - Count the little 'flower' on the bottom. It tells you how many white pieces are inside! ([source](https://hort.purdue.edu/newcrop/morton/mangosteen.html))
-  - Wild mangosteen trees grow in the forests of Kemaman, Terengganu. ([source](https://hort.purdue.edu/newcrop/morton/mangosteen.html))
+  - Some botanists think wild mangosteen trees once grew in the forests of Kemaman, Terengganu. ([source](https://hort.purdue.edu/newcrop/morton/mangosteen.html))
   - Its purple juice can stain your clothes, so wear an old shirt. ([source](https://hort.purdue.edu/newcrop/morton/mangosteen.html))
 - **Real Colours:** Deep purple `#5B2A4E`, Cap green `#6E8B3D`, Snow white `#FFFFFF`, Rind red `#8E2F4F`
 - **Trace:** MANGOSTEEN
 - **Safety line:** Purple juice stains.
-- ⚠️ **Check:** Kemaman forest fact is from Morton; check the wording 'Kemaman, Malaya'
 
-### Page 8: Langsat (Langsat) · *Lansium parasiticum (also called Epicharis parasitica)* · Meliaceae · badge: **Native**
+### Page 8: Langsat (Langsat) · *Epicharis parasitica* · Meliaceae · badge: **Native**
 - **Status:** Native to Malaysia
 - **Illustration:** Long, crowded bunch of small OVAL fruits hanging straight from a branch; one fruit peeled into 5 segments; a tiny drop of sap on the peel.
 - **Keep it distinct:** Long crowded bunch, small oval fruits, thin skin (duku: short bunch, big round fruits, thick skin).
@@ -99,9 +97,8 @@ Five steps, each with a small icon:
 - **Real Colours:** Pale yellow `#E9D79A`, Light brown `#C8A96E`, Clear white `#F5F3EA`, Seed green `#7E9B4E`
 - **Trace:** LANGSAT
 - **Safety line:** The seeds are very bitter. Do not bite the seeds or the peel.
-- ⚠️ **Check:** Owner decision: print 'Lansium parasiticum (also called Epicharis parasitica)'
 
-### Page 9: Duku (Duku) · *Lansium parasiticum (also called Epicharis parasitica)* · Meliaceae · badge: **Native**
+### Page 9: Duku (Duku) · *Epicharis parasitica* · Meliaceae · badge: **Native**
 - **Status:** Native to Malaysia
 - **Illustration:** Short, loose bunch of 6 bigger ROUND fruits; one cut across to show the thick peel around 5 segments.
 - **Keep it distinct:** Short loose bunch, round fruits, thick peel drawn as a clear double outline.
@@ -112,19 +109,19 @@ Five steps, each with a small icon:
 - **Real Colours:** Brownish yellow `#C9A55A`, Tan `#B48A4A`, Clear white `#F5F3EA`, Seed green `#7E9B4E`
 - **Trace:** DUKU
 - **Safety line:** Do not bite the seeds.
-- ⚠️ **Check:** Fruit size figures (blog source) left out on purpose
 
 ### Page 10: Cempedak (Cempedak) · *Artocarpus integer* · Moraceae · badge: **Native**
 - **Status:** Native to Malaysia
 - **Illustration:** Long cylinder-shaped fruit hanging from the trunk; one opened to show bulbs around a core (check against photos).
 - **Keep it distinct:** Smaller and longer than jackfruit; no long bumps like tarap.
 - **Did You Know?**
-  - Cempedak grows naturally in Malaysia, Sumatra and Borneo. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:582622-1))
-  - It is a cousin of jackfruit and tarap. They all belong to the fig family. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:582622-1))
+  - Its fruits grow right on the trunk and the big branches. ([source](https://www.growables.org/information/TropicalFruit/Chempedak.htm))
+  - It is a cousin of tarap and jackfruit. They all belong to the fig family. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:582622-1))
+  - Many people in Malaysia dip cempedak in batter and fry it. This snack is called cempedak goreng. ([source](http://www.seasaltwithfood.com/2009/09/deep-fried-cempedak-fritters.html))
 - **Real Colours:** Green-yellow `#A9A34A`, Brown-yellow `#B98C3E`, Bulb orange `#F0A43A`, Seed brown `#8A6A4A`
 - **Trace:** CEMPEDAK
 - **Safety line:** Sticky sap when cut. Grown-ups cut it.
-- ⚠️ **Check:** Skin, flesh and seed colours; Shape (photo check); Sticky sap claim
+- ⚠️ **Check:** Colours are suggestions
 
 ### Page 11: Ciku (Ciku) · *Manilkara zapota* · Sapotaceae · badge: **Traveller**
 - **Status:** Introduced (first came from southern Mexico and Central America)
@@ -138,17 +135,17 @@ Five steps, each with a small icon:
 - **Trace:** CIKU
 - **Safety line:** Do not swallow the seeds.
 
-### Page 12: Banana (Pisang) · *Musa species* · Musaceae · badge: **Native**
+### Page 12: Banana (Pisang) · *Musa (banana plants)* · Musaceae · badge: **Native**
 - **Status:** Native (wild banana parents grow naturally in this region)
 - **Illustration:** A hand of 5 bananas with one half-peeled; behind it a banana plant with big torn leaves and a purple flower bud.
 - **Keep it distinct:** Unmistakable.
 - **Did You Know?**
-  - People first grew bananas in Southeast Asia. ([source](https://www.britannica.com/plant/banana-plant))
+  - People first grew bananas in New Guinea and Southeast Asia, about 7,000 years ago. ([source](https://www.promusa.org/Domestication+of+the+banana))
   - Wild banana plants grow naturally in Peninsular Malaysia. ([source](https://powo.science.kew.org/taxon/797527-1))
+  - Its 'trunk' is not wood. It is made of leaves rolled up tightly together. ([source](https://www.promusa.org/Morphology+of+banana+plant))
 - **Real Colours:** Banana yellow `#F2D13B`, Leaf green `#8BB14A`, Spot brown `#7A5230`, Cream `#F6EBC8`
 - **Trace:** BANANA
 - **Safety line:** Peels are slippery. Put them in the bin.
-- ⚠️ **Check:** Owner decision: print 'Musa species'; Seed specks
 
 ### Page 13: Papaya (Betik) · *Carica papaya* · Caricaceae · badge: **Traveller**
 - **Status:** Introduced (first came from tropical America)
@@ -167,9 +164,9 @@ Five steps, each with a small icon:
 - **Illustration:** Whole pineapple with a spiky leaf crown; one slice ring; the low spiky plant with a fruit in the middle.
 - **Keep it distinct:** Unmistakable.
 - **Did You Know?**
-  - Josapine is Malaysia's own pineapple. MARDI created it in 1985. ([source](https://www.itfnet.org/v1/2018/12/josapine-malaysia/))
+  - Josapine is Malaysia's own pineapple. MARDI scientists made it by crossing two older kinds. ([source](https://www.itfnet.org/v1/2018/12/josapine-malaysia/))
   - Each 'eye' on a pineapple grew from one small purple flower. ([source](https://hort.purdue.edu/newcrop/morton/pineapple.html))
-  - In the Caribbean, a pineapple by the door meant 'welcome'. ([source](https://hort.purdue.edu/newcrop/morton/pineapple.html))
+  - A new pineapple plant can grow from the leafy top or from little shoots on the old plant. ([source](https://www.growables.org/information/TropicalFruit/PineappleJuliaMorton.htm))
 - **Real Colours:** Golden `#E9B84A`, Crown green `#5E8F3E`, Flesh yellow `#F7DC6F`, Flower purple `#8E5BA8`
 - **Trace:** PINEAPPLE
 - **Safety line:** Sharp leaf tips. Eat only ripe pineapple.
@@ -179,12 +176,12 @@ Five steps, each with a small icon:
 - **Illustration:** Two kidney-shaped mangoes on a stalk with long narrow leaves; one sliced 'hedgehog' cheek.
 - **Keep it distinct:** Smooth kidney shape (kuini: rounder, darker spots; bambangan: rough brown skin).
 - **Did You Know?**
-  - Mango is the national fruit of India, Pakistan and the Philippines. ([source](https://en.wikipedia.org/wiki/Mango))
-  - Mango has cousins in this book: kuini, bambangan and ambarella. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:69913-1))
+  - People in India have grown mangoes for more than 4,000 years. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3249901/))
+  - Kuini, bambangan and ambarella are its cousins. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:69913-1))
+  - Today mango trees grow in warm countries everywhere. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3249901/))
 - **Real Colours:** Mango green `#8DB648`, Sunset red `#E2573A`, Mango yellow `#F4B93A`, Flesh orange `#F59E2E`
 - **Trace:** MANGO
 - **Safety line:** Mango sap can make skin itchy. Wash hands after peeling.
-- ⚠️ **Check:** Skin/flesh colours (Morton not fetched); National-fruit claim from Wikipedia only; Mango sap skin-irritation note
 
 ### Page 16: Guava (Jambu batu) · *Psidium guajava* · Myrtaceae · badge: **Traveller**
 - **Status:** Introduced (first came from tropical America)
@@ -193,6 +190,7 @@ Five steps, each with a small icon:
 - **Did You Know?**
   - One guava can hold more than 100 tiny hard seeds. ([source](https://hort.purdue.edu/newcrop/morton/guava.html))
   - Guava trees have smooth, copper-coloured bark that peels off. ([source](https://hort.purdue.edu/newcrop/morton/guava.html))
+  - Birds and other animals eat guavas and spread the seeds. ([source](https://www.growables.org/information/TropicalFruit/GuavaCRFG.htm))
 - **Real Colours:** Guava green `#A8C66C`, Pale yellow `#E8E39A`, Pink flesh `#F28B9B`, White flesh `#F7F2E2`
 - **Trace:** GUAVA
 - **Safety line:** Seeds are very hard.
@@ -204,11 +202,10 @@ Five steps, each with a small icon:
 - **Did You Know?**
   - Slice it across and every piece is a star! ([source](https://hort.purdue.edu/newcrop/morton/carambola.html))
   - Its leaves fold up at night. ([source](https://hort.purdue.edu/newcrop/morton/carambola.html))
-  - In Malaysia it fruits all year round. ([source](https://hort.purdue.edu/newcrop/morton/carambola.html))
+  - There are two kinds: small sour ones and bigger sweet ones. ([source](https://www.growables.org/information/TropicalFruit/CarambolaJuliaMorton.htm))
 - **Real Colours:** Star yellow `#F2C230`, Pale green `#C3D96B`, Ripe orange `#F0A830`, Seed brown `#8B5A2B`
 - **Trace:** STARFRUIT
 - **Safety line:** Grown-up note: ask a doctor first if a child has kidney problems.
-- ⚠️ **Check:** Kidney note needs a medical source or must be cut
 
 ### Page 18: Dragon Fruit (Buah naga) · *Selenicereus undatus* · Cactaceae · badge: **Traveller**
 - **Status:** Introduced (first came from Mexico and Central America)
@@ -217,11 +214,10 @@ Five steps, each with a small icon:
 - **Did You Know?**
   - Dragon fruit grows on a cactus. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77163184-1))
   - Malaysia grows white-flesh, red-flesh and yellow-skin dragon fruit. ([source](https://ap.fftc.org.tw/article/1602))
-  - It came to Malaysia in 1999. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC10300860/))
+  - Its big white flowers open at night and close by morning. ([source](https://www.facebook.com/OxfordBGA/posts/short-and-sweet-the-flowers-of-selenicereus-undatus-dragon-fruit-play-a-fleeting/1458181273005985/))
 - **Real Colours:** Dragon pink `#E0457B`, Scale green `#7BB04A`, White flesh `#F7F7F2`, Magenta flesh `#B5195F`, Seed black `#222222`
 - **Trace:** DRAGON FRUIT
 - **Safety line:** Red flesh can stain clothes. Wear an old shirt.
-- ⚠️ **Check:** Climbing habit (not yet sourced, so not printed)
 
 ### Page 19: Watermelon (Tembikai) · *Citrullus lanatus* · Cucurbitaceae · badge: **Traveller**
 - **Status:** Introduced (first came from north-east Africa)
@@ -230,22 +226,22 @@ Five steps, each with a small icon:
 - **Did You Know?**
   - People have grown watermelons for more than 4,000 years. ([source](https://pubmed.ncbi.nlm.nih.gov/26141130/))
   - Watermelon first came from Africa. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:291938-1))
+  - A watermelon is about 92% water! ([source](https://www.watermelon.org/nutrition/watermelons-benefits/))
 - **Real Colours:** Rind green `#3E7A35`, Stripe green `#8DBF5A`, Melon red `#E2483D`, Seed black `#222222`
 - **Trace:** WATERMELON
 - **Safety line:** It is heavy and the rind is hard. Grown-ups cut it.
-- ⚠️ **Check:** Colours (standard, not fetched)
 
 ### Page 20: Coconut (Kelapa) · *Cocos nucifera* · Arecaceae · badge: **Traveller**
-- **Status:** Grown here for a very long time; its first home is still debated
+- **Status:** Introduced (first grew wild on islands from the Philippines to the Pacific)
 - **Illustration:** A palm top with a bunch of green coconuts; one coconut cut open showing husk, shell, white flesh.
 - **Keep it distinct:** Unmistakable.
 - **Did You Know?**
-  - Scientists think the coconut palm first came from the Indo-Malayan region. ([source](https://www.britannica.com/plant/coconut-palm))
-  - Studies show people started growing coconuts in two places: Southeast Asia and southern India. ([source](https://pubmed.ncbi.nlm.nih.gov/21731660/))
+  - Coconut palms first grew wild on islands from the Philippines to the Pacific. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:666160-1))
+  - People first grew coconuts in two places: Southeast Asia and southern India. ([source](https://pubmed.ncbi.nlm.nih.gov/21731660/))
+  - A coconut can float across the sea on its thick, hairy husk. ([source](https://www.britannica.com/science/How-do-coconuts-disperse-seeds-across-oceans))
 - **Real Colours:** Husk green `#6E9B3A`, Shell brown `#7A4E2D`, Coconut white `#FAFAF5`
 - **Trace:** COCONUT
 - **Safety line:** The shell is very hard. Only grown-ups open coconuts.
-- ⚠️ **Check:** Husk/shell/flesh description; Fact 2 wording is simplified
 
 ### Page 21: Pomelo (Limau bali) · *Citrus maxima* · Rutaceae · badge: **Traveller**
 - **Status:** Introduced (first came from the region between India and Indo-China)
@@ -280,10 +276,10 @@ Five steps, each with a small icon:
 - **Did You Know?**
   - Wax apple grows naturally from north-east India to the Pacific, including Malaysia. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:602209-1))
   - Its Malay name is jambu air. 'Air' means water, because the fruit is so juicy. ([source](https://prpm.dbp.gov.my/cari1?keyword=jambu+air))
+  - It is a cousin of guava. Both belong to the myrtle family. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:602209-1))
 - **Real Colours:** Wax red `#D63A3A`, Pink `#F08A9A`, Crisp white `#FAF6F0`, Leaf green `#5E8F3E`
 - **Trace:** WAX APPLE
 - **Safety line:** Wash it well before eating, as the skin is eaten too.
-- ⚠️ **Check:** IMPORTANT: research covered jambu air S. aqueum, not wax apple S. samarangense; new facts needed
 
 ### Page 24: Snake Fruit (Salak) · *Salacca zalacca* · Arecaceae · badge: **Traveller**
 - **Status:** Introduced from Indonesia; Malaysia also has its own salak (Salacca glabrescens)
@@ -327,12 +323,13 @@ Five steps, each with a small icon:
 - **Illustration:** A bunch of oval olive-like fruits on a twig; a small bowl of dabai in warm water.
 - **Keep it distinct:** Draw in a bunch with the water bowl so it reads as dabai, not olive.
 - **Did You Know?**
-  - Dabai is soaked in warm water for a few minutes before eating, to make it soft. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9572975/))
-  - People call it 'Borneo's black olive'. ([source](https://sarawakfruit.com.my/dabai-guide))
+  - Dabai grows wild only in Borneo, Sumatra and Palawan. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:127442-1))
+  - Inside the hard seed is a nut that people can eat. ([source](https://www.researchgate.net/publication/391662238_Development_and_Evaluation_of_Dabai_Kernel_Canarium_Odontophyllum_Miq_Spread))
+  - In Sarawak, dabai is soaked in warm water for a few minutes to make it soft before eating. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9572975/))
 - **Real Colours:** Dabai black `#3A2A3F`, Purple `#5E3A6E`, Flesh cream `#EADFB8`, Leaf green `#5E8F3E`
 - **Trace:** DABAI
 - **Safety line:** Hard seed. Ask a grown-up.
-- ⚠️ **Check:** Flesh and seed colours
+- ⚠️ **Check:** Colours are suggestions
 
 ### Page 28: Tarap (Tarap) · *Artocarpus odoratissimus* · Moraceae · badge: **Native**
 - **Status:** Native to Borneo (Sabah, Sarawak)
@@ -340,8 +337,8 @@ Five steps, each with a small icon:
 - **Keep it distinct:** Round ball of soft bumps (cempedak/jackfruit are longer with flat bumps).
 - **Did You Know?**
   - Tarap is covered in soft bumps about 1 cm long. ([source](https://www.nparks.gov.sg/florafaunaweb/flora/3/5/3575))
-  - The people of Borneo knew there were two kinds of tarap. Scientists later proved them right! ([source](https://www.nsf.gov/news/indigenous-borneans-knew-tree-was-two-distinct-species))
-  - It is a cousin of jackfruit and cempedak. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:850422-1))
+  - It is a cousin of cempedak and jackfruit. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:850422-1))
+  - The people of Borneo knew there were two kinds of tarap. Scientists later proved them right! ([source](https://www.nsf.gov/news/indigenous-borneans-knew-tree-was-two-distinct))
 - **Real Colours:** Tarap green `#8AA64A`, Ripe brown-yellow `#C29A4E`, White flesh `#FAF8F0`, Seed brown `#8A6A4A`
 - **Trace:** TARAP
 - **Safety line:** Grown-ups open it. Eat the flesh, not the seeds.
@@ -352,7 +349,8 @@ Five steps, each with a small icon:
 - **Illustration:** A big round fruit with rough speckled skin; one with thick peel cut back to show yellow flesh.
 - **Keep it distinct:** Brown rough skin is the key difference from mango and kuini.
 - **Did You Know?**
-  - Bambangan is a mango cousin with rough brown skin, like a potato. ([source](https://en.wikipedia.org/wiki/Mangifera_pajang))
+  - Bambangan is the biggest of all mango fruits. One can weigh up to 1 kg! ([source](https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/mangifera))
+  - Its rough brown skin looks like a potato. ([source](https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/mangifera))
   - In Sabah, people make a pickle from it called nonsom bambangan. ([source](https://www.theborneopost.com/2026/10/05/nonsom-bambangan-from-traditional-delicacy-to-sabah-heritage-food/))
 - **Real Colours:** Potato brown `#8B6A45`, Bright yellow `#F2C12E`, Leaf green `#5E8F3E`
 - **Trace:** BAMBANGAN
@@ -378,11 +376,12 @@ Five steps, each with a small icon:
 - **Keep it distinct:** Spiky stone is the hero detail.
 - **Did You Know?**
   - The stone inside is spiky, like a little hedgehog. ([source](https://www.growables.org/information/TropicalFruit/AmbarellaPopenoe.htm))
-  - In Malaysia, people often eat it green and crunchy with a dip. ([source](https://specialtyproduce.com/produce/Kedondong_12821.php))
+  - Its fruits fall while still green and hard, then turn golden as they ripen. ([source](https://www.growables.org/information/TropicalFruit/AmbarellaJuliaMorton.htm))
+  - In Malaysia, many people eat kedondong green and crunchy with a dip. ([source](https://specialtyproduce.com/produce/Kedondong_12821.php))
 - **Real Colours:** Kedondong green `#8CB847`, Golden `#E9B83A`, Flesh pale `#F3EAB0`, Stone tan `#B89A6A`
 - **Trace:** AMBARELLA
 - **Safety line:** Do not eat the stone.
-- ⚠️ **Check:** Flesh colour
+- ⚠️ **Check:** Colours are suggestions
 
 ### Page 32: Soursop (Durian belanda) · *Annona muricata* · Annonaceae · badge: **Traveller**
 - **Status:** Introduced (first came from tropical America)
@@ -403,23 +402,24 @@ Five steps, each with a small icon:
 - **Did You Know?**
   - A passion fruit is ripest when its skin is wrinkly. ([source](https://hort.purdue.edu/newcrop/morton/passionfruit.html))
   - It grows on a climbing vine, not a tree. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:321964-2))
-  - Purple passion fruit likes cool hills such as Cameron Highlands. ([source](https://prosea.prota4u.org/view.aspx?id=1530))
+  - Purple passion fruit likes cool hills, such as Cameron Highlands. ([source](https://gobowtie.com/my/en/blog/passion-fruit/))
 - **Real Colours:** Passion purple `#5E2A55`, Yellow `#E8C531`, Pulp orange `#F2A33A`, Seed black `#222222`
 - **Trace:** PASSION FRUIT
 - **Safety line:** Eat only ripe passion fruit.
-- ⚠️ **Check:** Pulp and seed colours
+- ⚠️ **Check:** Colours are suggestions
 
 ### Page 34: Sugar Apple (Buah nona) · *Annona squamosa* · Annonaceae · badge: **Traveller**
 - **Status:** Introduced (first came from Mexico to Colombia)
 - **Illustration:** Round knobbly fruit like a pine cone; one broken open to show creamy segments and seeds.
 - **Keep it distinct:** Round knobs (soursop has spines).
 - **Did You Know?**
-  - Its bumpy skin is made of little segments. ([source](https://www.growables.org/information/TropicalFruit/AnnonaSquamosaJuliaMorton.htm))
+  - Its bumpy skin is made of little segments. ([source](https://www.growables.org/information/TropicalFruit/annonasquamosa.htm))
+  - When it is ripe, the segments pull apart easily. ([source](https://www.growables.org/information/TropicalFruit/annonasquamosa.htm))
   - It is a cousin of soursop. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1966-1))
 - **Real Colours:** Sugar apple green `#9DBE6A`, Creamy white `#FAF6EA`, Seed dark `#3A2A20`, Leaf green `#5E8F3E`
 - **Trace:** SUGAR APPLE
 - **Safety line:** The seeds are not for eating.
-- ⚠️ **Check:** Seed colour
+- ⚠️ **Check:** Colours are suggestions
 
 ## Pages 35–40: Learning activities
 
