@@ -183,7 +183,7 @@ Five steps, each with a small icon:
   - Mango has cousins in this book: kuini, bambangan and ambarella. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:69913-1))
 - **Real Colours:** Mango green `#8DB648`, Sunset red `#E2573A`, Mango yellow `#F4B93A`, Flesh orange `#F59E2E`
 - **Trace:** MANGO
-- **Safety line:** Not printed until verified.
+- **Safety line:** Mango sap can make skin itchy. Wash hands after peeling.
 - ⚠️ **Check:** Skin/flesh colours (Morton not fetched); National-fruit claim from Wikipedia only; Mango sap skin-irritation note
 
 ### Page 16: Guava (Jambu batu) · *Psidium guajava* · Myrtaceae · badge: **Traveller**
@@ -244,7 +244,7 @@ Five steps, each with a small icon:
   - Studies show people started growing coconuts in two places: Southeast Asia and southern India. ([source](https://pubmed.ncbi.nlm.nih.gov/21731660/))
 - **Real Colours:** Husk green `#6E9B3A`, Shell brown `#7A4E2D`, Coconut white `#FAFAF5`
 - **Trace:** COCONUT
-- **Safety line:** Not printed.
+- **Safety line:** The shell is very hard. Only grown-ups open coconuts.
 - ⚠️ **Check:** Husk/shell/flesh description; Fact 2 wording is simplified
 
 ### Page 21: Pomelo (Limau bali) · *Citrus maxima* · Rutaceae · badge: **Traveller**
@@ -270,7 +270,7 @@ Five steps, each with a small icon:
   - Even its leaves and flowers smell of resin. ([source](https://www.nparks.gov.sg/florafaunaweb/flora/5/6/5626))
 - **Real Colours:** Kuini green `#B9C25A`, Ripe yellow `#D9C24A`, Flesh orange `#F2A33A`, Stone tan `#C9B07A`
 - **Trace:** KUINI
-- **Safety line:** Not printed until verified.
+- **Safety line:** Ask a grown-up to peel it. The sap can make skin itchy.
 - ⚠️ **Check:** Shape difference from mango (photo check); Do not call it native
 
 ### Page 23: Wax Apple (Jambu air) · *Syzygium samarangense* · Myrtaceae · badge: **Native**
