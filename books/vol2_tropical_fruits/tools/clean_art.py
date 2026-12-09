@@ -7,11 +7,15 @@ import sys
 
 from PIL import Image, ImageOps
 
+MIN_W = 2200                   # about 7.3 in at 300 DPI, the width of the art area
 WHITE_AT, BLACK_AT = 205, 95   # >= WHITE_AT becomes white, <= BLACK_AT becomes black
 
 
 def clean(src, dst):
     g = ImageOps.grayscale(Image.open(src))
+    if g.width < MIN_W:  # small downloads: upscale before thresholding so edges stay smooth in print
+        k = -(-MIN_W // g.width)
+        g = g.resize((g.width * k, g.height * k), Image.LANCZOS)
     lut = [255 if v >= WHITE_AT else 0 if v <= BLACK_AT else round((v - BLACK_AT) * 255 / (WHITE_AT - BLACK_AT))
            for v in range(256)]
     g = g.point(lut)
