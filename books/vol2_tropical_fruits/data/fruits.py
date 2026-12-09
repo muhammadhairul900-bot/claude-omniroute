@@ -95,7 +95,7 @@ FRUITS = [
          safety="Sticky sap. Grown-ups cut it.", season="Not printed.",
          verify=["Skin, flesh and seed colours (Morton page blocked)"]),
     dict(en="Banana", ms="Pisang", sci="Musa species", family="Musaceae",
-         status="Wild banana parents are native to this region", powo="https://powo.science.kew.org/taxon/797527-1",
+         status="Native (wild banana parents grow naturally in this region)", powo="https://powo.science.kew.org/taxon/797527-1",
          skin="Green, turning yellow with brown spots", flesh="Cream", seeds="Tiny black specks (verify)",
          facts=[("People first grew bananas in Southeast Asia.", "https://www.britannica.com/plant/banana-plant"),
                 ("Wild banana plants grow naturally in Peninsular Malaysia.", "https://powo.science.kew.org/taxon/797527-1")],

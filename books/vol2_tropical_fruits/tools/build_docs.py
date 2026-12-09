@@ -71,7 +71,7 @@ Five steps, each with a small icon:
 ### Page 4: Hello From Malaysia!
 - Short text, about 60 words: Malaysia is warm and rainy all year, so many fruits grow here. Some fruits grew in our forests first. Others travelled from faraway places like America and Africa. Look for the "Native" and "Traveller" badges on each page!
 - **B&W art:** a kampung fruit orchard with a wooden house, a durian tree, a banana plant and a coconut palm, ready to colour.
-- **Note:** 15 of the 30 fruits are native and 15 were brought in (Kew POWO). This becomes a "Native / Traveller" badge on every fruit page.
+- **Note:** 14 of the 30 fruits are native and 16 came from elsewhere (Kew POWO; coconut counted as a traveller because its first home is debated, salak because the art shows the Indonesian type). This becomes a "Native / Traveller" badge on every fruit page.
 """
 
 BACK = """\
