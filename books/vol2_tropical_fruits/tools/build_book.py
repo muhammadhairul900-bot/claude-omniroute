@@ -23,7 +23,7 @@ def cover():
 
 pages = {1: cover(), **X.build()}
 for i, f in enumerate(FRUITS):
-    pages[5 + i] = fruit_page(f, 5 + i, art=X.art(f["en"]))
+    pages[5 + i] = fruit_page(f, 5 + i, art=X.art(f["en"]), mini=X.art(f["en"]).replace("art/canva/", "art/colour/"))
 assert sorted(pages) == list(range(1, 51)), sorted(set(range(1, 51)) - set(pages))
 (ROOT / "build").mkdir(exist_ok=True)
 (ROOT / "build/book.html").write_text(

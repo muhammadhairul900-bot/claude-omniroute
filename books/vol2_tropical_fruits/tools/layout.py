@@ -64,7 +64,7 @@ html, body {{ background: #fff; color: {INK}; font-family: 'Andika', sans-serif;
 .notes li.her::before {{ background: {JUNGLE}; border-radius: 1pt; transform: rotate(45deg); }}
 .her small {{ display: block; font-family: 'Baloo 2'; font-weight: 700; font-size: 8.5pt; letter-spacing: .6pt; color: {JUNGLE}; line-height: 1; margin-bottom: 1pt; }}
 .mini {{ width: 0.95in; height: 1.05in; flex: none; display: flex; align-items: center; justify-content: center; }}
-.mini img {{ max-height: 100%; }}
+.mini img {{ max-height: 100%; max-width: 100%; }}
 .mini .ph {{ font-size: 8pt; color: #9A9A9A; border: 1.5px dashed #C9C9C9; border-radius: 10px; padding: 8pt; }}
 
 /* trace */
@@ -150,7 +150,7 @@ def fruit_page(f, page_no, art=None, mini=None):
   <div class="art">{art_html}</div>
   <div class="cards">
     <div class="card notes"><div class="tab">{LENS} Did You Know?</div><ul>{facts}</ul><div class="tip">{WARN}<span><b>Grown-up tip:</b> {html.escape(f['safety'])}</span></div></div>
-    <div class="card palette"><div class="tab">{BRUSH} Real Colours</div><div class="dots">{dots}</div></div>
+    <div class="card palette"><div class="tab">{BRUSH} Real Colours</div><div class="dots">{dots}</div>{f'<div class="mini"><img src="{mini}" alt=""></div>' if mini else ''}</div>
   </div>
   <div class="trace"><label>Trace the name</label>{guide_svg(f['en'])}</div>
   <div class="foot"><div>Colour · Learn · Explore</div>
