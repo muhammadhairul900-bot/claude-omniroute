@@ -37,7 +37,7 @@ def regions(name):
     # the background is every region touching the border
     border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     sizes = ndi.sum(np.ones_like(lab), lab, index=np.arange(n + 1))
-    order = [i for i in np.argsort(-sizes) if i and i not in border and sizes[i] >= 25]
+    order = [i for i in np.argsort(-sizes) if i and i not in border and sizes[i] >= 3]
     ids = {int(r): k + 1 for k, r in enumerate(order)}          # stable numbering: biggest first
     return ink, lab, border, ids
 
@@ -85,10 +85,13 @@ def colourize(name, assign, palette):
             for r in list(rest):
                 ring = ndi.binary_dilation(lab == r, iterations=4) & ~(lab == r)
                 nb = lab[ring]; nb = nb[nb > 0]
+                if np.isin(nb, list(border)).any():   # edge bits (spines on a rind) keep the "*" colour
+                    continue
                 if nb.size:
-                    top = np.bincount(nb).argmax()
-                    if col.get(top) in want:
-                        col[r] = col[top]; rest.remove(r)
+                    cs = [col.get(int(v)) for v in nb]
+                    best = max(want, key=cs.count)
+                    if cs.count(best) >= 0.6 * len(cs):
+                        col[r] = best; rest.remove(r)
     if "*" in assign:                          # one colour for every region not listed
         c = palette.get(assign["*"]) or EXTRA[assign["*"]]
         col.update({r: c for r in rest}); rest = []
@@ -105,8 +108,36 @@ def colourize(name, assign, palette):
                 left.append(r)
         rest = left
     rgb = np.full(ink.shape + (3,), 255, np.uint8)
+    if "pockets" in assign:                    # open-ended shapes (cut branches): background that closes off at k px
+        k, cname, *more = assign["pockets"]           # walls: image sides the drawing runs off ("l","t","r","b")
+        walls = more[0] if more else ""
+        wall = ndi.binary_dilation(ink, iterations=k) if k else ink.copy()
+        for x0, y0, x1, y1 in (more[1] if len(more) > 1 else []):   # extra straight walls to close a cut-off shape
+            for t in np.linspace(0, 1, 400):
+                wall[int(y0 + (y1 - y0) * t), int(x0 + (x1 - x0) * t)] = True
+        for side, sl in (("l", np.s_[:, 0]), ("r", np.s_[:, -1]), ("t", np.s_[0]), ("b", np.s_[-1])):
+            if side in walls:
+                wall[sl] = True
+        lab2, _ = ndi.label(~wall)
+        edges = [lab2[sl] for side, sl in (("t", np.s_[0]), ("b", np.s_[-1]), ("l", np.s_[:, 0]), ("r", np.s_[:, -1])) if side not in walls]
+        outside = set(np.unique(np.concatenate(edges))) - {0}
+        pocket = ndi.binary_dilation((lab2 > 0) & ~np.isin(lab2, list(outside)), iterations=max(k, 1)) & np.isin(lab, list(border)) & ~ink
+        rgb[pocket] = tuple(int((palette.get(cname) or EXTRA[cname])[i:i + 2], 16) for i in (1, 3, 5))
     for r, c in col.items():
         rgb[lab == r] = tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+    if "leftfill" in assign:                   # a trunk cut off by the left edge: background left of the drawing, row by row
+        cname, ymax, xmax = assign["leftfill"]
+        c = tuple(int((palette.get(cname) or EXTRA[cname])[i:i + 2], 16) for i in (1, 3, 5))
+        filled = np.isin(lab, list(col))
+        for y in range(min(ymax, lab.shape[0])):
+            xs = np.nonzero(filled[y])[0]
+            x1 = min(xs[0] if xs.size else xmax, xmax)
+            row = np.isin(lab[y, :x1], list(border)) & ~ink[y, :x1]
+            rgb[y, :x1][row] = c
+    for k, w, cname in assign.get("rim", []):      # e.g. soursop: rind and flesh are one region; colour the outer band
+        reg = lab == num[k]
+        band = reg & (ndi.distance_transform_edt(~np.isin(lab, list(border))) <= w)
+        rgb[band] = tuple(int((palette.get(cname) or EXTRA[cname])[i:i + 2], 16) for i in (1, 3, 5))
     filled = np.isin(lab, list(col))
     if name in CLOSE:
         gap = (lab == 0) & ~ink
