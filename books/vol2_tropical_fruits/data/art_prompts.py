@@ -1,0 +1,46 @@
+"""Canva generate-image prompts for the 30 fruit illustrations (one shared style line)."""
+
+STYLE = ("Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, "
+         "consistent medium-thick outlines, smooth closed shapes, large open areas easy for a 7-year-old to colour, "
+         "botanically accurate. No shading, no grey, no hatching, no gradients, no colour, no background scenery, "
+         "no text, no watermark, no border. Centred with generous white margin, nothing cropped.")
+
+SUBJECT = {
+    "Durian": "A DURIAN (Durio zibethinus): one whole oval durian with a short woody stalk, covered all over in sharp pyramid-shaped spines; beside it a second durian cut straight across its middle (cross-section seen face-on) showing a thick spiky rind and EXACTLY FIVE segments arranged like a five-pointed star, each holding one smooth creamy pod; two long pointed durian leaves.",
+    "Rambutan": "A bunch of 5 RAMBUTAN fruits (Nephelium lappaceum) on a twig: oval fruits covered in long, soft, curly hair-like spines; one fruit half-peeled showing smooth translucent oval flesh; two compound leaves with oval leaflets.",
+    "Mangosteen": "MANGOSTEEN (Garcinia mangostana): one round smooth fruit with a four-petalled leafy cap and short stem on top; one fruit turned upside down showing the small 6-lobed flower-like scar on its bottom; one fruit cut in half across showing a thick rind and 6 white wedge-shaped segments in a circle; one glossy oval leaf.",
+    "Langsat": "A long, crowded hanging bunch of about 15 small OVAL LANGSAT fruits (Lansium parasiticum) on a woody stem, fruits packed closely together; one fruit peeled open showing 5 translucent segments; one long leaf.",
+    "Duku": "A short, loose bunch of 6 larger ROUND DUKU fruits (Lansium parasiticum, Malaysian fruit) on a woody stem with space between the fruits; one fruit cut in half across showing a thick peel drawn as a clear double outline around 5 segments; one leaf.",
+    "Cempedak": "A CEMPEDAK fruit (Artocarpus integer): one long cylinder-shaped fruit hanging from a short stalk on a tree trunk, skin covered in small flat hexagon-like bumps; one opened fruit showing many oval fleshy bulbs attached around a central core; two oval leaves.",
+    "Jackfruit": "A huge JACKFRUIT (Artocarpus heterophyllus) growing directly from a thick tree trunk, oblong, covered in tiny spiky hexagonal bumps; a small child's hand beside it for scale; one jackfruit cut in half lengthwise showing many bulbs with seeds around a core; a few leaves.",
+    "Banana": "A hand of five BANANAS, one half-peeled; behind it a banana plant with a few big long leaves with torn edges and a hanging teardrop-shaped banana flower bud.",
+    "Papaya": "A PAPAYA: one whole pear-shaped papaya and one papaya cut in half lengthwise showing a central hollow filled with many round seeds; behind them a slender papaya plant stem with large deeply lobed hand-shaped leaves and fruits clustered under the crown.",
+    "Pineapple": "A PINEAPPLE: one whole pineapple with diamond-patterned eyes and a spiky leaf crown; one round slice ring; behind it a low pineapple plant with long sword-shaped spiky leaves.",
+    "Mango": "Two MANGOES (Mangifera indica) hanging on a stalk with long narrow lance-shaped leaves; smooth kidney-shaped fruits; one mango cheek sliced and cubed into a hedgehog grid.",
+    "Guava": "A GUAVA (Psidium guajava) twig: one round guava with a small crown of dried sepals at its bottom end, one guava cut in half showing thick flesh and many tiny seeds in the centre, oval leaves with clear parallel veins.",
+    "Starfruit": "A STARFRUIT (Averrhoa carambola): one whole oblong fruit with five deep ridges, plus three star-shaped slices each showing five points; a twig with small oval leaflets.",
+    "Dragon Fruit": "A DRAGON FRUIT (Selenicereus undatus): one whole oval fruit covered in curling leaf-like scales with pointed tips, one fruit cut in half showing flesh dotted with many tiny seeds; part of a three-sided climbing cactus stem with wavy edges.",
+    "Watermelon": "A WATERMELON lying on the ground on its vine: a large oval fruit with wavy stripes, curly tendrils and lobed leaves; one triangle slice with seeds and a rind.",
+    "Coconut": "The top of a COCONUT PALM with feathery fronds and a bunch of round coconuts; one coconut cut in half showing the thick fibrous husk, the hard shell and the white flesh layer inside.",
+    "Pomelo": "A POMELO (Citrus maxima): one big round, slightly pear-shaped citrus fruit with a leaf; one cut in half across showing a very thick pith ring and 12 juicy segments radiating from the centre.",
+    "Kuini": "KUINI fruit (Mangifera odorata), a Malaysian mango relative: two plump oval fruits hanging on a stalk with long leathery leaves; one fruit cut open showing fibrous flesh around a large flat stone.",
+    "Wax Apple": "A cluster of WAX APPLES (jambu air, Syzygium samarangense): bell-shaped fruits with a wide dented bottom with four small sepals, shiny skin shown by simple highlight lines; one fruit cut in half lengthwise showing spongy flesh; long oval leaves.",
+    "Snake Fruit": "SALAK snake fruit (Salacca zalacca): a cluster of pear-shaped fruits covered in overlapping scales like snake skin, each with a pointed tip; one peeled fruit showing three smooth lobes of flesh; spiny palm fronds at the base.",
+    "Pulasan": "PULASAN fruits (Nephelium ramboutan-ake) on a twig: egg-shaped fruits covered in short thick cone-shaped bumps (not hairs); one fruit opened showing smooth flesh; compound leaves.",
+    "Mata Kucing": "MATA KUCING fruits (wild longan): a spray of small round smooth fruits on thin branching stalks; one peeled fruit showing translucent flesh with a large round shiny dark seed visible like an eye; narrow leaves.",
+    "Dabai": "DABAI fruits (Canarium odontophyllum) from Borneo: a bunch of oval olive-like fruits on a twig with compound leaves; beside it a small bowl of dabai fruits soaking in warm water with gentle steam lines.",
+    "Tarap": "TARAP fruit (Artocarpus odoratissimus) from Borneo: one large round fruit covered all over in soft finger-like bumps; one fruit broken open showing many white pulpy segments each with a seed, around a central core; one large lobed leaf.",
+    "Bambangan": "BAMBANGAN (Mangifera pajang), a wild mango from Borneo: one large round fruit with rough, thick, potato-like skin dotted with tiny specks; one fruit with its thick peel partly pulled back like a banana showing juicy flesh; long leaves.",
+    "Sentul": "SENTUL / santol fruits (Sandoricum koetjape) on a twig with three-leaflet leaves: round fruits with soft fuzzy skin; one fruit cut in half showing white cotton-like segments with a few large seeds.",
+    "Ambarella": "AMBARELLA / kedondong fruits (Spondias dulcis) hanging on long stalks with compound leaves: smooth oval fruits; one fruit cut in half showing flesh around a spiky, fibrous stone like a little hedgehog.",
+    "Soursop": "SOURSOP (Annona muricata): one large heart-shaped, slightly lopsided fruit covered in soft curved spines; one cut in half showing white fibrous flesh with many dark oval seeds; glossy oval leaves.",
+    "Passion Fruit": "PASSION FRUIT vine: round fruits, one with wrinkled skin, curly tendrils, three-lobed leaves and one passion flower with a fringed ring of thread-like filaments; one fruit cut in half showing pulp full of seeds.",
+    "Sugar Apple": "SUGAR APPLE (Annona squamosa): one round knobbly fruit made of bumpy rounded segments like a pine cone; one fruit broken open showing creamy segments with dark seeds; narrow leaves.",
+}
+
+
+def prompt(name):
+    return f"{SUBJECT[name]} {STYLE}"
+
+
+assert len(SUBJECT) == 30
