@@ -77,12 +77,22 @@ def colourize(name, assign, palette):
             skip.add(num[k])
         else:
             col[num[k]] = palette.get(cname) or EXTRA[cname]
+    for x0, y0, x1, y1, cname in assign.get("boxes", []):   # unlisted regions centred in a box take its colour
+        for r in ids:
+            if r not in col and r not in skip:
+                ys, xs = np.nonzero(lab == r)
+                if x0 <= xs.mean() <= x1 and y0 <= ys.mean() <= y1:
+                    col[r] = palette.get(cname) or EXTRA[cname]
     # spread colours to unassigned regions through shared borders (lines are 1-3 px thick)
     rest = [r for r in ids if r not in col and r not in skip]
     if spread:
         want = {palette.get(c) or EXTRA[c] for c in spread}
+        far = assign.get("spread_far", 0)      # only regions at least this far from the outside may take a spread colour
+        dist_out = ndi.distance_transform_edt(~np.isin(lab, list(border))) if far else None
         for _ in range(3):
             for r in list(rest):
+                if far and dist_out[lab == r].min() < far:
+                    continue
                 ring = ndi.binary_dilation(lab == r, iterations=4) & ~(lab == r)
                 nb = lab[ring]; nb = nb[nb > 0]
                 if np.isin(nb, list(border)).any():   # edge bits (spines on a rind) keep the "*" colour
@@ -136,7 +146,8 @@ def colourize(name, assign, palette):
             rgb[y, :x1][row] = c
     for k, w, cname in assign.get("rim", []):      # e.g. soursop: rind and flesh are one region; colour the outer band
         reg = lab == num[k]
-        band = reg & (ndi.distance_transform_edt(~np.isin(lab, list(border))) <= w)
+        shape = ndi.binary_fill_holes(ndi.binary_dilation(reg, iterations=3))
+        band = reg & (ndi.distance_transform_edt(shape) <= w + 3)
         rgb[band] = tuple(int((palette.get(cname) or EXTRA[cname])[i:i + 2], 16) for i in (1, 3, 5))
     filled = np.isin(lab, list(col))
     if name in CLOSE:
