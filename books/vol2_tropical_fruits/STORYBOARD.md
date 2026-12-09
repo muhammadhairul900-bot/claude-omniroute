@@ -55,9 +55,9 @@ Five steps, each with a small icon:
 - **Illustration:** Whole oval fruit with pyramid spines and a thick stalk; one opened shell showing the 5 rooms with pods; 2 long glossy pointed leaves.
 - **Keep it distinct:** Spines are hard pyramids (soursop has soft bendy spines; tarap has soft bumps).
 - **Did You Know?**
-  - Durian flowers open in the evening. Bats visit them at night and carry their pollen. ([source](https://hort.purdue.edu/newcrop/morton/durian_ars.html))
+  - Durian flowers open in the late afternoon. At night, bats carry their pollen. ([source](https://hort.purdue.edu/newcrop/morton/durian_ars.html))
   - A ripe durian is not picked. It falls from the tree by itself! ([source](https://hort.purdue.edu/newcrop/morton/durian_ars.html))
-  - Inside, a durian has 5 little rooms filled with creamy flesh. ([source](https://www.britannica.com/plant/durian))
+  - Inside are 5 little rooms full of creamy flesh. ([source](https://www.britannica.com/plant/durian))
 - **Real Colours:** Spiky green `#7FA33A`, Golden yellow `#E0B42F`, Creamy yellow `#F3DFA2`, Seed brown `#8B4A2B`
 - **Trace:** DURIAN
 - **Safety line:** The spines are sharp. Grown-ups open durians.
@@ -147,7 +147,7 @@ Five steps, each with a small icon:
   - Wild banana plants grow naturally in Peninsular Malaysia. ([source](https://powo.science.kew.org/taxon/797527-1))
 - **Real Colours:** Banana yellow `#F2D13B`, Leaf green `#8BB14A`, Spot brown `#7A5230`, Cream `#F6EBC8`
 - **Trace:** BANANA
-- **Safety line:** None needed.
+- **Safety line:** Peels are slippery. Put them in the bin.
 - ⚠️ **Check:** Owner decision: print 'Musa species'; Seed specks
 
 ### Page 13: Papaya (Betik) · *Carica papaya* · Caricaceae · badge: **Traveller**
@@ -156,8 +156,8 @@ Five steps, each with a small icon:
 - **Keep it distinct:** Star-shaped seed hollow.
 - **Did You Know?**
   - A papaya plant is really a giant herb, not a tree. ([source](https://hort.purdue.edu/newcrop/morton/papaya_ars.html))
-  - Cut it in half and you will find a star-shaped hollow full of black seeds. ([source](https://hort.purdue.edu/newcrop/morton/papaya_ars.html))
-  - Papaya reached Malacca from the Philippines more than 400 years ago. ([source](https://hort.purdue.edu/newcrop/morton/papaya_ars.html))
+  - Cut it in half to find a hollow full of shiny black seeds. ([source](https://hort.purdue.edu/newcrop/morton/papaya_ars.html))
+  - Papaya reached Malacca from the Philippines over 400 years ago. ([source](https://hort.purdue.edu/newcrop/morton/papaya_ars.html))
 - **Real Colours:** Unripe green `#7DAA45`, Ripe yellow `#F2A93B`, Salmon flesh `#F08A5D`, Seed black `#2B2B2B`
 - **Trace:** PAPAYA
 - **Safety line:** Green papaya sap can sting. Do not eat the seeds.
@@ -172,7 +172,7 @@ Five steps, each with a small icon:
   - In the Caribbean, a pineapple by the door meant 'welcome'. ([source](https://hort.purdue.edu/newcrop/morton/pineapple.html))
 - **Real Colours:** Golden `#E9B84A`, Crown green `#5E8F3E`, Flesh yellow `#F7DC6F`, Flower purple `#8E5BA8`
 - **Trace:** PINEAPPLE
-- **Safety line:** Leaves have sharp tips. Unripe pineapple is not eaten.
+- **Safety line:** Sharp leaf tips. Eat only ripe pineapple.
 
 ### Page 15: Mango (Mangga) · *Mangifera indica* · Anacardiaceae · badge: **Traveller**
 - **Status:** Introduced (first came from the India-Myanmar region)
@@ -220,7 +220,7 @@ Five steps, each with a small icon:
   - It came to Malaysia in 1999. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC10300860/))
 - **Real Colours:** Dragon pink `#E0457B`, Scale green `#7BB04A`, White flesh `#F7F7F2`, Magenta flesh `#B5195F`, Seed black `#222222`
 - **Trace:** DRAGON FRUIT
-- **Safety line:** None needed.
+- **Safety line:** Peels are slippery. Put them in the bin.
 - ⚠️ **Check:** Climbing habit (not yet sourced, so not printed)
 
 ### Page 19: Watermelon (Tembikai) · *Citrullus lanatus* · Cucurbitaceae · badge: **Traveller**
@@ -232,7 +232,7 @@ Five steps, each with a small icon:
   - Watermelon first came from Africa. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:291938-1))
 - **Real Colours:** Rind green `#3E7A35`, Stripe green `#8DBF5A`, Melon red `#E2483D`, Seed black `#222222`
 - **Trace:** WATERMELON
-- **Safety line:** None needed.
+- **Safety line:** Peels are slippery. Put them in the bin.
 - ⚠️ **Check:** Colours (standard, not fetched)
 
 ### Page 20: Coconut (Kelapa) · *Cocos nucifera* · Arecaceae · badge: **Traveller**
@@ -257,7 +257,7 @@ Five steps, each with a small icon:
   - Inside are 11 to 18 juicy segments. ([source](https://hort.purdue.edu/newcrop/morton/pummelo.html))
 - **Real Colours:** Pomelo green `#D4D96A`, Pith white `#FBF7EE`, Pink flesh `#F5A3A0`, Pale flesh `#F3E3A0`
 - **Trace:** POMELO
-- **Safety line:** None needed.
+- **Safety line:** Peels are slippery. Put them in the bin.
 - ⚠️ **Check:** POWO calls it introduced; Morton calls it native. Book follows POWO
 
 ### Page 22: Kuini (Kuini) · *Mangifera odorata* · Anacardiaceae · badge: **Traveller**
@@ -281,7 +281,7 @@ Five steps, each with a small icon:
   - Wax apple grows naturally from north-east India to the Pacific, including Malaysia. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:602209-1))
 - **Real Colours:** Wax red `#D63A3A`, Pink `#F08A9A`, Crisp white `#FAF6F0`, Leaf green `#5E8F3E`
 - **Trace:** WAX APPLE
-- **Safety line:** None needed.
+- **Safety line:** Peels are slippery. Put them in the bin.
 - ⚠️ **Check:** IMPORTANT: research covered jambu air S. aqueum, not wax apple S. samarangense; new facts needed
 
 ### Page 24: Snake Fruit (Salak) · *Salacca zalacca* · Arecaceae · badge: **Traveller**
@@ -343,7 +343,7 @@ Five steps, each with a small icon:
   - It is a cousin of jackfruit and cempedak. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:850422-1))
 - **Real Colours:** Tarap green `#8AA64A`, Ripe brown-yellow `#C29A4E`, White flesh `#FAF8F0`, Seed brown `#8A6A4A`
 - **Trace:** TARAP
-- **Safety line:** None needed.
+- **Safety line:** Peels are slippery. Put them in the bin.
 - ⚠️ **Check:** Seed colour
 
 ### Page 29: Bambangan (Bambangan) · *Mangifera pajang* · Anacardiaceae · badge: **Native**
