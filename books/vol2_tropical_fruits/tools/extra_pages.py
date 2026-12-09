@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "data"))
-from layout import CSS, INK, JUNGLE, MANGO, SOFT, LENS, BRUSH, LEAF, vine_svg, guide_svg  # noqa: E402
+from layout import CSS, INK, JUNGLE, MANGO, SOFT, IVORY, SAGE, SAND, PEACH, LENS, BRUSH, LEAF, vine_svg, guide_svg  # noqa: E402
 from fruits import FRUITS  # noqa: E402
 
 E = html.escape
@@ -24,17 +24,17 @@ def art(name):
 
 
 EXTRA_CSS = f"""
-.ptitle {{ font-family:'Baloo 2'; font-weight:800; font-size:34pt; line-height:1; }}
+.ptitle {{ color:{JUNGLE}; font-family:'Baloo 2'; font-weight:800; font-size:34pt; line-height:1; }}
 .psub {{ font-size:13pt; margin-top:4pt; color:{INK}; }}
 .psub b {{ color:{JUNGLE}; }}
 .body {{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; margin-top:8pt; }}
-.box {{ border:2px solid {INK}; border-radius:16px; position:relative; }}
-.box .tab {{ position:absolute; top:-11pt; left:14pt; background:#fff; padding:0 6pt; font-family:'Baloo 2';
+.box {{ border:1.6px solid {JUNGLE}; border-radius:16px; position:relative; }}
+.box .tab {{ position:absolute; top:-11pt; left:14pt; background:{IVORY}; border:1.6px solid {JUNGLE}; border-radius:10pt; padding:0 8pt; font-family:'Baloo 2';
             font-weight:700; font-size:13pt; color:{JUNGLE}; display:flex; gap:4pt; align-items:center; }}
 .line {{ border-bottom:1.6px solid {INK}; height:30pt; display:flex; align-items:flex-end; gap:8pt; font-size:13pt; padding-bottom:3pt; }}
 .line b {{ font-family:'Baloo 2'; color:{JUNGLE}; font-size:14pt; white-space:nowrap; }}
 .thumb {{ display:flex; align-items:center; justify-content:center; }}
-.thumb img {{ max-width:100%; max-height:100%; object-fit:contain; }}
+.thumb img {{ max-width:100%; max-height:100%; object-fit:contain; mix-blend-mode:multiply; }}
 .num {{ width:24pt; height:24pt; border-radius:50%; border:2px solid {INK}; display:flex; align-items:center; justify-content:center;
         font-family:'Baloo 2'; font-weight:800; font-size:13pt; flex:none; }}
 .dotsm {{ width:14pt; height:14pt; border-radius:50%; border:1.5px solid {INK}; display:inline-block; }}
@@ -54,17 +54,17 @@ def page(title, sub, body, pno, foot=True):
 
 # --- Mascot: Manggi the mangosteen (original, outline only) -----------------
 def manggi(size_in=1.6, glass=True):
-    g = ('<circle cx="150" cy="128" r="17" fill="#fff" stroke="#1B1B1B" stroke-width="4"/>'
+    g = ('<circle cx="150" cy="128" r="17" fill="#F7F2E5" stroke="#1B1B1B" stroke-width="4"/>'
          '<path d="M138 140 L118 162" stroke="#1B1B1B" stroke-width="7" stroke-linecap="round"/>'
          '<path d="M112 120 Q122 134 132 138" fill="none" stroke="#1B1B1B" stroke-width="4" stroke-linecap="round"/>') if glass else ""
     return f"""<svg width="{size_in}in" height="{size_in}in" viewBox="0 0 180 180">
-  <circle cx="86" cy="104" r="58" fill="#fff" stroke="#1B1B1B" stroke-width="4"/>
-  <path d="M60 58 Q86 30 112 58 Q100 50 86 54 Q72 50 60 58z" fill="#fff" stroke="#1B1B1B" stroke-width="3.5"/>
-  <path d="M86 52c-22-14-40-6-46 6 16 4 32 2 46-6zM86 52c22-14 40-6 46 6-16 4-32 2-46-6z" fill="#fff" stroke="#1B1B1B" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M86 52c-8-16-2-30 10-36 2 14-2 26-10 36z" fill="#fff" stroke="#1B1B1B" stroke-width="3.5"/>
+  <circle cx="86" cy="104" r="58" fill="{IVORY}" stroke="#1B1B1B" stroke-width="4"/>
+  <path d="M60 58 Q86 30 112 58 Q100 50 86 54 Q72 50 60 58z" fill="{IVORY}" stroke="#1B1B1B" stroke-width="3.5"/>
+  <path d="M86 52c-22-14-40-6-46 6 16 4 32 2 46-6zM86 52c22-14 40-6 46 6-16 4-32 2-46-6z" fill="{IVORY}" stroke="#1B1B1B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M86 52c-8-16-2-30 10-36 2 14-2 26-10 36z" fill="{IVORY}" stroke="#1B1B1B" stroke-width="3.5"/>
   <path d="M30 60 Q86 20 142 60" fill="none" stroke="#1B1B1B" stroke-width="4" stroke-linecap="round"/>
   <ellipse cx="68" cy="98" rx="6" ry="8" fill="#1B1B1B"/><ellipse cx="104" cy="98" rx="6" ry="8" fill="#1B1B1B"/>
-  <circle cx="70" cy="95" r="2" fill="#fff"/><circle cx="106" cy="95" r="2" fill="#fff"/>
+  <circle cx="70" cy="95" r="2" fill="{IVORY}"/><circle cx="106" cy="95" r="2" fill="{IVORY}"/>
   <path d="M70 118 Q86 132 102 118" fill="none" stroke="#1B1B1B" stroke-width="4" stroke-linecap="round"/>
   <ellipse cx="56" cy="114" rx="7" ry="4" fill="none" stroke="#1B1B1B" stroke-width="2"/>
   <ellipse cx="116" cy="114" rx="7" ry="4" fill="none" stroke="#1B1B1B" stroke-width="2"/>
@@ -113,7 +113,7 @@ def p3():
 <div style="display:flex;gap:10pt;align-items:center;margin-top:18pt;flex:1">
   <div style="flex:1">{rows}</div>{manggi(2.2)}
 </div>
-<div class="box" style="padding:18pt 16pt 12pt"><div class="tab">For grown-ups</div>{grown}</div>
+<div class="box" style="padding:18pt 16pt 12pt;background:{SAGE}"><div class="tab">For grown-ups</div>{grown}</div>
 <div style="margin-top:12pt;font-size:11pt;color:{SOFT}">Look for the badge on each fruit page: <b style="color:{INK}">NATIVE</b> fruits first grew wild in Malaysia (Peninsular Malaysia or Borneo).
 <b style="color:{INK}">TRAVELLER</b> fruits first grew somewhere else and now grow in Malaysia.</div>"""
     return page("How To Use This Book", "", body, 3)
@@ -197,7 +197,7 @@ def hidden_scene(w=540, h=500, marked=False, seed=7):
         y = r * ch + rnd.uniform(0.05, 0.95) * (ch - s)
         a = rnd.choice([-25, -12, 0, 12, 25])
         spots.append((x + s / 2, y + s / 2, s))
-        out.append(f'<image href="{art(n)}" x="{x:.0f}" y="{y:.0f}" width="{s:.0f}" height="{s:.0f}" '
+        out.append(f'<image style="mix-blend-mode:multiply" href="{art(n)}" x="{x:.0f}" y="{y:.0f}" width="{s:.0f}" height="{s:.0f}" '
                    f'transform="rotate({a} {x + s / 2:.0f} {y + s / 2:.0f})"/>')
     leaves = []
     tries = 0
@@ -210,11 +210,11 @@ def hidden_scene(w=540, h=500, marked=False, seed=7):
         a = rnd.uniform(0, 360)
         leaves.append(f'<g transform="translate({x:.0f} {y:.0f}) rotate({a:.0f})">'
                       f'<path d="M0 0 C{L * .3:.0f} {-L * .32:.0f} {L * .75:.0f} {-L * .3:.0f} {L:.0f} 0 C{L * .75:.0f} {L * .3:.0f} {L * .3:.0f} {L * .32:.0f} 0 0z" '
-                      f'fill="#fff" stroke="#1B1B1B" stroke-width="2"/><path d="M2 0 L{L - 4:.0f} 0" stroke="#1B1B1B" stroke-width="1.2"/></g>')
+                      f'fill="{IVORY}" stroke="#1B1B1B" stroke-width="2"/><path d="M2 0 L{L - 4:.0f} 0" stroke="#1B1B1B" stroke-width="1.2"/></g>')
     marks = "".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{s * 0.55:.0f}" fill="none" stroke="#D3302F" stroke-width="6"/>'
                     for x, y, s in spots) if marked else ""
     return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="100%" style="display:block" preserveAspectRatio="xMidYMid meet">'
-            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="#fff" stroke="#1B1B1B" stroke-width="2.5"/>'
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="{IVORY}" stroke="#1B1B1B" stroke-width="2.5"/>'
             f'{"".join(out)}{"".join(leaves)}{marks}</svg>')
 
 
@@ -271,7 +271,7 @@ def grid_svg(size, solved=False):
                   f'font-family="Andika" font-weight="700" font-size="{cell * .58:.1f}">{GRID[y][x]}</text>'
                   for y in range(N) for x in range(N))
     return (f'<svg viewBox="0 0 {size} {size}" width="100%" height="100%" style="display:block">'
-            f'<rect x="1" y="1" width="{size - 2}" height="{size - 2}" rx="12" fill="#fff" stroke="#1B1B1B" stroke-width="2.5"/>{txt}{hl}</svg>')
+            f'<rect x="1" y="1" width="{size - 2}" height="{size - 2}" rx="12" fill="{IVORY}" stroke="#1B1B1B" stroke-width="2.5"/>{txt}{hl}</svg>')
 
 
 def p39():
@@ -292,11 +292,11 @@ def p41():
 
 def p42():
     scene = f"""<svg viewBox="0 0 600 560" width="100%" height="100%" style="display:block" preserveAspectRatio="xMidYMid meet">
-<rect x="1" y="1" width="598" height="558" rx="16" fill="#fff" stroke="{INK}" stroke-width="2.5"/>
-<circle cx="520" cy="80" r="38" fill="#fff" stroke="{INK}" stroke-width="3"/>
+<rect x="1" y="1" width="598" height="558" rx="16" fill="{IVORY}" stroke="{INK}" stroke-width="2.5"/>
+<circle cx="520" cy="80" r="38" fill="{IVORY}" stroke="{INK}" stroke-width="3"/>
 {''.join(f'<path d="M{520 + 50 * math.cos(a):.0f} {80 + 50 * math.sin(a):.0f} L{520 + 66 * math.cos(a):.0f} {80 + 66 * math.sin(a):.0f}" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>' for a in [i * math.pi / 4 for i in range(8)])}
 <path d="M2 470 Q150 450 300 468 T598 462" fill="none" stroke="{INK}" stroke-width="3"/>
-{''.join(f'<path d="M{x} 470 v-60 l10 -12 l10 12 v60" fill="#fff" stroke="{INK}" stroke-width="2.5"/>' for x in range(20, 590, 46))}
+{''.join(f'<path d="M{x} 470 v-60 l10 -12 l10 12 v60" fill="{IVORY}" stroke="{INK}" stroke-width="2.5"/>' for x in range(20, 590, 46))}
 <path d="M10 430 H590 M10 452 H590" stroke="{INK}" stroke-width="2.5"/>
 </svg>"""
     body = (f'<p class="txt">Plant at least <b>5 fruits</b> from this book. Which ones grow on <b>trees</b>, on <b>vines</b> or on the <b>ground</b>?</p>'
@@ -327,10 +327,10 @@ def p44():
 
 
 def p45():
-    border = "".join(f'<image href="{art(n)}" x="{x}" y="{y}" width="110" height="110"/>' for n, x, y in [
+    border = "".join(f'<image style="mix-blend-mode:multiply" href="{art(n)}" x="{x}" y="{y}" width="110" height="110"/>' for n, x, y in [
         ("Durian", 20, 20), ("Rambutan", 670, 20), ("Pineapple", 20, 830), ("Starfruit", 670, 830)])
     svg = f"""<svg viewBox="0 0 800 960" width="100%" height="100%" style="display:block" preserveAspectRatio="xMidYMid meet">
-<rect x="6" y="6" width="788" height="948" rx="26" fill="#fff" stroke="{INK}" stroke-width="4"/>
+<rect x="6" y="6" width="788" height="948" rx="26" fill="{IVORY}" stroke="{INK}" stroke-width="4"/>
 <rect x="22" y="22" width="756" height="916" rx="18" fill="none" stroke="{MANGO}" stroke-width="3" stroke-dasharray="10 7"/>
 {border}
 <text x="400" y="190" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="66">CERTIFICATE</text>
