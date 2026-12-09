@@ -279,6 +279,7 @@ Five steps, each with a small icon:
 - **Keep it distinct:** Bell shape with shiny highlight lines.
 - **Did You Know?**
   - Wax apple grows naturally from north-east India to the Pacific, including Malaysia. ([source](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:602209-1))
+  - Its Malay name is jambu air. 'Air' means water, because the fruit is so juicy. ([source](https://prpm.dbp.gov.my/cari1?keyword=jambu+air))
 - **Real Colours:** Wax red `#D63A3A`, Pink `#F08A9A`, Crisp white `#FAF6F0`, Leaf green `#5E8F3E`
 - **Trace:** WAX APPLE
 - **Safety line:** Wash it well before eating, as the skin is eaten too.
