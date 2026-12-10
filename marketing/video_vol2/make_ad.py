@@ -136,28 +136,29 @@ def text(cv, s, f, size, col, cx, y, alpha=1.0, rise=0.0):
     cv.alpha_composite(layer)
 
 
-def caption(cv, lines, t, t0, t1, y=300):
+def caption(cv, lines, t, t0, t1, y=300, cx=None):
     """Lines rise and fade in one after another, then fade out before the scene ends."""
     out = 1 - seg(t, t1 - 0.3, t1)
     for k, (s, f, size, col) in enumerate(lines):
         a = e_out(seg(t, t0 + k * 0.18, t0 + k * 0.18 + 0.45)) * out
         if a > 0:
-            text(cv, s, f, size, col, W / 2, y, a, rise=(1 - a) * 30)
+            text(cv, s, f, size, col, W / 2 if cx is None else cx, y, a, rise=(1 - a) * 30)
         y += size * 1.12
 
 
-def pill_caption(cv, s, t, t0, t1, y, size=64, fill=GREEN, col=CREAM):
+def pill_caption(cv, s, t, t0, t1, y, size=64, fill=GREEN, col=CREAM, cx=None):
     a = e_out(seg(t, t0, t0 + 0.4)) * (1 - seg(t, t1 - 0.3, t1))
     if a <= 0:
         return
+    cx = W / 2 if cx is None else cx
     fnt = font(HEAD, size)
     w = fnt.getlength(s) + 90
     layer = Image.new("RGBA", cv.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     sc = lerp(0.85, 1.0, e_back(seg(t, t0, t0 + 0.4)))
     hh = size * 1.6 * sc
-    d.rounded_rectangle((W / 2 - w * sc / 2, y - hh / 2, W / 2 + w * sc / 2, y + hh / 2), radius=hh / 2, fill=fill + (int(240 * a),))
-    d.text((W / 2, y + size * 0.08), s, font=font(HEAD, int(size * sc)), fill=col + (int(255 * a),), anchor="mm")
+    d.rounded_rectangle((cx - w * sc / 2, y - hh / 2, cx + w * sc / 2, y + hh / 2), radius=hh / 2, fill=fill + (int(240 * a),))
+    d.text((cx, y + size * 0.08), s, font=font(HEAD, int(size * sc)), fill=col + (int(255 * a),), anchor="mm")
     cv.alpha_composite(layer)
 
 
@@ -203,7 +204,7 @@ LEAVES = [  # (base x, base y, angle, length, colour, vein, sway phase)
 
 def leaves(cv, t, push=0.0, alpha=1.0):
     """Leaves at the edges sway in a breeze; push > 0 moves them off screen (camera moving through)."""
-    for bx, by, ang, ln, col, vein, ph in LEAVES:
+    for bx, by, ang, ln, col, vein, ph in globals()["LEAVES"]:
         lf = leaf(ln, col, vein)
         a = ang + 5 * math.sin(t * 1.6 + ph)
         rot = lf.rotate(-a, expand=True, resample=Image.BICUBIC)
@@ -357,7 +358,7 @@ def frame(t):
     for k, (a, b, fn) in enumerate(SCENES):
         if a <= t < b or (k == len(SCENES) - 1 and t >= b - 1e-6):
             cur = fn(min(t, b - 1e-3))
-            if k + 1 < len(SCENES) and k != 1 and t > b - XF:  # scene 2 hands its page straight to scene 3  # dissolve into the next scene
+            if k + 1 < len(SCENES) and k != 1 and t > b - XF:  # dissolve into the next scene (scene 2 hands its page straight to scene 3)
                 nxt = SCENES[k + 1][2](b)
                 cur = Image.blend(cur, nxt, (t - (b - XF)) / XF)
             return cur.convert("RGB")
