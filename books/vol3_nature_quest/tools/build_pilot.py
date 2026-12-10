@@ -321,39 +321,24 @@ def p10():
 # ------------------------------------------------------------------ p11 Mission 05 colouring
 def p11():
     zone = 1
-    lw = 2.1  # line width in mm for the scene's plants
-    plants = (
-        # big leaves top corners (line art)
-        art.leaf(-6, 18, 60, 18, "#fff", lw) + art.leaf(-4, 40, 52, 38, "#fff", lw) +
-        art.leaf(192, 14, 62, 162, "#fff", lw) + art.leaf(192, 40, 50, 140, "#fff", lw) +
-        art.leaf(150, 2, 40, 120, "#fff", lw) +
-        # ferns at bottom right
-        "".join(art.leaf(170 + i * 2, 184, 26 - i * 3, -60 - i * 22, "#fff", 1.6) for i in range(4)) +
-        # butterfly
-        f'<g transform="translate(96,30)" fill="#fff" stroke="{INK}" stroke-width="1.4" stroke-linejoin="round">'
-        f'<path d="M0,0 C-10,-14 -20,-6 -14,4 C-20,10 -10,16 0,6 Z"/><path d="M0,0 C10,-14 20,-6 14,4 C20,10 10,16 0,6 Z"/>'
-        f'<path d="M0,-3 L0,8" stroke-width="2"/><path d="M0,-3 C-2,-8 -4,-10 -6,-11 M0,-3 C2,-8 4,-10 6,-11" fill="none"/></g>'
-    )
-    svg = f'''<svg viewBox="0 0 186 196" style="width:186mm;height:196mm;display:block">
-      {plants}
-      <path d="M0,189 C40,186 80,191 120,188 C150,186 170,190 186,188" fill="none" stroke="{INK}" stroke-width="2" stroke-linecap="round"/>
-      <path d="M40,139 C80,136 130,140 182,137" fill="none" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>
-      <g transform="translate(16,42) scale(0.28)">{art.tapir("line", w=6.5, uid="t11")}</g>
-      <g transform="translate(-6,118) scale(0.2)">{art.tapir_calf("line", w=8.5, uid="c11")}</g>
-      <g transform="translate(128,146) scale(0.2)">{art.rafflesia("line", w=8)}</g>
-    </svg>'''
+    # user-supplied Canva line art, cleaned + vectorised by tools/clean_art.py
+    art_svg = (ROOT / "art/clean/C01_tapir.svg").read_text()
+    svg = art_svg.replace('<svg ', '<svg style="width:186mm;height:148.6mm;display:block" ', 1)
     key = "".join(
         f'<div style="display:flex;align-items:center;gap:2.5mm"><span style="width:11mm;height:8mm;border-radius:2mm;'
         f'background:{bg};border:.5mm solid {INK}"></span><span style="font-size:11pt;font-weight:800">{t}</span></div>'
-        for bg, t in (("#1E2420", "Mum: head, front, legs"), ("#fff", "Mum: white saddle (leave it!)"),
-                      ("repeating-linear-gradient(0deg,#7A4E2D 0 3mm,#F4EAD5 3mm 4.5mm)", "Calf: brown with pale stripes")))
+        for bg, t in (("#1E2420", "Mum: front &amp; legs"), ("#fff", "Mum: saddle (leave white)"),
+                      ("repeating-linear-gradient(0deg,#7A4E2D 0 3mm,#F4EAD5 3mm 4.5mm)", "Calf: brown + stripes")))
     inner = band(zone, 5, "Colour the Malayan Tapir", "", "4–5", "COLOUR THE DISCOVERY", slim=True) + f'''
     <div class="body" style="top:30mm">
       <p class="intro" style="margin-bottom:1mm">Meet the <em>Malayan tapir</em>. It looks like it is wearing a white blanket!
       Her calf has stripes and spots instead.</p>
       <div class="do"><span class="chip">COLOUR</span>Colour the mother and her calf.</div>
-      <div style="margin-top:1mm">{svg}</div>
+      <div style="margin-top:6mm;margin-bottom:7mm">{svg}</div>
       <div style="display:flex;justify-content:space-between;margin-top:1mm">{key}</div>
+      <div style="margin-top:9mm;display:flex;align-items:center;gap:5mm;font-size:12pt;font-weight:800">
+        <span class="chip" style="background:{C['leaf']}">I COLOURED</span><span style="display:inline-flex;align-items:center;gap:2mm;margin-right:7mm"><span style="width:6.5mm;height:6.5mm;border:.6mm solid {INK};border-radius:1.2mm;background:#fff"></span>Mum</span><span style="display:inline-flex;align-items:center;gap:2mm;margin-right:7mm"><span style="width:6.5mm;height:6.5mm;border:.6mm solid {INK};border-radius:1.2mm;background:#fff"></span>Calf</span><span style="display:inline-flex;align-items:center;gap:2mm;margin-right:7mm"><span style="width:6.5mm;height:6.5mm;border:.6mm solid {INK};border-radius:1.2mm;background:#fff"></span>Rafflesia</span></div>
+      <p style="margin-top:4mm;font-size:11pt">Look closely: the giant <em>Rafflesia</em> flower has no leaves and no stem!</p>
     </div>''' + fact("Tapir calves are born with stripes and spots. These fade after a few months. "
                      "Malayan tapirs live only in Peninsular Malaysia.")
     return page(11, f"z{zone}", inner, "tapir")
