@@ -237,6 +237,309 @@ A long continuous side-view panoramic landscape that flows from left to right th
 
 ---
 
+## G. Ikon Zon 2–5 dan watak (pengeluaran penuh)
+
+Nisbah: **Square (1:1)** untuk semua. Muat naik dengan nama kod. Saya akan buang latar dan pasang terus. Halaman tetap dibina dahulu; ikon yang belum sampai ditanda kotak sementara.
+
+### Semua zon
+
+**I20_explorer_kid** (p3, maze, sijil)
+```
+Full body of the same cheerful Malaysian child explorer (about 7 years old, short black hair, round face, khaki shirt, green backpack) with a sun hat and binoculars, walking and smiling. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Seorang kanak-kanak, tiada tulisan pada baju.
+
+### Zon 2: Gunung
+
+**I21_climber_1** (M08 p15)
+```
+Full body of the same cheerful Malaysian child explorer (about 7 years old, short black hair, round face, khaki shirt, green backpack) wearing a T-shirt and shorts, with a bright sun behind. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Pakaian nipis.
+
+**I22_climber_2** (M08 p15)
+```
+Full body of the same cheerful Malaysian child explorer (about 7 years old, short black hair, round face, khaki shirt, green backpack) wearing a long-sleeved shirt and trousers, with a light breeze and a small cloud. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Lengan panjang.
+
+**I23_climber_3** (M08 p15)
+```
+Full body of the same cheerful Malaysian child explorer (about 7 years old, short black hair, round face, khaki shirt, green backpack) wearing a zipped jacket and trousers, with mist around their legs. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Jaket.
+
+**I24_climber_4** (M08 p15)
+```
+Full body of the same cheerful Malaysian child explorer (about 7 years old, short black hair, round face, khaki shirt, green backpack) wearing a thick puffy jacket, a woolly hat, a scarf and gloves, standing among grey summit rocks. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Pakaian paling tebal.
+
+**I25_peacock_pheasant** (M11, M12)
+```
+Side view of a mountain peacock-pheasant, a dark brown bird finely speckled with buff, with shiny blue-green eye-spots on its wings and tail. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Tompok mata biru-hijau pada sayap dan ekor.
+
+**I26_whistling_thrush** (M11, M12)
+```
+Side view of a Malayan whistling-thrush perched on a mossy rock, glossy dark blue-black body with bright blue shoulder patches and a yellow bill. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Biru gelap berkilat.
+
+**I27_trogon** (M11, M12)
+```
+Side view of a male Whitehead's trogon perched on a branch, crimson red head and breast, a grey band across the chest, cinnamon-brown back and a long tail with black-and-white bars underneath. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Kepala dan dada merah.
+
+**I28_pitcher_sanguinea** (M12)
+```
+One slender red pitcher of the pitcher plant Nepenthes sanguinea hanging from a tendril, with its lid open and a ribbed rim. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Periuk panjang merah.
+
+**I29_pitcher_rajah** (M12)
+```
+One giant round urn-shaped pitcher of Nepenthes rajah sitting on the ground, reddish-purple with a big wide lid and a thick ribbed rim. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Periuk besar bulat seperti tempayan.
+
+**I30_birdwing** (M12)
+```
+Top view of a Kinabalu birdwing butterfly with wings open, black forewings and golden-yellow hindwings edged with black. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Sayap hitam dan kuning emas.
+
+### Zon 3: Sungai
+
+**I31_painted_terrapin** (M14, M18)
+```
+Side view of a painted terrapin (river turtle) walking, smooth grey-brown shell, a pale head with a red stripe between the eyes. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Kura-kura sungai, bukan penyu laut.
+
+**I32_sandbank_nest** (M14)
+```
+A small sandy riverbank with a shallow nest hole holding round white turtle eggs. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Telur bulat putih.
+
+**I33_fishing_net** (M14)
+```
+A tangled old fishing net with a float. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I34_plastic_bottle** (M14, M29)
+```
+An empty crumpled plastic drink bottle with a cap. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Tiada jenama.
+
+**I35_elephant** (M15, M18)
+```
+Side view of an Asian elephant walking, small rounded ears, trunk curled down. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Telinga kecil (gajah Asia), bukan gajah Afrika.
+
+**I36_otter** (M15, M17)
+```
+Side view of a smooth-coated otter standing on a riverbank, sleek brown fur, pale throat, thick tapering tail. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I37_water_monitor** (M15, M18)
+```
+Side view of an Asian water monitor lizard walking, dark grey body with pale yellow spots, long tail. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Biawak, bukan buaya.
+
+**I38_kingfisher** (M15, M18)
+```
+Side view of a stork-billed kingfisher perched on a branch, huge red bill, pale orange-buff head and belly, blue wings and tail. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Paruh merah besar.
+
+**I39_river_dirty** (M17)
+```
+A sad murky brown river full of floating rubbish, with no animals. small scene inside a rounded square, simple background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, friendly children's book style, no text, no letters, no border outside the rounded square
+```
+
+**I40_river_cleanup** (M17)
+```
+Children and grown-ups wearing gloves picking up rubbish on a riverbank. small scene inside a rounded square, simple background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, friendly children's book style, no text, no letters, no border outside the rounded square
+```
+
+**I41_river_clear** (M17)
+```
+A clear teal river with clean water, green plants and small fish. small scene inside a rounded square, simple background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, friendly children's book style, no text, no letters, no border outside the rounded square
+```
+
+**I42_river_otters** (M17)
+```
+A family of three smooth-coated otters playing on a clean riverbank. small scene inside a rounded square, simple background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, friendly children's book style, no text, no letters, no border outside the rounded square
+```
+
+**I43_proboscis_full** (M18)
+```
+Full body of a male proboscis monkey sitting on a branch, long drooping nose, orange-brown fur, pale grey arms and legs, long white tail. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Hidung panjang, ekor putih panjang.
+
+**I44_kelah** (M18)
+```
+Side view of a Malaysian mahseer (kelah) fish, large silvery scales, reddish-orange fins. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Sisik besar perak.
+
+### Zon 4: Bakau
+
+**I45_fiddler_male** (M21, M24)
+```
+Front view of a male fiddler crab with ONE huge orange claw and one tiny claw, eyes on tall stalks. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ SATU sepit besar.
+
+**I46_mudskipper** (M21)
+```
+Side view of a mudskipper fish resting on mud, bulging eyes on top of its head, spotted body, front fins like little arms. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I47_heron** (M21)
+```
+Side view of a grey heron standing, long neck, long yellow bill and long legs. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I48_boat** (M22)
+```
+A small wooden river boat with a little roof. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I49_firefly_tree** (M22)
+```
+A berembang mangrove tree at night covered in tiny glowing yellow lights of fireflies, with a dark blue night sky circle behind it. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I50_fiddler_female** (M24)
+```
+Front view of a female fiddler crab with TWO small equal claws, eyes on tall stalks. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Dua sepit kecil sama saiz.
+
+**I51_baby_fish** (M24)
+```
+A small young fish, simple silver body with a dark spot near the tail. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I52_prawn** (M24)
+```
+Side view of a small prawn with long feelers. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+### Zon 5: Laut
+
+**I53_hatchling** (M26)
+```
+Top view of a baby sea turtle hatchling crawling on sand, flippers spread. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I54_turtle_nest** (M26)
+```
+A sandy beach nest hole with round white turtle eggs, one baby turtle climbing out. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I55_plastic_bag** (M26, M29)
+```
+A floating white plastic shopping bag. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Tiada jenama.
+
+**I56_ghost_crab** (M26)
+```
+Front view of a pale sandy-coloured ghost crab with tall eye stalks. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I57_street_lamp** (M26)
+```
+A bright beachside street lamp glowing at night. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I58_green_turtle** (M27)
+```
+Side view of a green sea turtle swimming, small rounded head, smooth shell with large plates. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I59_hawksbill** (M27)
+```
+Side view of a hawksbill sea turtle swimming, narrow pointed beak like a bird, shell with overlapping amber-brown plates. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Paruh tajam.
+
+**I60_olive_ridley** (M27)
+```
+Side view of an olive ridley sea turtle swimming, small, olive-green rounded shell, wide head. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I61_leatherback** (M27)
+```
+Side view of a leatherback sea turtle swimming, very large, dark leathery shell with long ridges and small white spots, no plates. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Tiada plat, ada rabung memanjang.
+
+**I62_jellyfish** (M29)
+```
+A see-through moon jellyfish with a round bell and short tentacles. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I63_drink_can** (M29)
+```
+An empty drink can. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Tiada jenama.
+
+**I64_banana_peel** (M29)
+```
+A banana peel. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I65_glass_jar** (M29)
+```
+An empty glass jar with a lid. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I66_newspaper** (M29)
+```
+A folded old newspaper with no readable words. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Tiada tulisan yang boleh dibaca.
+
+**I67_cloth_bag** (M29)
+```
+A reusable cloth shopping bag. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+
+**I68_seahorse_1** (M30)
+```
+Two seahorses facing each other with tails linked, dancing among seagrass. small scene inside a rounded square, simple background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, friendly children's book style, no text, no letters, no border outside the rounded square
+```
+
+**I69_seahorse_2** (M30)
+```
+A female seahorse passing eggs to a male seahorse, their bellies close together. small scene inside a rounded square, simple background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, friendly children's book style, no text, no letters, no border outside the rounded square
+```
+
+**I70_seahorse_3** (M30)
+```
+A male seahorse with a big round full pouch on his belly, resting among seagrass. small scene inside a rounded square, simple background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, friendly children's book style, no text, no letters, no border outside the rounded square
+```
+✔ Jantan berperut bulat.
+
+**I71_seahorse_4** (M30)
+```
+A male seahorse with many tiny baby seahorses swimming out of his pouch. small scene inside a rounded square, simple background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, friendly children's book style, no text, no letters, no border outside the rounded square
+```
+
+---
+
 ## Keutamaan muat naik
 
 1. **C01_tapir** dahulu. Saya akan ganti halaman perintis p11 sebagai ujian kualiti.
