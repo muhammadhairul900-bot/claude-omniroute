@@ -73,9 +73,9 @@ html, body {{ background: {IVORY}; color: {INK}; font-family: 'Andika', sans-ser
 .mini .ph {{ font-size: 8pt; color: #9A9A9A; border: 1.5px dashed #C9C9C9; border-radius: 10px; padding: 8pt; }}
 
 /* trace */
-.trace {{ display: flex; align-items: center; gap: 10pt; margin-top: 6pt; }}
-.trace label {{ font-family: 'Baloo 2'; font-weight: 700; font-size: 12pt; color: {JUNGLE}; width: 0.85in; line-height: 1; }}
-.guide {{ flex: 1; height: 0.64in; }}
+.trace {{ display: flex; align-items: flex-start; gap: 10pt; margin-top: 6pt; }}
+.trace label {{ font-family: 'Baloo 2'; font-weight: 700; font-size: 12pt; color: {JUNGLE}; width: 0.85in; line-height: 1; margin-top: 14pt; }}
+.guide {{ flex: 1; height: 0.77in; }}
 
 /* footer */
 .foot {{ display: flex; justify-content: space-between; align-items: center; margin-top: 4pt; font-size: 8.5pt; color: {SOFT}; }}
@@ -124,7 +124,7 @@ def badge_svg(native):
 def guide_svg(word):
     """Three-line handwriting guide with the word as dashed outline letters to trace."""
     size = 64 if len(word) <= 10 else 54 if len(word) <= 13 else 46
-    return (f'<svg class="guide" viewBox="0 0 560 60" preserveAspectRatio="xMinYMid meet">'
+    return (f'<svg class="guide" viewBox="0 0 560 72" preserveAspectRatio="xMinYMin meet">'
             f'<line x1="0" y1="6" x2="560" y2="6" stroke="#9A9A9A" stroke-width="1"/>'
             f'<line x1="0" y1="20" x2="560" y2="20" stroke="#B5B5B5" stroke-width="1" stroke-dasharray="6 5"/>'
             f'<line x1="0" y1="52" x2="560" y2="52" stroke="{INK}" stroke-width="1.4"/>'
