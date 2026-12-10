@@ -107,7 +107,7 @@ def p3():
 <li>• <b>Printing:</b> print one page at a time at 100% scale (actual size) on plain white paper.</li>
 <li>• <b>Safety:</b> some seeds and saps in this book are not safe to eat. Always taste new fruit with a grown-up.</li>
 <li>• <b>Home and class:</b> try one fruit a day as a 30-day challenge. Pages 35–47 are activities with an answer key on page 47.</li>
-<li>• <b>Facts:</b> every fact has a listed source (page 49). Green <b>Malaysian Heritage Facts</b> share local food and names.</li>
+<li>• <b>Facts:</b> our sources are listed on page 49. Green <b>Malaysian Heritage Facts</b> share local food and names.</li>
 <li>• <b>Licence:</b> print as many copies as you need for your own family or one classroom.</li></ul>"""
     body = f"""
 <div style="display:flex;gap:10pt;align-items:center;margin-top:18pt;flex:1">
@@ -351,7 +351,7 @@ def p45():
 QUIZ = [("What does “rambut” mean in Malay?", "hair (page 6)"),
         ("How can you tell how many white pieces are inside a mangosteen?", "count the “flower” on the bottom (page 7)"),
         ("What shape is a starfruit slice?", "a star (page 17)"),
-        ("Which fruit tree gave us the first chewing gum?", "ciku (page 11)"),
+        ("Which fruit tree's sap was once used to make chewing gum?", "ciku (page 11)"),
         ("What does “mata kucing” mean?", "cat's eye (page 26)"),
         ("True or false: langsat and duku are the same kind of plant.", "true (pages 8 and 9)"),
         ("What do people do to dabai before eating it?", "soak it in warm water (page 27)"),

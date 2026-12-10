@@ -110,7 +110,7 @@ My call: the brief has two "match" activities (p35 and p40). To keep them from r
 1. What does "rambut" mean in Malay? → hair (p6)
 2. How can you tell how many white pieces are inside a mangosteen? → count the "flower" on the bottom (p7)
 3. What shape is a starfruit slice? → a star (p17)
-4. Which fruit tree gave us the first chewing gum? → ciku (p11)
+4. Which fruit tree's sap was once used to make chewing gum? → ciku (p11)
 5. What does "mata kucing" mean? → cat's eye (p26)
 6. True or false: langsat and duku are the same kind of plant. → true (p8–9)
 7. What do people do to dabai before eating it? → soak it in warm water (p27)

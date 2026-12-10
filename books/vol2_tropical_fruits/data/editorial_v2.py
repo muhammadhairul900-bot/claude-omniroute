@@ -118,7 +118,7 @@ CHANGES = {
         ("The people of Borneo knew there were two kinds of tarap. Scientists later proved them right!", "https://www.nsf.gov/news/indigenous-borneans-knew-tree-was-two-distinct")],
         heritage=2),
     "Bambangan": dict(facts=[
-        ("Bambangan is the biggest of all mango fruits. One can weigh up to 1 kg!", "https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/mangifera"),
+        ("Bambangan is one of the biggest mango fruits. One can weigh more than 1 kg!", "https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/mangifera"),
         ("Its rough brown skin looks like a potato.", "https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/mangifera"),
         ("In Sabah, people make a pickle from it called nonsom bambangan.", "https://www.theborneopost.com/2026/10/05/nonsom-bambangan-from-traditional-delicacy-to-sabah-heritage-food/")],
         heritage=2),

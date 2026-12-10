@@ -128,7 +128,7 @@ Five steps, each with a small icon:
 - **Illustration:** Three round-oval ciku with rough matte skin on a twig with glossy oval leaves clustered at the tip; one cut in half showing soft flesh and a few flat seeds in a star.
 - **Keep it distinct:** Small and egg-shaped with dull rough skin (bambangan is much bigger with its peel pulled back).
 - **Did You Know?**
-  - Ciku trees make a milky sap called chicle. It was used to make the first chewing gum! ([source](https://www.britannica.com/plant/sapodilla))
+  - Ciku trees make a milky sap called chicle. It was once used to make chewing gum! ([source](https://www.britannica.com/plant/sapodilla))
   - Ciku first came from southern Mexico and Central America. ([source](https://www.britannica.com/plant/sapodilla))
   - Inside are a few flat, shiny black seeds. ([source](https://hort.purdue.edu/newcrop/morton/sapodilla.html))
 - **Real Colours:** Sandy brown `#9C7550`, Honey flesh `#C98B54`, Seed black `#2B2B2B`, Leaf green `#3F7D3A`
@@ -288,7 +288,7 @@ Five steps, each with a small icon:
 - **Did You Know?**
   - Its scaly brown skin looks like snake skin. ([source](https://en.wikipedia.org/wiki/Salak))
   - Salak grows in clusters at the bottom of a spiny palm. ([source](https://en.wikipedia.org/wiki/Salak))
-  - Malaysia has its own local salak, which is rounder with a pointed tip. ([source](https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/salacca-zalacca))
+  - Malaysia also has its own wild salak, called Salacca glabrescens. ([source](https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/salacca-zalacca))
 - **Real Colours:** Scale red-brown `#8A3B2A`, Dark brown `#5A2C1E`, Creamy flesh `#F5EBD3`, Palm green `#4F7A3A`
 - **Trace:** SNAKE FRUIT
 - **Safety line:** The palm has sharp spines.
@@ -349,7 +349,7 @@ Five steps, each with a small icon:
 - **Illustration:** A big round fruit with rough speckled skin; one with thick peel cut back to show yellow flesh.
 - **Keep it distinct:** Brown rough skin is the key difference from mango and kuini.
 - **Did You Know?**
-  - Bambangan is the biggest of all mango fruits. One can weigh up to 1 kg! ([source](https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/mangifera))
+  - Bambangan is one of the biggest mango fruits. One can weigh more than 1 kg! ([source](https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/mangifera))
   - Its rough brown skin looks like a potato. ([source](https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/mangifera))
   - In Sabah, people make a pickle from it called nonsom bambangan. ([source](https://www.theborneopost.com/2026/10/05/nonsom-bambangan-from-traditional-delicacy-to-sabah-heritage-food/))
 - **Real Colours:** Potato brown `#8B6A45`, Bright yellow `#F2C12E`, Leaf green `#5E8F3E`
@@ -456,7 +456,7 @@ My call: the brief has two "match" activities (p35 and p40). To keep them from r
 1. What does "rambut" mean in Malay? → hair (p6)
 2. How can you tell how many white pieces are inside a mangosteen? → count the "flower" on the bottom (p7)
 3. What shape is a starfruit slice? → a star (p17)
-4. Which fruit tree gave us the first chewing gum? → ciku (p11)
+4. Which fruit tree's sap was once used to make chewing gum? → ciku (p11)
 5. What does "mata kucing" mean? → cat's eye (p26)
 6. True or false: langsat and duku are the same kind of plant. → true (p8–9)
 7. What do people do to dabai before eating it? → soak it in warm water (p27)
