@@ -129,6 +129,78 @@ Nisbah: Portrait (3:4).
 
 ---
 
+## E. Ikon berwarna (Zon 1 dan halaman perintis)
+
+Nisbah: **Square (1:1)**. Setiap prompt sudah termasuk gaya tetap ikon di bawah, jadi semua ikon akan sepadan.
+
+> Gaya tetap ikon: flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+
+Saya akan buang latar putih, kemaskan warna mengikut palet buku, dan letakkan ikon pada halaman.
+
+Jejak kaki (harimau, beruang, burung), lencana, peta dan maze **kekal lukisan vektor saya**. Jejak kaki perlu tepat secara saintifik (bilangan jari dan kuku), dan AI kerap tersilap.
+
+### I01_tiger_head (p9, p13)
+```
+Front view of a Malayan tiger's head, orange fur with black stripes, white cheeks and muzzle, round ears with white spots on the back, calm friendly expression. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Semak: Belang hitam, pipi putih, telinga bulat. Bukan singa, tiada surai.
+
+### I02_orangutan_head (p9, p13)
+```
+Front view of a Bornean orangutan's face, reddish-orange shaggy hair, bare darker face with small ears and gentle eyes, an adult female without cheek pads. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Semak: Rambut jingga kemerahan. Bukan gorila, bukan cimpanzi hitam.
+
+### I03_hornbill_perched (p9, p10)
+```
+Side view of a rhinoceros hornbill perched on a short branch, black body, white belly and white tail with one black band, large yellow-orange bill with a red-orange casque that curves upward like a horn. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Semak: Tanduk melengkung ke atas di atas paruh, ekor putih berjalur hitam. **Bukan toucan.**
+
+### I04_tapir_side (p9, p13)
+```
+Side view of a standing adult Malayan tapir, black head, front body and all four legs, a large white saddle over the back and rump, short trunk-like snout, small rounded ears with white rims. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Semak: Hitam di depan dan keempat-empat kaki, putih di belakang. Muncung pendek seperti belalai.
+
+### I05_sunbear_head (p9)
+```
+Front view of a Malayan sun bear's head, short black fur, pale tan muzzle, small round ears. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Semak: Muncung perang muda, telinga kecil. Bukan panda.
+
+### I06_rafflesia (p9, p13)
+```
+Top view of a Rafflesia flower, five thick red-brown petals covered in pale spots around a round central opening, no leaves, no stem. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Semak: Lima kelopak bertompok. Tiada daun dan tiada batang.
+
+### I07_hornbill_flying (p10)
+```
+Side view of a rhinoceros hornbill flying with wings spread, black wings, white tail with one black band, large bill with an upturned red-orange casque, carrying a small red fig in its bill. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Semak: Ekor putih, tanduk di atas paruh, buah tin di paruh.
+
+### I08_nest_tree (p10)
+```
+A tall rainforest tree trunk with a hollow nest hole high up, sealed with mud except for a narrow vertical slit, a hornbill bill poking out of the slit, a few leaves at the top. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Semak: Lubang ditutup lumpur dengan celah sempit menegak.
+
+### I09_fig (p10)
+```
+A single ripe wild fig fruit, round and slightly pear-shaped, red-orange with a few small pale dots and a short stalk. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Semak: Satu buah sahaja, bentuk bulat seperti pir kecil.
+
+### I10_leaf_set (hiasan semua halaman)
+```
+Three separate tropical rainforest leaves arranged apart from each other: one long pointed leaf, one broad heart-shaped leaf and one fern frond, each in a different green. flat vector-style sticker icon, one single subject centred with generous white space around it, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, pure white background, friendly children's book style but anatomically accurate, no text, no border, no frame
+```
+✔ Semak: Tiga daun terpisah, tidak bertindih.
+
+---
+
 ## Keutamaan muat naik
 
 1. **C01_tapir** dahulu. Saya akan ganti halaman perintis p11 sebagai ujian kualiti.
