@@ -1,0 +1,303 @@
+"""Hand-built vector art for Vol. 3 (all original, no traced references).
+
+Every function returns an SVG fragment (no outer <svg>), drawn in its own
+coordinate box documented in the docstring.  `mode` is "line" (black outline,
+white fill, colouring-ready) or "colour" (flat palette fills + ink outline).
+"""
+
+INK = "#000"
+C = dict(jungle="#194A37", gold="#E5A23C", orange="#E87545", teal="#4C9A9A",
+         leaf="#8CA65A", sand="#F4EAD5", white="#FFFFFF", ink="#1E2420",
+         slate="#3E5F6B", mangrove="#5E7F3A", ocean="#2F6F80")
+
+
+def _st(w, mode, fill_line="#fff", fill_col=None):
+    f = fill_line if mode == "line" else (fill_col or fill_line)
+    return f'fill="{f}" stroke="{INK}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"'
+
+
+# ---------------------------------------------------------------- tapir
+TAPIR_BODY = ("M210,135 C260,112 330,102 400,100 C470,98 530,105 555,140 "
+              "C578,172 575,225 552,262 C535,288 500,300 460,302 "
+              "C400,306 320,306 270,300 C235,295 205,280 196,250 C188,220 190,160 210,135 Z")
+TAPIR_HEAD = ("M236,126 C208,110 174,106 150,113 C128,119 110,132 92,146 "
+              "C76,158 60,160 50,170 C42,178 45,193 56,193 C64,193 68,187 74,187 "
+              "C84,191 93,198 105,200 C119,204 133,206 147,204 "
+              "C168,226 190,248 210,262 C228,266 244,240 248,200 Z")
+TAPIR_SADDLE = ("M262,80 C276,150 266,250 288,320 L452,320 C462,280 468,245 470,215 "
+                "C500,226 540,252 600,262 L600,80 Z")
+THIGH = "M470,215 C500,228 516,258 512,296"
+LEGS = {
+    "far_front": "M240,268 C238,298 238,322 240,343 L268,343 C268,322 270,298 276,276 Z",
+    "far_hind":  "M440,282 C442,304 444,326 444,343 L472,343 C472,324 474,304 478,288 Z",
+    "near_front": "M204,252 C200,282 202,312 204,345 L240,345 C239,316 242,288 252,262 Z",
+    "near_hind": "M486,286 C490,308 494,328 494,345 L530,345 C530,326 534,304 542,278 Z",
+}
+
+
+def _hooves(x0, x1, y, n):
+    step = (x1 - x0) / n
+    return "".join(f'<path d="M{x0+step*i:.1f},{y} l0,-11" fill="none"/>' for i in range(1, n))
+
+
+def _tapir_core(mode, w, base, pattern, clip_id, eye_col, detail_col):
+    """Shared tapir drawing: silhouette with seamless outline, pattern clipped inside."""
+    sil = [TAPIR_BODY, TAPIR_HEAD, LEGS["near_front"], LEGS["near_hind"]]
+    o = []
+    for k in ("far_front", "far_hind"):
+        o.append(f'<path d="{LEGS[k]}" fill="{base}" stroke="{INK}" stroke-width="{w}" stroke-linejoin="round"/>')
+    # 1. outline pass (double width) then fill pass hides internal seams
+    o.append(f'<g fill="none" stroke="{INK}" stroke-width="{w*2}" stroke-linejoin="round">'
+             + "".join(f'<path d="{d}"/>' for d in sil) + '</g>')
+    o.append(f'<g fill="{base}" stroke="none">' + "".join(f'<path d="{d}"/>' for d in sil) + '</g>')
+    o.append(f'<clipPath id="{clip_id}"><path d="{TAPIR_BODY}"/><path d="{TAPIR_HEAD}"/></clipPath>')
+    o.append(f'<g clip-path="url(#{clip_id})">{pattern}</g>')
+    o.append(f'<path d="{THIGH}" fill="none" stroke="{detail_col}" stroke-width="{w*0.8}" stroke-linecap="round"/>')
+    # back edge of the near front leg, so it reads in front of the chest
+    o.append(f'<path d="M252,262 C244,286 240,312 240,343" fill="none" stroke="{detail_col}" '
+             f'stroke-width="{w*0.8}" stroke-linecap="round"/>')
+    # ear
+    o.append(f'<path d="M168,116 C158,92 166,76 182,80 C196,85 196,102 186,118 Z" fill="{base}" '
+             f'stroke="{INK}" stroke-width="{w}" stroke-linejoin="round"/>')
+    o.append(f'<path d="M173,108 C168,94 173,87 181,89 C188,92 187,102 182,110" fill="none" '
+             f'stroke="{detail_col}" stroke-width="{w*0.55}" stroke-linecap="round"/>')
+    o.append(f'<ellipse cx="128" cy="142" rx="5.5" ry="6.5" fill="{eye_col}"/>')
+    o.append(f'<path d="M110,197 C118,201 126,203 134,202" fill="none" stroke="{detail_col}" '
+             f'stroke-width="{w*0.6}" stroke-linecap="round"/>')
+    o.append(f'<path d="M50,172 C56,170 60,175 57,181" fill="none" stroke="{detail_col}" '
+             f'stroke-width="{w*0.6}" stroke-linecap="round"/>')
+    o.append(f'<g stroke="{detail_col}" stroke-width="{w*0.6}" stroke-linecap="round">'
+             + _hooves(204, 240, 345, 3) + _hooves(494, 530, 345, 3) + '</g>')
+    return "".join(o)
+
+
+def tapir(mode="line", w=5.5, uid="t"):
+    """Adult Malayan tapir, side view facing left. Box 0 0 600 360.
+    Colour: black front half, head and legs; white saddle over back and rump."""
+    if mode == "colour":
+        pat = f'<path d="{TAPIR_SADDLE}" fill="#fff" stroke="{INK}" stroke-width="{w*0.8}"/>'
+        return _tapir_core(mode, w, C["ink"], pat, uid + "clip", "#fff", "#fff")
+    pat = f'<path d="{TAPIR_SADDLE}" fill="none" stroke="{INK}" stroke-width="{w*0.8}"/>'
+    return _tapir_core(mode, w, "#fff", pat, uid + "clip", INK, INK)
+
+
+def tapir_calf(mode="line", w=5.5, uid="c"):
+    """Tapir calf: brown with pale stripes and spots. Box 0 0 600 360."""
+    base = "#fff" if mode == "line" else "#7A4E2D"
+    sfill = "#fff" if mode == "line" else "#F4EAD5"
+    stripes = []
+    for y, x0, x1 in [(138, 262, 520), (178, 215, 562), (220, 205, 562), (262, 222, 520), (296, 280, 460)]:
+        stripes.append(f'M{x0},{y} C{x0+90},{y-13} {x1-90},{y-13} {x1},{y} '
+                       f'C{x1-90},{y+11} {x0+90},{y+11} {x0},{y} Z')
+    spots = [(305, 158), (385, 156), (465, 158), (335, 200), (425, 199), (505, 201),
+             (300, 241), (390, 242), (470, 240)]
+    pat = (f'<g fill="{sfill}" stroke="{INK}" stroke-width="{w*0.7}">'
+           + "".join(f'<path d="{d}"/>' for d in stripes)
+           + "".join(f'<circle cx="{x}" cy="{y}" r="9.5"/>' for x, y in spots)
+           + '<path d="M150,130 C175,124 205,127 230,136 C205,142 175,141 150,130 Z"/>'
+           + '<circle cx="196" cy="172" r="8"/><circle cx="225" cy="204" r="8"/></g>')
+    return _tapir_core(mode, w, base, pat, uid + "clip", INK, INK if mode == "line" else "#F4EAD5")
+
+
+# ---------------------------------------------------------------- hornbill
+def hornbill(mode="colour", w=5, uid="h"):
+    """Rhinoceros hornbill (male: red eye) perched, facing left. Box 0 0 300 320.
+    Black body, white tail with black band, yellow bill, orange-red upturned casque."""
+    L = mode == "line"
+    blk = "#fff" if L else C["ink"]
+    wht = "#fff"
+    bill = "#fff" if L else "#F2C230"
+    casq = "#fff" if L else C["orange"]
+    s = f'stroke="{INK}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"'
+    o = []
+    o.append(f'<path d="M20,282 C90,276 190,280 290,272" fill="none" stroke="{INK if L else "#6B4A2B"}" stroke-width="{w*2.2}" stroke-linecap="round"/>')
+    # tail: long white feathers with one broad black band
+    tail = "M186,236 C194,266 204,294 216,318 L256,304 C246,278 232,252 216,228 Z"
+    o.append(f'<clipPath id="{uid}tail"><path d="{tail}"/></clipPath>')
+    o.append(f'<path d="{tail}" fill="{wht}" {s}/>')
+    o.append(f'<path d="M150,262 L290,232 L290,262 L150,292 Z" fill="{blk}" stroke="{INK}" stroke-width="{w*0.8}" clip-path="url(#{uid}tail)"/>')
+    o.append(f'<path d="{tail}" fill="none" {s}/>')
+    # body
+    o.append(f'<path d="M150,118 C192,108 228,138 234,184 C240,226 222,256 196,268 L166,274 '
+             f'C136,258 124,216 128,170 C130,144 138,124 150,118 Z" fill="{blk}" {s}/>')
+    o.append(f'<path d="M160,150 C190,160 210,190 212,240" fill="none" stroke="{INK if L else "#fff"}" '
+             f'stroke-width="{w*0.7}" stroke-linecap="round" opacity="{1 if L else .55}"/>')
+    # legs
+    o.append(f'<path d="M160,266 L156,282 M182,268 L184,282" fill="none" {s}/>')
+    # head
+    o.append(f'<circle cx="142" cy="104" r="32" fill="{blk}" {s}/>')
+    # casque (upturned horn)
+    o.append(f'<path d="M126,82 C112,66 92,58 70,62 C78,54 72,44 60,38 C92,32 124,50 144,76 Z" fill="{casq}" {s}/>')
+    # bill
+    o.append(f'<path d="M124,84 C94,86 62,108 34,152 C64,130 96,118 126,114 Z" fill="{bill}" {s}/>')
+    o.append(f'<path d="M126,114 C98,120 66,134 36,154 C70,146 100,138 128,130 Z" fill="{bill}" {s}/>')
+    # eye: red iris (male)
+    o.append(f'<circle cx="150" cy="98" r="8" fill="{"#fff" if L else "#C8372D"}" {s}/>')
+    o.append(f'<circle cx="150" cy="98" r="3.2" fill="{INK}"/>')
+    return "".join(o)
+
+
+def hornbill_head(mode="colour", w=5):
+    """Just head + casque + bill for badges. Box 0 0 200 160 (approx)."""
+    L = mode == "line"
+    s = f'stroke="{INK}" stroke-width="{w}" stroke-linejoin="round"'
+    blk = "#fff" if L else C["ink"]
+    return (f'<g transform="translate(-20,-20)">'
+            f'<path d="M150,118 C178,124 192,150 188,180 L120,180 C116,150 128,124 150,118 Z" fill="{blk}" {s}/>'
+            f'<circle cx="142" cy="104" r="32" fill="{blk}" {s}/>'
+            f'<path d="M126,82 C112,66 92,58 70,62 C78,54 72,44 60,38 C92,32 124,50 144,76 Z" fill="{"#fff" if L else C["orange"]}" {s}/>'
+            f'<path d="M124,84 C94,86 62,108 34,152 C64,130 96,118 126,114 Z" fill="{"#fff" if L else "#F2C230"}" {s}/>'
+            f'<path d="M126,114 C98,120 66,134 36,154 C70,146 100,138 128,130 Z" fill="{"#fff" if L else "#F2C230"}" {s}/>'
+            f'<circle cx="150" cy="98" r="8" fill="{"#fff" if L else "#C8372D"}" {s}/>'
+            f'<circle cx="150" cy="98" r="3.2" fill="{INK}"/></g>')
+
+
+# ---------------------------------------------------------------- portraits (box 0 0 200 200)
+def tiger_head(mode="colour", w=5):
+    L = mode == "line"
+    s = f'stroke="{INK}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"'
+    org = "#fff" if L else "#E5862F"
+    o = [f'<path d="M42,58 C36,30 56,18 74,34 Z" fill="{org}" {s}/>',
+         f'<path d="M158,58 C164,30 144,18 126,34 Z" fill="{org}" {s}/>',
+         f'<path d="M50,46 C48,34 58,30 66,38" fill="none" {s}/>',
+         f'<path d="M150,46 C152,34 142,30 134,38" fill="none" {s}/>',
+         f'<path d="M100,28 C150,28 182,62 180,108 C178,150 146,178 100,180 C54,178 22,150 20,108 C18,62 50,28 100,28 Z" fill="{org}" {s}/>',
+         # white cheeks & muzzle
+         f'<path d="M28,120 C40,104 64,108 82,122 L100,128 L118,122 C136,108 160,104 172,120 '
+         f'C166,152 138,174 100,176 C62,174 34,152 28,120 Z" fill="#fff" {s}/>']
+    stripes = ("M100,32 L96,52 L104,52 Z M78,36 C80,48 86,56 92,60 M122,36 C120,48 114,56 108,60 "
+               "M24,92 C36,92 46,96 52,104 M24,108 C34,108 42,112 46,118 "
+               "M176,92 C164,92 154,96 148,104 M176,108 C166,108 158,112 154,118 "
+               "M60,150 C66,146 72,146 78,150 M140,150 C134,146 128,146 122,150")
+    o.append(f'<path d="{stripes}" fill="{INK}" stroke="{INK}" stroke-width="{w*1.1}" stroke-linecap="round"/>')
+    o.append(f'<ellipse cx="72" cy="88" rx="8" ry="9" fill="{"#fff" if L else "#E8D24A"}" {s}/>'
+             f'<ellipse cx="128" cy="88" rx="8" ry="9" fill="{"#fff" if L else "#E8D24A"}" {s}/>'
+             f'<circle cx="72" cy="89" r="3.5" fill="{INK}"/><circle cx="128" cy="89" r="3.5" fill="{INK}"/>')
+    o.append(f'<path d="M88,116 L112,116 L100,130 Z" fill="{"#fff" if L else "#C7735B"}" {s}/>'
+             f'<path d="M100,130 L100,140 M100,140 C92,148 82,146 78,140 M100,140 C108,148 118,146 122,140" fill="none" {s}/>')
+    return "".join(o)
+
+
+def orangutan_head(mode="colour", w=5):
+    L = mode == "line"
+    s = f'stroke="{INK}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"'
+    hair = "#fff" if L else "#C2582A"
+    face = "#fff" if L else "#8C6A55"
+    o = [f'<path d="M100,20 C130,16 160,30 172,60 C188,70 190,100 178,116 C182,150 156,182 100,184 '
+         f'C44,182 18,150 22,116 C10,100 12,70 28,60 C40,30 70,16 100,20 Z" fill="{hair}" {s}/>',
+         # hair tufts
+         f'<path d="M70,26 C76,40 86,44 96,42 M130,26 C124,40 114,44 104,42" fill="none" {s}/>',
+         # face disc
+         f'<path d="M100,50 C138,50 156,80 154,112 C152,148 128,170 100,170 C72,170 48,148 46,112 '
+         f'C44,80 62,50 100,50 Z" fill="{face}" {s}/>',
+         f'<path d="M66,78 C80,70 92,74 96,84 M134,78 C120,70 108,74 104,84" fill="none" {s}/>',
+         f'<circle cx="80" cy="92" r="5" fill="{INK}"/><circle cx="120" cy="92" r="5" fill="{INK}"/>',
+         f'<ellipse cx="100" cy="126" rx="26" ry="30" fill="{"#fff" if L else "#B08A70"}" {s}/>',
+         f'<circle cx="93" cy="112" r="3" fill="{INK}"/><circle cx="107" cy="112" r="3" fill="{INK}"/>',
+         f'<path d="M84,136 C94,144 106,144 116,136" fill="none" {s}/>']
+    return "".join(o)
+
+
+def sunbear_head(mode="colour", w=5):
+    L = mode == "line"
+    s = f'stroke="{INK}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"'
+    blk = "#fff" if L else C["ink"]
+    muz = "#fff" if L else "#D9A55B"
+    return "".join([
+        f'<circle cx="44" cy="54" r="20" fill="{blk}" {s}/>', f'<circle cx="156" cy="54" r="20" fill="{blk}" {s}/>',
+        f'<path d="M100,36 C150,36 178,70 178,112 C178,154 146,180 100,180 C54,180 22,154 22,112 C22,70 50,36 100,36 Z" fill="{blk}" {s}/>',
+        f'<path d="M100,92 C132,92 148,112 146,136 C144,160 124,174 100,174 C76,174 56,160 54,136 C52,112 68,92 100,92 Z" fill="{muz}" {s}/>',
+        f'<circle cx="70" cy="84" r="5" fill="{"#fff" if not L else INK}"/><circle cx="130" cy="84" r="5" fill="{"#fff" if not L else INK}"/>',
+        f'<path d="M86,116 C86,106 114,106 114,116 C114,126 104,130 100,130 C96,130 86,126 86,116 Z" fill="{INK}"/>',
+        f'<path d="M100,130 L100,144 M100,144 C92,152 82,150 78,144 M100,144 C108,152 118,150 122,144" fill="none" {s}/>'])
+
+
+def rafflesia(mode="colour", w=5):
+    """Rafflesia flower from above: 5 lobes with pale warts, central disc. NO leaves. Box 0 0 200 200."""
+    import math
+    L = mode == "line"
+    s = f'stroke="{INK}" stroke-width="{w}" stroke-linejoin="round"'
+    red = "#fff" if L else "#B8402E"
+    wart = "#fff" if L else "#F1D7C4"
+    o = []
+    for i in range(5):
+        a = math.radians(-90 + i * 72)
+        cx, cy = 100 + 52 * math.cos(a), 100 + 52 * math.sin(a)
+        o.append(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="46" ry="40" transform="rotate({i*72} {cx:.1f} {cy:.1f})" fill="{red}" {s}/>')
+    for i in range(5):
+        a = math.radians(-90 + i * 72)
+        for r, dx in ((64, 0), (52, -14), (52, 14), (78, -10), (78, 10)):
+            b = a + math.radians(dx * 0.9)
+            x, y = 100 + r * math.cos(b), 100 + r * math.sin(b)
+            o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{wart}" stroke="{INK}" stroke-width="{w*0.5}"/>')
+    o.append(f'<circle cx="100" cy="100" r="38" fill="{"#fff" if L else "#8E2E22"}" {s}/>')
+    o.append(f'<circle cx="100" cy="100" r="22" fill="{"#fff" if L else "#3A1712"}" {s}/>')
+    for i in range(10):
+        a = math.radians(i * 36)
+        o.append(f'<circle cx="{100+30*math.cos(a):.1f}" cy="{100+30*math.sin(a):.1f}" r="3" fill="{wart}" stroke="{INK}" stroke-width="{w*0.4}"/>')
+    return "".join(o)
+
+
+# ---------------------------------------------------------------- UI graphics
+def compass(size=60, col=None, needle=None, rot=0):
+    """Compass rose, box 0 0 100 100. rot = needle rotation in degrees."""
+    col = col or C["jungle"]
+    needle = needle or C["gold"]
+    return (f'<svg viewBox="0 0 100 100" width="{size}" height="{size}">'
+            f'<circle cx="50" cy="50" r="46" fill="none" stroke="{col}" stroke-width="4"/>'
+            f'<circle cx="50" cy="50" r="38" fill="none" stroke="{col}" stroke-width="1.5" stroke-dasharray="2 4"/>'
+            f'<g transform="rotate({rot} 50 50)"><path d="M50,10 L58,50 L50,46 L42,50 Z" fill="{needle}"/>'
+            f'<path d="M50,90 L58,50 L50,54 L42,50 Z" fill="{col}"/></g>'
+            f'<circle cx="50" cy="50" r="4" fill="#fff" stroke="{col}" stroke-width="2"/>'
+            f'<text x="50" y="8.5" text-anchor="middle" font-family="Bebas Neue" font-size="11" fill="{col}">N</text></svg>')
+
+
+def leaf(x, y, L=90, a=0, fill=None, w=4, vein=True):
+    """Simple tropical lance leaf with midrib at (x,y), length L, angle a."""
+    fill = fill or C["leaf"]
+    h = L * 0.32
+    d = f"M0,0 C{L*0.3},{-h} {L*0.75},{-h*0.8} {L},0 C{L*0.75},{h*0.8} {L*0.3},{h} 0,0 Z"
+    v = f'<path d="M4,0 L{L*0.92},0" stroke="{INK}" stroke-width="{w*0.6}" fill="none" stroke-linecap="round"/>' if vein else ""
+    return (f'<g transform="translate({x},{y}) rotate({a})"><path d="{d}" fill="{fill}" stroke="{INK}" '
+            f'stroke-width="{w}" stroke-linejoin="round"/>{v}</g>')
+
+
+ZONES = {
+    1: dict(name="Rainforest", col=C["jungle"], acc=C["leaf"], badge="RAINFOREST RANGER"),
+    2: dict(name="Mountain", col=C["slate"], acc=C["gold"], badge="MOUNTAIN SCOUT"),
+    3: dict(name="River", col=C["teal"], acc=C["gold"], badge="RIVER GUARDIAN"),
+    4: dict(name="Mangrove", col=C["mangrove"], acc=C["sand"], badge="MANGROVE PROTECTOR"),
+    5: dict(name="Ocean", col=C["ocean"], acc=C["orange"], badge="OCEAN DEFENDER"),
+}
+
+
+def badge(zone=1, size=200, mode="colour", uid="b"):
+    """Circular achievement emblem. box 0 0 240 240. mode='line' gives a colour-in outline badge."""
+    import math
+    z = ZONES[zone]
+    L = mode == "line"
+    ring = "#fff" if L else z["col"]
+    inner = "#fff" if L else C["sand"]
+    txt = INK if L else "#fff"
+    o = [f'<svg viewBox="0 0 240 240" width="{size}" height="{size}">',
+         f'<defs><path id="{uid}arc" d="M30,120 A90,90 0 0 1 210,120"/></defs>']
+    # scalloped outer edge
+    pts = []
+    for i in range(48):
+        a = math.radians(i * 7.5)
+        r = 116 if i % 2 == 0 else 110
+        pts.append(f"{120 + r*math.cos(a):.1f},{120 + r*math.sin(a):.1f}")
+    o.append(f'<polygon points="{" ".join(pts)}" fill="{"#fff" if L else C["gold"]}" stroke="{INK}" stroke-width="3"/>')
+    o.append(f'<circle cx="120" cy="120" r="102" fill="{ring}" stroke="{INK}" stroke-width="3"/>')
+    o.append(f'<circle cx="120" cy="120" r="70" fill="{inner}" stroke="{INK}" stroke-width="3"/>')
+    o.append(f'<text font-family="Bebas Neue" font-size="25" letter-spacing="2.5" fill="{txt}">'
+             f'<textPath href="#{uid}arc" startOffset="50%" text-anchor="middle">{z["badge"]}</textPath></text>')
+    # stars
+    for x in (38, 202):
+        o.append(f'<path transform="translate({x},150) scale(0.55)" d="M0,-20 L6,-6 L21,-6 L9,3 L13,18 L0,9 L-13,18 L-9,3 L-21,-6 L-6,-6 Z" fill="{"#fff" if L else C["gold"]}" stroke="{INK}" stroke-width="3"/>')
+    o.append(f'<text x="120" y="214" text-anchor="middle" font-family="Bebas Neue" font-size="17" letter-spacing="2" fill="{txt}">ZONE {zone} · VOL. 3</text>')
+    # emblem (zone 1: hornbill head). Other zones added in production.
+    if zone == 1:
+        o.append(f'<g transform="translate(62,58) scale(0.66)">{hornbill_head(mode, w=6)}</g>')
+    o.append('</svg>')
+    return "".join(o)

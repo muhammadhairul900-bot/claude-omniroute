@@ -1,0 +1,85 @@
+/* The Malaysian Nature Quest — Vol. 3 page system (A4 portrait) */
+@font-face { font-family: 'Lilita One'; src: url('../fonts/lilita-one-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Bebas Neue'; src: url('../fonts/bebas-neue-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito'; font-weight: 600; src: url('../fonts/nunito-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito'; font-weight: 800; src: url('../fonts/nunito-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito'; font-weight: 900; src: url('../fonts/nunito-latin-900-normal.woff2') format('woff2'); }
+
+:root {
+  --jungle: #194A37; --gold: #E5A23C; --orange: #E87545; --teal: #4C9A9A;
+  --leaf: #8CA65A; --sand: #F4EAD5; --white: #fff; --ink: #1E2420;
+  --slate: #3E5F6B; --mangrove: #5E7F3A; --ocean: #2F6F80;
+  --zone: var(--jungle); --zone-acc: var(--leaf);
+  --m: 12mm;            /* safe margin */
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: 'Nunito', sans-serif; font-weight: 600; color: var(--ink); font-size: 13pt; line-height: 1.38; }
+
+section.page {
+  width: 210mm; height: 297mm; position: relative; overflow: hidden;
+  background: #fff; page-break-after: always; break-after: page;
+}
+.z1 { --zone: var(--jungle); --zone-acc: var(--leaf); }
+.z2 { --zone: var(--slate);  --zone-acc: var(--gold); }
+.z3 { --zone: var(--teal);   --zone-acc: var(--gold); }
+.z4 { --zone: var(--mangrove); --zone-acc: var(--sand); }
+.z5 { --zone: var(--ocean);  --zone-acc: var(--orange); }
+
+/* ---------- type */
+.display { font-family: 'Lilita One'; font-weight: 400; line-height: 1.02; letter-spacing: .2px; }
+.label { font-family: 'Bebas Neue'; letter-spacing: .09em; line-height: 1; }
+h1, h2, h3 { margin: 0; font-weight: 400; }
+p { margin: 0 0 3mm; }
+b, strong { font-weight: 800; }
+
+/* ---------- mission header band */
+.band { position: absolute; left: 0; right: 0; top: 0; background: var(--zone); color: #fff;
+        display: flex; align-items: center; padding: 0 var(--m); gap: 5mm; }
+.band.full { height: 34mm; }
+.band.slim { height: 24mm; }
+.band .num { flex: none; width: 21mm; height: 21mm; border-radius: 50%; background: var(--gold);
+             color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center;
+             border: 1.2mm solid #fff; }
+.band.slim .num { width: 16mm; height: 16mm; border-width: .9mm; }
+.band .num small { font-family: 'Bebas Neue'; font-size: 8.5pt; letter-spacing: .08em; margin-bottom: -1mm; }
+.band .num span { font-family: 'Lilita One'; font-size: 22pt; line-height: 1; }
+.band.slim .num span { font-size: 17pt; }
+.band .titles { flex: 1; min-width: 0; }
+.band .kicker { font-family: 'Bebas Neue'; font-size: 12.5pt; letter-spacing: .12em; opacity: .92; }
+.band h1 { font-family: 'Lilita One'; font-size: 29pt; line-height: 1.02; }
+.band.slim h1 { font-size: 23pt; }
+.band .meta { flex: none; display: flex; flex-direction: column; align-items: center; gap: 1.2mm; }
+.band .age { font-family: 'Bebas Neue'; font-size: 10.5pt; letter-spacing: .08em; background: rgba(255,255,255,.16);
+             border: .35mm solid rgba(255,255,255,.6); border-radius: 2mm; padding: .6mm 2mm .2mm; }
+.band .type { font-family: 'Bebas Neue'; font-size: 10pt; letter-spacing: .1em; color: var(--gold); }
+
+/* ---------- body area */
+.body { position: absolute; left: var(--m); right: var(--m); }
+.intro { font-size: 13.5pt; }
+.intro em { font-style: normal; color: var(--zone); font-weight: 800; }
+.do { display: flex; align-items: center; gap: 3mm; font-weight: 800; font-size: 15pt; margin: 2mm 0 0; }
+.chip { font-family: 'Bebas Neue'; font-size: 13pt; letter-spacing: .1em; background: var(--orange); color: var(--ink);
+        border-radius: 2mm; padding: 1.4mm 3mm .6mm; line-height: 1; }
+
+/* ---------- field fact strip */
+.fact { position: absolute; left: var(--m); right: var(--m); bottom: 17mm; min-height: 13mm;
+        background: var(--sand); border-radius: 4mm; display: flex; align-items: center; gap: 3.5mm;
+        padding: 2.2mm 5mm; font-size: 11.5pt; }
+.fact .label { color: var(--zone); font-size: 13pt; flex: none; }
+.fact svg { flex: none; }
+
+/* ---------- footer */
+.foot { position: absolute; left: var(--m); right: var(--m); bottom: 6mm; height: 7mm; display: flex;
+        align-items: center; justify-content: space-between; font-family: 'Bebas Neue'; font-size: 10pt;
+        letter-spacing: .1em; color: var(--jungle); }
+.foot .pg { width: 8mm; height: 8mm; border-radius: 50%; background: var(--gold); color: var(--ink); display: flex;
+            align-items: center; justify-content: center; font-family: 'Lilita One'; font-size: 11pt; letter-spacing: 0; }
+.trail { position: absolute; left: var(--m); right: var(--m); bottom: 13.2mm; height: 4mm; opacity: .5; }
+
+/* ---------- generic panels */
+.panel { border-radius: 4mm; }
+.card { background: #fff; border: .6mm solid var(--ink); border-radius: 4mm; }
+.dot { width: 5mm; height: 5mm; border-radius: 50%; background: var(--orange); border: .7mm solid var(--ink); }
+.answer-line { border-bottom: .5mm solid var(--ink); height: 9mm; }
