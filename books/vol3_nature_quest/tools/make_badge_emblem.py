@@ -44,4 +44,23 @@ for f in ("E01_hornbill_badge.png", "E01_hornbill_badge_line.png"):
     px = np.asarray(im).copy()
     px[int(600 * .70):, :int(600 * .48), 3] = 0
     Image.fromarray(px).save(ROOT / "art/icons" / f, optimize=True)
+
+# zones 3-5: the user's round badge art (already cut by cut_icons.py) -> line version for colour-in badges
+def to_line(rgba):
+    rgba = rgba.convert("RGBA")
+    rgb = np.asarray(rgba.convert("RGB").convert("L").filter(ImageFilter.GaussianBlur(2))).astype(float)
+    al = np.asarray(rgba)[..., 3] > 128
+    m = np.hypot(ndimage.sobel(rgb, 1), ndimage.sobel(rgb, 0)) > 90
+    m |= ndimage.binary_dilation(~al, iterations=2) & al
+    lab, n = ndimage.label(m)
+    sz = ndimage.sum(m, lab, range(1, n + 1))
+    m = ndimage.binary_dilation(np.isin(lab, np.nonzero(sz >= 60)[0] + 1), iterations=1)
+    out = np.zeros(al.shape + (4,), "uint8"); out[..., :3] = 255; out[..., 3] = np.where(al, 255, 0)
+    out[m & al] = (0, 0, 0, 255)
+    return Image.fromarray(out)
+
+for code in ("E02_mountain_badge", "E03_river_badge", "E04_mangrove_badge", "E05_ocean_badge"):
+    f = ROOT / "art/icons" / f"{code}.png"
+    if f.exists():
+        to_line(Image.open(f)).save(ROOT / "art/icons" / f"{code}_line.png", optimize=True)
 print("ok")

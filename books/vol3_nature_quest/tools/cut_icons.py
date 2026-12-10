@@ -24,6 +24,7 @@ for f in sorted(RAW.glob("*.png")):
     rgba = im.copy(); rgba.putalpha(alpha)
     box = alpha.point(lambda v: 255 if v > 8 else 0).getbbox()
     rgba = rgba.crop(box)
-    rgba.thumbnail((700, 700), Image.LANCZOS)   # 700 px = 300 dpi at 59 mm, larger than any use
+    lim = 2200 if f.name.startswith("P") else 700   # panorama spans the full 210 mm page width
+    rgba.thumbnail((lim, lim), Image.LANCZOS)   # 700 px = 300 dpi at 59 mm, larger than any use
     rgba.quantize(256, method=Image.Quantize.FASTOCTREE).save(OUT / f.name, optimize=True)  # small PDF
     print(f.name, rgba.size)

@@ -394,6 +394,14 @@ def emblem(zone, mode="colour", uid="e"):
     L = mode == "line"
     f = lambda c: "#fff" if L else c
     s = f'stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"'
+    import pathlib as _pl
+    _codes = {2: "E02_mountain_badge", 3: "E03_river_badge", 4: "E04_mangrove_badge", 5: "E05_ocean_badge"}
+    _png = _pl.Path(__file__).resolve().parents[2] / "art/icons" / (_codes.get(zone, "-") + ("_line" if L else "") + ".png")
+    if zone in _codes and _png.exists():   # user's round Canva badge art, clipped to the disc
+        return (f'<clipPath id="{uid}disc"><circle cx="120" cy="120" r="68.5"/></clipPath>'
+                f'<rect x="50" y="50" width="140" height="140" fill="#fff" clip-path="url(#{uid}disc)"/>'
+                f'<image href="{_png.as_uri()}" x="45" y="45" width="150" height="150" clip-path="url(#{uid}disc)"/>'
+                f'<circle cx="120" cy="120" r="70" fill="none" stroke="{INK}" stroke-width="3"/>')
     if zone == 1:   # hornbill head from the user's Canva icon (tools/make_badge_emblem.py)
         import pathlib
         png = pathlib.Path(__file__).resolve().parents[2] / "art/icons" / (

@@ -148,7 +148,10 @@ def p3():
       <div style="display:flex;gap:6mm;margin-top:4mm">{cards}</div>
       {idcard}
     </div>
-    <svg viewBox="0 0 210 58" style="position:absolute;left:0;bottom:18mm;width:210mm;height:50mm" preserveAspectRatio="xMidYMax slice">{art.panorama()}</svg>
+    <div style="position:absolute;left:0;bottom:17mm;width:210mm">
+      <img src="{(ICON_DIR / "P01_five_zone_panorama.png").as_uri()}" style="display:block;width:210mm">
+      <div style="position:absolute;left:14%;bottom:2.5mm;transform:translateX(-50%);width:9mm;height:9mm;border-radius:50%;background:{C["gold"]};border:.6mm solid {C["ink"]};display:flex;align-items:center;justify-content:center;font-family:'Lilita One';font-size:14pt;color:{C["ink"]}">1</div><div style="position:absolute;left:33%;bottom:2.5mm;transform:translateX(-50%);width:9mm;height:9mm;border-radius:50%;background:{C["gold"]};border:.6mm solid {C["ink"]};display:flex;align-items:center;justify-content:center;font-family:'Lilita One';font-size:14pt;color:{C["ink"]}">2</div><div style="position:absolute;left:46%;bottom:2.5mm;transform:translateX(-50%);width:9mm;height:9mm;border-radius:50%;background:{C["gold"]};border:.6mm solid {C["ink"]};display:flex;align-items:center;justify-content:center;font-family:'Lilita One';font-size:14pt;color:{C["ink"]}">3</div><div style="position:absolute;left:62%;bottom:2.5mm;transform:translateX(-50%);width:9mm;height:9mm;border-radius:50%;background:{C["gold"]};border:.6mm solid {C["ink"]};display:flex;align-items:center;justify-content:center;font-family:'Lilita One';font-size:14pt;color:{C["ink"]}">4</div><div style="position:absolute;left:86%;bottom:2.5mm;transform:translateX(-50%);width:9mm;height:9mm;border-radius:50%;background:{C["gold"]};border:.6mm solid {C["ink"]};display:flex;align-items:center;justify-content:center;font-family:'Lilita One';font-size:14pt;color:{C["ink"]}">5</div>
+    </div>
     '''
     return page(3, "front", inner)
 
