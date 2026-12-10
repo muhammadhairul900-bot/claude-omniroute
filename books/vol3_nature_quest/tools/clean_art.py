@@ -13,7 +13,12 @@ RAW, OUT = ROOT / "art/raw", ROOT / "art/clean"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
-def clean(code, up=2, thresh=165, min_speck=6, thick=None):
+# per-image settings: H01 v2 has fine grey hatching on the calf that turns solid black at 165
+OVERRIDES = {"H01_forest_floor": dict(thresh=130)}
+
+
+def clean(code, up=2, thresh=None, min_speck=6, thick=None):
+    thresh = OVERRIDES.get(code, {}).get("thresh", 165) if thresh is None else thresh
     thick = (3 if code.startswith('C') else 1) if thick is None else thick
     im = Image.open(RAW / f"{code}.png").convert("L")
     w, h = im.size
