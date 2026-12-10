@@ -201,6 +201,42 @@ Three separate tropical rainforest leaves arranged apart from each other: one lo
 
 ---
 
+## F. Lencana zon dan panorama (gaya ikon Canva)
+
+Saya letak gambar lencana dalam bulatan, dan tambah cincin, tulisan dan bintang sendiri, supaya tulisan sentiasa tepat. Lencana Zon 1 menggunakan kepala enggang daripada I03.
+
+### E02_mountain_badge (lencana Mountain Scout (p5, p20)) · Square (1:1)
+```
+The jagged granite summit of Mount Kinabalu with a small band of mossy cloud forest, and one green-and-red pitcher plant (Nepenthes) with its lid open standing in front. compact round composition that fits neatly inside a circle, subject centred and filling most of the space, pure white background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, friendly children's book style but scientifically accurate, no text, no letters, no numbers, no border, no frame
+```
+✔ Semak: Puncak bergerigi, periuk kera ada penutup.
+
+### E03_river_badge (lencana River Guardian (p5, p27)) · Square (1:1)
+```
+The head and shoulders of a proboscis monkey with its long drooping nose, orange-brown fur and pale grey arms, above gentle teal river waves. compact round composition that fits neatly inside a circle, subject centred and filling most of the space, pure white background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, friendly children's book style but scientifically accurate, no text, no letters, no numbers, no border, no frame
+```
+✔ Semak: Hidung panjang terjuntai (jantan), bulu jingga keperangan.
+
+### E04_mangrove_badge (lencana Mangrove Protector (p5, p34)) · Square (1:1)
+```
+A small mangrove tree on arching stilt roots growing from brown mud, with one fiddler crab in front holding up its one oversized orange claw. compact round composition that fits neatly inside a circle, subject centred and filling most of the space, pure white background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, friendly children's book style but scientifically accurate, no text, no letters, no numbers, no border, no frame
+```
+✔ Semak: Akar jangkang melengkung; ketam ada SATU sepit besar.
+
+### E05_ocean_badge (lencana Ocean Defender (p5, p41)) · Square (1:1)
+```
+A green sea turtle swimming above a small colourful coral reef, seen from the side, with flippers spread and a patterned shell. compact round composition that fits neatly inside a circle, subject centred and filling most of the space, pure white background, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, friendly children's book style but scientifically accurate, no text, no letters, no numbers, no border, no frame
+```
+✔ Semak: Penyu hijau: kepala kecil bulat, sirip, bukan kura-kura darat.
+
+### P01_five_zone_panorama (jalur panorama p3 (dan boleh guna semula di p6, p42)) · Landscape (16:9)
+```
+A long continuous side-view panoramic landscape that flows from left to right through five Malaysian habitats in order: tall rainforest trees, a misty mountain peak with mossy forest, a winding teal river, mangrove trees on stilt roots over mud, and a turquoise sea with coral reef and a sea turtle. All scenery sits in the middle horizontal band of the image, with plain white space above and below. Landscape format, flat vector-style sticker illustration, simple bold shapes, thick even dark green outline, limited colour palette of deep jungle green, adventure gold, warm orange, river teal, leaf green, soft sand, black and white, flat colours only, no gradient, no shadow, no texture, friendly children's book style but scientifically accurate, no text, no letters, no numbers, no border, no frame
+```
+✔ Semak: Lima habitat ikut urutan kiri ke kanan; ruang kosong di atas dan bawah (saya potong jadi jalur nipis dan letak nombor zon sendiri).
+
+---
+
 ## Keutamaan muat naik
 
 1. **C01_tapir** dahulu. Saya akan ganti halaman perintis p11 sebagai ujian kualiti.

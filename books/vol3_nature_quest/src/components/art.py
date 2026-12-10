@@ -297,7 +297,7 @@ def badge(zone=1, size=200, mode="colour", uid="b"):
         o.append(f'<path transform="translate({x},150) scale(0.55)" d="M0,-20 L6,-6 L21,-6 L9,3 L13,18 L0,9 L-13,18 L-9,3 L-21,-6 L-6,-6 Z" fill="{"#fff" if L else C["gold"]}" stroke="{INK}" stroke-width="3"/>')
     o.append(f'<text x="120" y="214" text-anchor="middle" font-family="Bebas Neue" font-size="17" letter-spacing="2" fill="{txt}">ZONE {zone} · VOL. 3</text>')
     # emblem (zone 1: hornbill head). Other zones added in production.
-    o.append(emblem(zone, mode))
+    o.append(emblem(zone, mode, uid))
     o.append('</svg>')
     return "".join(o)
 
@@ -389,13 +389,18 @@ def panorama(w=210, h=58):
     return "".join(o)
 
 
-def emblem(zone, mode="colour"):
+def emblem(zone, mode="colour", uid="e"):
     """Central badge emblem, drawn inside the 70-radius disc centred at 120,120."""
     L = mode == "line"
     f = lambda c: "#fff" if L else c
     s = f'stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"'
-    if zone == 1:
-        return f'<g transform="translate(62,58) scale(0.66)">{hornbill_head(mode, w=6)}</g>'
+    if zone == 1:   # hornbill head from the user's Canva icon (tools/make_badge_emblem.py)
+        import pathlib
+        png = pathlib.Path(__file__).resolve().parents[2] / "art/icons" / (
+            "E01_hornbill_badge_line.png" if L else "E01_hornbill_badge.png")
+        return (f'<clipPath id="{uid}disc"><circle cx="120" cy="120" r="68.5"/></clipPath>'
+                f'<image href="{png.as_uri()}" x="52" y="58" width="138" height="138" clip-path="url(#{uid}disc)"/>'
+                f'<circle cx="120" cy="120" r="70" fill="none" stroke="{INK}" stroke-width="3"/>')
     if zone == 2:   # mountain peak + pitcher plant
         return (f'<path d="M64,160 L104,92 L120,112 L138,80 L178,160 Z" fill="{f(C["slate"])}" {s}/>'
                 f'<path d="M126,98 L138,80 L150,98 L143,94 L138,100 L132,94 Z" fill="#fff" {s}/>'
