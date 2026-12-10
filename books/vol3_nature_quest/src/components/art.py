@@ -290,14 +290,138 @@ def badge(zone=1, size=200, mode="colour", uid="b"):
     o.append(f'<polygon points="{" ".join(pts)}" fill="{"#fff" if L else C["gold"]}" stroke="{INK}" stroke-width="3"/>')
     o.append(f'<circle cx="120" cy="120" r="102" fill="{ring}" stroke="{INK}" stroke-width="3"/>')
     o.append(f'<circle cx="120" cy="120" r="70" fill="{inner}" stroke="{INK}" stroke-width="3"/>')
-    o.append(f'<text font-family="Bebas Neue" font-size="25" letter-spacing="2.5" fill="{txt}">'
+    o.append(f'<text font-family="Bebas Neue" font-size="{25 if len(z["badge"]) < 16 else 21}" letter-spacing="{2.5 if len(z["badge"]) < 16 else 1.6}" fill="{txt}">'
              f'<textPath href="#{uid}arc" startOffset="50%" text-anchor="middle">{z["badge"]}</textPath></text>')
     # stars
     for x in (38, 202):
         o.append(f'<path transform="translate({x},150) scale(0.55)" d="M0,-20 L6,-6 L21,-6 L9,3 L13,18 L0,9 L-13,18 L-9,3 L-21,-6 L-6,-6 Z" fill="{"#fff" if L else C["gold"]}" stroke="{INK}" stroke-width="3"/>')
     o.append(f'<text x="120" y="214" text-anchor="middle" font-family="Bebas Neue" font-size="17" letter-spacing="2" fill="{txt}">ZONE {zone} · VOL. 3</text>')
     # emblem (zone 1: hornbill head). Other zones added in production.
-    if zone == 1:
-        o.append(f'<g transform="translate(62,58) scale(0.66)">{hornbill_head(mode, w=6)}</g>')
+    o.append(emblem(zone, mode))
     o.append('</svg>')
     return "".join(o)
+
+
+# ---------------------------------------------------------------- tracks (box 0 0 40 40)
+def track(kind, col=None):
+    col = col or INK
+    if kind == "tiger":   # 4 toes, three-lobed pad, NO claw marks
+        return (f'<g fill="{col}"><path d="M8,30 C8,22 14,19 20,19 C26,19 32,22 32,30 C32,35 28,37 26,35 '
+                f'C24,33 22,34 20,36 C18,34 16,33 14,35 C12,37 8,35 8,30 Z"/>'
+                f'<ellipse cx="7" cy="15" rx="3.6" ry="4.6" transform="rotate(-20 7 15)"/>'
+                f'<ellipse cx="15" cy="8" rx="3.8" ry="5"/><ellipse cx="25" cy="8" rx="3.8" ry="5"/>'
+                f'<ellipse cx="33" cy="15" rx="3.6" ry="4.6" transform="rotate(20 33 15)"/></g>')
+    if kind == "tapir":   # front foot: usually 3 toe marks
+        return (f'<g fill="{col}"><path d="M14,22 C10,22 8,28 10,34 C12,38 16,36 17,32 C18,28 17,22 14,22 Z"/>'
+                f'<path d="M20,18 C16,18 15,26 16,32 C17,36 23,36 24,32 C25,26 24,18 20,18 Z"/>'
+                f'<path d="M26,22 C23,22 22,28 23,32 C24,36 28,38 30,34 C32,28 30,22 26,22 Z"/>'
+                f'<path d="M12,14 C16,8 24,8 28,14" fill="none" stroke="{col}" stroke-width="0" /></g>')
+    if kind == "bear":    # wide pad, 5 toes, claw marks
+        claws = "".join(f'<path d="M{x},{y} l{dx},-4" stroke="{col}" stroke-width="1.6" stroke-linecap="round"/>'
+                        for x, y, dx in ((5, 10, -1), (12, 6, -.5), (20, 5, 0), (28, 6, .5), (35, 10, 1)))
+        return (f'<g fill="{col}"><path d="M6,24 C6,19 12,17 20,17 C28,17 34,19 34,24 C34,32 28,37 20,37 '
+                f'C12,37 6,32 6,24 Z"/>'
+                + "".join(f'<ellipse cx="{x}" cy="{y}" rx="3" ry="3.4"/>' for x, y in ((5, 14), (12, 10), (20, 9), (28, 10), (35, 14)))
+                + claws + '</g>')
+    if kind == "bird":    # 3 forward toes + 1 back
+        return (f'<path d="M20,26 L8,6 M20,26 L20,4 M20,26 L32,6 M20,26 L20,37" fill="none" stroke="{col}" '
+                f'stroke-width="3.2" stroke-linecap="round"/>')
+    raise ValueError(kind)
+
+
+def fig(x, y, r=4.2):
+    """Wild fig (hornbill food), centred at x,y, in mm units."""
+    return (f'<g transform="translate({x},{y})"><path d="M0,{-r*1.15} C{r*.9},{-r*.7} {r*1.05},{r*.5} 0,{r} '
+            f'C{-r*1.05},{r*.5} {-r*.9},{-r*.7} 0,{-r*1.15} Z" fill="#C2553A" stroke="{INK}" stroke-width=".55"/>'
+            f'<path d="M0,{-r*1.15} l0,{-r*.45}" stroke="{INK}" stroke-width=".55"/>'
+            f'<circle cx="{-r*.3}" cy="{-r*.2}" r="{r*.16}" fill="#F4EAD5"/></g>')
+
+
+def nest_tree(mode="colour"):
+    """Tree trunk with a sealed hornbill nest hole; mother's bill tip in the slit. Box 0 0 120 220."""
+    L = mode == "line"
+    s = f'stroke="{INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"'
+    bark = "#fff" if L else "#8A6240"
+    o = [f'<path d="M28,220 C34,170 34,90 30,0 L92,0 C88,90 88,170 96,220 Z" fill="{bark}" {s}/>',
+         f'<path d="M44,30 C46,60 44,90 46,120 M76,150 C78,180 76,200 80,218 M74,20 C76,40 74,60 76,70" fill="none" {s}/>',
+         f'<ellipse cx="61" cy="92" rx="20" ry="30" fill="{"#fff" if L else "#6B4A2B"}" {s}/>',
+         f'<ellipse cx="61" cy="92" rx="14" ry="23" fill="{"#fff" if L else "#A9845C"}" {s}/>',
+         f'<path d="M61,74 L61,110" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>',
+         f'<path d="M57,88 L65,88 L61,98 Z" fill="{"#fff" if L else "#F2C230"}" {s}/>',
+         f'<path d="M30,0 C10,10 0,30 4,46 M92,0 C112,8 122,26 118,44" fill="none" {s}/>']
+    return "".join(o)
+
+
+def panorama(w=210, h=58):
+    """Five-zone horizon strip in mm units (viewBox 0 0 210 58)."""
+    o = [f'<rect width="210" height="58" fill="#fff"/>']
+    # zone 5 ocean (right)
+    o.append(f'<path d="M168,30 C176,27 184,33 192,30 C200,27 206,32 210,30 L210,58 L168,58 Z" fill="{C["ocean"]}"/>')
+    for x in (176, 192, 203):
+        o.append(f'<path d="M{x},56 L{x},48 M{x},51 L{x-3},46 M{x},50 L{x+3},45 M{x-3},46 L{x-4},43 M{x+3},45 L{x+4},42" '
+                 f'stroke="{C["orange"]}" stroke-width="1.6" fill="none" stroke-linecap="round"/>')
+    # zone 4 mangrove
+    o.append(f'<path d="M126,40 L170,40 L170,58 L126,58 Z" fill="{C["sand"]}"/>')
+    for x in (134, 152):
+        o.append(f'<ellipse cx="{x}" cy="22" rx="11" ry="8" fill="{C["mangrove"]}"/>'
+                 f'<path d="M{x},28 L{x},36 M{x},34 C{x-4},36 {x-7},39 {x-8},44 M{x},34 C{x+4},36 {x+7},39 {x+8},44 '
+                 f'M{x},33 C{x-1},37 {x-2},40 {x-2},44 M{x},33 C{x+1},37 {x+2},40 {x+2},44" '
+                 f'stroke="{C["ink"]}" stroke-width="1.3" fill="none" stroke-linecap="round"/>')
+    # zone 3 river
+    o.append(f'<path d="M84,40 L128,40 L128,58 L84,58 Z" fill="{C["leaf"]}"/>')
+    o.append(f'<path d="M84,46 C96,42 110,52 128,46 L128,54 C110,60 96,50 84,54 Z" fill="{C["teal"]}"/>')
+    # zone 2 mountain
+    o.append(f'<path d="M42,40 L56,12 L64,22 L72,6 L86,40 Z" fill="{C["slate"]}"/>'
+             f'<path d="M68,14 L72,6 L76,14 L73,12 L71,15 Z" fill="#fff"/>'
+             f'<path d="M48,30 C54,26 60,30 66,27" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>')
+    o.append(f'<path d="M42,40 L86,40 L86,58 L42,58 Z" fill="{C["leaf"]}"/>')
+    # zone 1 rainforest
+    o.append(f'<path d="M0,40 L44,40 L44,58 L0,58 Z" fill="{C["jungle"]}"/>')
+    for x, y, r in ((7, 22, 9), (20, 14, 11), (34, 24, 9)):
+        o.append(f'<path d="M{x},{40} L{x},{y+r-2}" stroke="#6B4A2B" stroke-width="2.2"/>'
+                 f'<circle cx="{x}" cy="{y}" r="{r}" fill="{C["jungle"]}"/>'
+                 f'<circle cx="{x-r*.35}" cy="{y-r*.3}" r="{r*.45}" fill="{C["leaf"]}" opacity=".55"/>')
+    o.append(f'<path d="M0,40 L210,40" stroke="{C["ink"]}" stroke-width=".6" opacity=".25"/>')
+    # zone numbers
+    for i, x in enumerate((22, 64, 106, 148, 189)):
+        o.append(f'<circle cx="{x}" cy="50" r="4.6" fill="{C["gold"]}" stroke="{C["ink"]}" stroke-width=".6"/>'
+                 f'<text x="{x}" y="52.3" text-anchor="middle" font-family="Lilita One" font-size="6.2" fill="{C["ink"]}">{i+1}</text>')
+    return "".join(o)
+
+
+def emblem(zone, mode="colour"):
+    """Central badge emblem, drawn inside the 70-radius disc centred at 120,120."""
+    L = mode == "line"
+    f = lambda c: "#fff" if L else c
+    s = f'stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"'
+    if zone == 1:
+        return f'<g transform="translate(62,58) scale(0.66)">{hornbill_head(mode, w=6)}</g>'
+    if zone == 2:   # mountain peak + pitcher plant
+        return (f'<path d="M64,160 L104,92 L120,112 L138,80 L178,160 Z" fill="{f(C["slate"])}" {s}/>'
+                f'<path d="M126,98 L138,80 L150,98 L143,94 L138,100 L132,94 Z" fill="#fff" {s}/>'
+                f'<path d="M98,168 C84,166 80,140 88,122 C90,116 106,116 108,122 C114,140 112,166 98,168 Z" fill="{f(C["leaf"])}" {s}/>'
+                f'<ellipse cx="98" cy="121" rx="11" ry="4" fill="{f("#7A2E25")}" {s}/>'
+                f'<path d="M90,116 C92,104 108,104 112,112" fill="{f(C["leaf"])}" {s}/>'
+                f'<path d="M98,168 C100,176 110,178 120,176" fill="none" {s}/>')
+    if zone == 3:   # river waves + terrapin head
+        return (f'<path d="M56,150 C72,140 88,160 104,150 C120,140 136,160 152,150 C168,140 178,150 184,148" fill="none" stroke="{INK if L else C["teal"]}" stroke-width="7" stroke-linecap="round"/>'
+                f'<path d="M64,170 C80,160 96,180 112,170 C128,160 144,180 160,170 C170,164 176,168 180,168" fill="none" stroke="{INK if L else C["teal"]}" stroke-width="7" stroke-linecap="round"/>'
+                f'<path d="M84,136 C86,104 112,88 140,92 C164,96 176,116 172,136 Z" fill="{f("#6E7B4A")}" {s}/>'
+                f'<path d="M96,136 C100,114 116,104 136,106 M120,104 L126,136 M150,110 L146,136" fill="none" {s}/>'
+                f'<path d="M84,128 C70,122 62,106 70,96 C78,88 92,96 96,110" fill="{f("#8C9A6A")}" {s}/>'
+                f'<circle cx="76" cy="102" r="3" fill="{INK}"/>')
+    if zone == 4:   # mangrove stilt roots + fiddler crab
+        roots = "M120,118 L120,128 M120,124 C108,128 98,138 94,156 M120,124 C132,128 142,138 146,156 M120,124 C114,134 110,146 110,156 M120,124 C126,134 130,146 130,156"
+        return (f'<ellipse cx="120" cy="96" rx="40" ry="26" fill="{f(C["mangrove"])}" {s}/>'
+                f'<path d="{roots}" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>'
+                f'<path d="M78,160 L162,160" stroke="{INK if L else "#8A6240"}" stroke-width="5" stroke-linecap="round"/>'
+                f'<ellipse cx="160" cy="148" rx="13" ry="8" fill="{f(C["orange"])}" {s}/>'
+                f'<path d="M150,140 C140,130 132,132 132,140 C140,140 144,142 148,146 Z" fill="{f(C["gold"])}" {s}/>'
+                f'<path d="M170,142 C174,138 176,138 176,142" fill="none" {s}/>')
+    if zone == 5:   # sea turtle from above
+        return (f'<path d="M86,104 C72,92 66,80 76,78 C88,78 98,92 100,100 Z M154,104 C168,92 174,80 164,78 C152,78 142,92 140,100 Z" fill="{f("#7FA36B")}" {s}/>'
+                f'<path d="M92,146 C80,154 76,166 84,168 C94,168 100,158 102,150 Z M148,146 C160,154 164,166 156,168 C146,168 140,158 138,150 Z" fill="{f("#7FA36B")}" {s}/>'
+                f'<ellipse cx="120" cy="80" rx="13" ry="15" fill="{f("#7FA36B")}" {s}/>'
+                f'<ellipse cx="120" cy="124" rx="34" ry="42" fill="{f("#5E7F3A")}" {s}/>'
+                f'<path d="M120,94 L120,154 M98,108 L142,108 M96,138 L144,138 M108,108 L104,138 M132,108 L136,138" fill="none" {s}/>')
+    return ""

@@ -10,7 +10,7 @@ cells = [("tapir colour", f'<svg viewBox="0 0 600 360">{art.tapir("colour")}</sv
          ("orangutan", f'<svg viewBox="0 0 200 200">{art.orangutan_head()}</svg>'),
          ("sun bear", f'<svg viewBox="0 0 200 200">{art.sunbear_head()}</svg>'),
          ("rafflesia", f'<svg viewBox="0 0 200 200">{art.rafflesia()}</svg>'),
-         ("badge", art.badge(1, 220)), ("badge line", art.badge(1, 220, "line", "bl")),
+         ("badge", art.badge(1, 220)),("badge2", art.badge(2, 220, "colour", "bb2")),("badge3", art.badge(3, 220, "colour", "bb3")),("badge4", art.badge(4, 220, "colour", "bb4")),("badge5", art.badge(5, 220, "colour", "bb5")), ("badge line", art.badge(1, 220, "line", "bl")),
          ("compass", art.compass(160)),
          ("leaves", '<svg viewBox="0 0 200 200">' + art.leaf(20, 100, 150, -20) + art.leaf(30, 150, 120, 10, "#5E7F3A") + '</svg>')]
 fonts = pathlib.Path(__file__).resolve().parents[1] / "fonts"
