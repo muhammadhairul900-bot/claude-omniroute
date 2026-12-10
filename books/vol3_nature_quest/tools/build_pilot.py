@@ -13,6 +13,32 @@ import art  # noqa: E402
 import maze  # noqa: E402
 from art import C, INK  # noqa: E402
 
+
+# ---- user-supplied Canva colour icons (cut out by tools/cut_icons.py)
+ICON_DIR = ROOT / "art/icons"
+_ICON_SIZE = {}
+
+
+def icon_size(code):
+    if code not in _ICON_SIZE:
+        from PIL import Image
+        _ICON_SIZE[code] = Image.open(ICON_DIR / f"{code}.png").size
+    return _ICON_SIZE[code]
+
+
+def img(code, h="100%", w="auto"):
+    """HTML <img> of an icon."""
+    return f'<img src="{(ICON_DIR / f"{code}.png").as_uri()}" style="height:{h};width:{w};max-width:100%;max-height:100%;object-fit:contain">'
+
+
+def svg_icon(code, cx, cy, h):
+    """SVG <image> of an icon centred on cx,cy with height h (user units)."""
+    iw, ih = icon_size(code)
+    w = h * iw / ih
+    return (f'<image href="{(ICON_DIR / f"{code}.png").as_uri()}" x="{cx - w/2:.2f}" y="{cy - h/2:.2f}" '
+            f'width="{w:.2f}" height="{h:.2f}"/>')
+
+
 MAP = json.loads((ROOT / "src/components/malaysia_map.json").read_text())
 
 
@@ -177,11 +203,11 @@ def map_svg(extra=""):
 def p5():
     # small spot animals in the sea margins
     x, y = lonlat(105.4, 3.6)
-    spots = (f'<g transform="translate({x},{y}) scale(0.16)">{art.tapir("colour", uid="mt")}</g>')
+    spots = svg_icon("I04_tapir_side", x + 48, y + 30, 62)
     x, y = lonlat(110.0, 3.2)
-    spots += f'<g transform="translate({x},{y}) scale(0.24)">{art.hornbill("colour", uid="mh")}</g>'
+    spots += svg_icon("I03_hornbill_perched", x + 36, y + 36, 78)
     x, y = lonlat(118.7, 4.4)
-    spots += f'<g transform="translate({x},{y}) scale(0.28)">{art.orangutan_head()}</g>'
+    spots += svg_icon("I02_orangutan_head", x + 28, y + 28, 54)
     x, y = lonlat(105.0, 8.05)
     spots += f'<g transform="translate({x},{y})">' + art.compass(70, C["jungle"], C["gold"]).replace('<svg ', '<svg x="0" y="0" ') + '</g>'
     legend_rows = [
@@ -239,19 +265,19 @@ def p9():
         f'<div style="font-size:10pt;text-align:center;line-height:1.2;min-height:8mm">{sub}</div>'
         f'<div class="dot" style="margin-top:1.5mm"></div></div>')
     animals = [
-        ("Malayan tiger", f'<svg viewBox="0 0 200 200">{art.tiger_head()}</svg>'),
-        ("Orangutan", f'<svg viewBox="0 0 200 200">{art.orangutan_head()}</svg>'),
-        ("Rhinoceros hornbill", f'<svg viewBox="0 20 300 300">{art.hornbill("colour", uid="h9")}</svg>'),
-        ("Malayan tapir", f'<svg viewBox="20 60 570 300">{art.tapir("colour", uid="t9")}</svg>'),
-        ("Sun bear", f'<svg viewBox="0 0 200 200">{art.sunbear_head()}</svg>'),
-        ("Rafflesia", f'<svg viewBox="0 0 200 200">{art.rafflesia()}</svg>'),
+        ("Malayan tiger", img("I01_tiger_head")),
+        ("Orangutan", img("I02_orangutan_head")),
+        ("Rhinoceros hornbill", img("I03_hornbill_perched")),
+        ("Malayan tapir", img("I04_tapir_side", h="auto", w="100%")),
+        ("Sun bear", img("I05_sunbear_head")),
+        ("Rafflesia", img("I06_rafflesia")),
     ]
     cards = "".join(
         f'<div style="display:flex;flex-direction:column;align-items:center">'
         f'<div class="dot" style="margin-bottom:1.5mm"></div>'
         f'<div class="card" style="width:100%;height:41mm;display:flex;flex-direction:column;align-items:center;'
         f'justify-content:space-between;padding:2.5mm 2mm 2mm">'
-        f'<div style="height:28mm;width:100%;display:flex;justify-content:center">{svg.replace("<svg ", "<svg style=\"height:100%;width:auto\" ")}</div>'
+        f'<div style="height:28mm;width:100%;display:flex;justify-content:center;align-items:center">{svg.replace("<svg ", "<svg style=\"height:100%;width:auto\" ")}</div>'
         f'<div style="font-weight:800;font-size:11.5pt">{name}</div></div></div>' for name, svg in animals)
     inner = band(zone, 3, "Two Rainforests, One Malaysia", "", "5–6", "MATCH THE HABITAT") + f'''
     <div class="body" style="top:40mm">
@@ -280,7 +306,7 @@ def p10():
     figs = ""
     for idx in (len(path) // 4, len(path) // 2, 3 * len(path) // 4):
         c, r = path[idx]
-        figs += art.fig(mx + c * cell + cell / 2, my + r * cell + cell / 2, 4.6)
+        figs += svg_icon("I09_fig", mx + c * cell + cell / 2, my + r * cell + cell / 2, 11)
     # decoy figs on dead ends (not on the path) for interest
     leaves = (art.leaf(150, 10, 34, 200, C["leaf"], .6) + art.leaf(184, 30, 30, 160, C["jungle"], .6) +
               art.leaf(-4, 205, 30, -30, C["leaf"], .6) + art.leaf(130, 206, 26, -150, C["jungle"], .6))
@@ -289,18 +315,18 @@ def p10():
       <rect x="{mx}" y="{my}" width="{cols*cell}" height="{rows*cell}" fill="#fff"/>
       <path d="{walls}" stroke="{C["jungle"]}" stroke-width="3.2" stroke-linecap="round" fill="none"/>
       {figs}
-      <g transform="translate(2,-2) scale(0.135)">{art.hornbill("colour", uid="h10")}</g>
+      {svg_icon("I03_hornbill_perched", 22, 20, 36)}
       <g transform="translate(44,6)"><rect width="22" height="8" rx="2" fill="{C["orange"]}"/>
         <text x="11" y="6.1" text-anchor="middle" font-family="Bebas Neue" font-size="7" letter-spacing=".6" fill="{C["ink"]}">START</text></g>
       <path d="M{mx + cell/2},{my - 1} L{mx + cell/2},{my + 7}" stroke="{C["orange"]}" stroke-width="1.4" stroke-dasharray="1.5 1.5"/>
       <path d="M{mx+cols*cell+1},{my+(rows-0.5)*cell} C150,{my+(rows-0.5)*cell} 156,{my+(rows-0.5)*cell-6} 162,{my+(rows-0.5)*cell-14}" fill="none" stroke="{C["orange"]}" stroke-width="1.4" stroke-dasharray="1.6 1.6"/>
-      <g transform="translate(140,96) scale(0.44)">{art.nest_tree()}</g>
+      {svg_icon("I08_nest_tree", 166, 146, 100)}
       <g transform="translate(146,80)"><rect width="34" height="8" rx="2" fill="{C["orange"]}"/>
         <text x="17" y="6.1" text-anchor="middle" font-family="Bebas Neue" font-size="7" letter-spacing=".6" fill="{C["ink"]}">MUM'S NEST</text></g>
       <g transform="translate(144,40)">
         <rect width="40" height="38" rx="4" fill="{C["sand"]}"/>
         <text x="20" y="9" text-anchor="middle" font-family="Bebas Neue" font-size="7.5" letter-spacing=".5" fill="{C["jungle"]}">COLLECT 3 FIGS</text>
-        {art.fig(9, 22, 4.4)}{art.fig(20, 22, 4.4)}{art.fig(31, 22, 4.4)}
+        {svg_icon("I09_fig", 9, 21, 10)}{svg_icon("I09_fig", 20, 21, 10)}{svg_icon("I09_fig", 31, 21, 10)}
         <g fill="none" stroke="{C["ink"]}" stroke-width=".5">
           <rect x="5" y="29" width="7" height="6" rx="1.2"/><rect x="16.5" y="29" width="7" height="6" rx="1.2"/><rect x="28" y="29" width="7" height="6" rx="1.2"/></g>
       </g>
@@ -355,16 +381,16 @@ def p13():
     sv = lambda vb, body, h="19mm": f'<svg viewBox="{vb}" style="height:{h};width:{h}">{body}</svg>'
     qs = [
         ("1", "Which animal lives only on the island of Borneo?",
-         [choice(sv("0 0 200 200", art.tiger_head()), "tiger"),
-          choice(sv("0 0 200 200", art.orangutan_head()), "orangutan"),
-          choice(sv("20 40 570 320", art.tapir("colour", uid="t13")), "tapir")]),
+         [choice(img("I01_tiger_head", h="19mm"), "tiger"),
+          choice(img("I02_orangutan_head", h="19mm"), "orangutan"),
+          choice(img("I04_tapir_side", h="auto", w="20mm"), "tapir")]),
         ("2", "Which track has no claw marks? (Hint: a big cat made it.)",
          [choice(sv("0 0 40 40", art.track("bear"), "15mm"), "A"),
           choice(sv("0 0 40 40", art.track("bird"), "15mm"), "B"),
           choice(sv("0 0 40 40", art.track("tiger"), "15mm"), "C")]),
         ("3", "Which one does a Rafflesia NOT have?",
-         [choice(sv("0 0 200 200", art.leaf(20, 100, 160, -25, C["leaf"], 6)), "leaves"),
-          choice(sv("0 0 200 200", art.rafflesia()), "a big flower"),
+         [choice(img("I10_leaf_set", h="auto", w="19mm"), "leaves"),
+          choice(img("I06_rafflesia", h="auto", w="19mm"), "a big flower"),
           choice(sv("0 0 200 200", '<circle cx="100" cy="100" r="60" fill="#B8402E" stroke="#000" stroke-width="6"/>'
                     + "".join(f'<circle cx="{x}" cy="{y}" r="13" fill="#F1D7C4" stroke="#000" stroke-width="3"/>'
                               for x, y in ((80, 80), (125, 90), (95, 125), (130, 130)))), "pale spots")]),
