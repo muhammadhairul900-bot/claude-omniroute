@@ -23,7 +23,7 @@ def pic(code, label, h="100%", w="auto"):
     return (f'<div style="height:{h if h != "auto" else "100%"};width:{w if w != "auto" else "100%"};min-height:12mm;'
             f'border:.5mm dashed {C["leaf"]};border-radius:3mm;background:#FAF5EA;display:flex;align-items:center;'
             f'justify-content:center;text-align:center;font-size:9pt;font-weight:800;color:{C["jungle"]};padding:1mm">'
-            f'{label}</div>')
+            f'<span>{label}</span></div>')
 
 
 def spic(code, label, cx, cy, h):
@@ -45,7 +45,7 @@ def scene(code, width_mm, height_mm):
 
 def mission(pg, zone, num, title, age, mtype, intro, do, chip, body, fact_text, slim=True):
     inner = band(zone, num, title, "", age, TYPE[mtype], slim=slim) + f'''
-    <div class="body" style="top:{30 if slim else 40}mm">
+    <div class="body" style="top:{30 if slim else 40}mm;bottom:37mm;display:flex;flex-direction:column">
       <p class="intro" style="margin-bottom:1mm">{intro}</p>
       <div class="do"><span class="chip">{chip}</span>{do}</div>
       {body}
@@ -173,13 +173,13 @@ def match_page(pg, zone, num, title, age, mtype, intro, do, left, right, fact_te
     """left/right: lists of html blocks (same length); child draws lines between the dots."""
     def col(items, side):
         return "".join(
-            f'<div style="display:flex;align-items:center;gap:3mm;flex-direction:{"row" if side == "L" else "row-reverse"}">'
-            f'<div class="card" style="flex:1;height:44mm;display:flex;align-items:center;justify-content:center;padding:2mm">{it}</div>'
-            f'<div class="dot"></div></div>' for it in items)
+            f'<div style="flex:1;min-height:0;display:flex;align-items:stretch;gap:3mm;flex-direction:{"row" if side == "L" else "row-reverse"}">'
+            f'<div class="card" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2.5mm">{it}</div>'
+            f'<div class="dot" style="align-self:center;flex:none"></div></div>' for it in items)
     body = f'''
-      <div style="display:flex;justify-content:space-between;gap:40mm;margin-top:6mm">
-        <div style="flex:1;display:flex;flex-direction:column;gap:4mm">{col(left, "L")}</div>
-        <div style="flex:1;display:flex;flex-direction:column;gap:4mm">{col(right, "R")}</div>
+      <div style="flex:1;min-height:0;display:flex;justify-content:space-between;gap:36mm;margin-top:6mm">
+        <div style="flex:1;display:flex;flex-direction:column;gap:4.5mm">{col(left, "L")}</div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:4.5mm">{col(right, "R")}</div>
       </div>{note}'''
     return mission(pg, zone, num, title, age, mtype, intro, do, chip, body, fact_text)
 
@@ -189,10 +189,10 @@ def order_page(pg, zone, num, title, age, intro, do, panels, fact_text, note="")
     cards = "".join(
         f'<div class="card" style="position:relative;padding:3mm;display:flex;flex-direction:column;align-items:center;gap:2mm">'
         f'<div style="position:absolute;left:3mm;top:3mm">{numbox("11mm")}</div>'
-        f'<div style="height:74mm;width:100%;display:flex;align-items:center;justify-content:center">{h}</div>'
+        f'<div style="flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center">{h}</div>'
         f'<div style="font-weight:800;font-size:11.5pt;text-align:center;line-height:1.2;min-height:9mm">{cap}</div></div>'
         for h, cap in panels)
-    body = f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:6mm">{cards}</div>{note}'
+    body = f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5mm;margin-top:6mm">{cards}</div>{note}'
     return mission(pg, zone, num, title, age, "EC", intro, do, "ORDER", body, fact_text)
 
 

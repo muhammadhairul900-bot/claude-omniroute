@@ -36,18 +36,17 @@ def para(t, size="11.5pt"):
 
 # ================================================================== FRONT MATTER
 def p1():
-    badges = "".join(f'<div style="width:27mm">{art.badge(z, "27mm", "colour", f"t{z}")}</div>' for z in range(1, 6))
+    badges = "".join(f'<div style="width:31mm">{art.badge(z, "31mm", "colour", f"t{z}")}</div>' for z in range(1, 6))
     inner = f'''
     <div style="position:absolute;left:0;right:0;top:0;height:14mm;background:{C["jungle"]}"></div>
-    <div style="position:absolute;left:12mm;right:12mm;top:24mm;text-align:center">
-      <div class="label" style="font-size:15pt;color:{C["teal"]};letter-spacing:.2em">LITTLE BLOOMS BY LEGACY · VOLUME 3</div>
-      <div style="margin:5mm auto 0;width:22mm">{art.compass(84, C["jungle"], C["gold"], rot=-35)}</div>
-      <h1 class="display" style="font-size:54pt;color:{C["jungle"]};margin-top:3mm;line-height:.98">THE MALAYSIAN<br>NATURE QUEST</h1>
-      <div style="font-size:16pt;font-weight:800;margin-top:5mm">An Explorer's Adventure Through Malaysia's Wild Wonders</div>
-      <div style="display:flex;justify-content:center;gap:4mm;margin-top:7mm">{badges}</div>
-      <div class="label" style="font-size:16pt;color:{C["orange"]};margin-top:6mm;letter-spacing:.18em">
-        EXPLORE • DISCOVER • SOLVE • PROTECT</div>
-      <div style="font-size:12.5pt;margin-top:2mm;font-weight:800;color:{C["jungle"]}">30 Nature Missions · 5 Adventure Zones · Ages 4–8</div>
+    <div style="position:absolute;left:12mm;right:12mm;top:16mm;bottom:78mm;text-align:center;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center">
+      <div class="label" style="font-size:16pt;color:{C["teal"]};letter-spacing:.2em">LITTLE BLOOMS BY LEGACY · VOLUME 3</div>
+      <div style="width:26mm">{art.compass(98, C["jungle"], C["gold"], rot=-35)}</div>
+      <h1 class="display" style="font-size:62pt;color:{C["jungle"]};line-height:.96">THE MALAYSIAN<br>NATURE QUEST</h1>
+      <div style="font-size:17pt;font-weight:800">An Explorer's Adventure Through Malaysia's Wild Wonders</div>
+      <div style="display:flex;justify-content:center;gap:4mm">{badges}</div>
+      <div><div class="label" style="font-size:17pt;color:{C["orange"]};letter-spacing:.18em">EXPLORE • DISCOVER • SOLVE • PROTECT</div>
+      <div style="font-size:13pt;margin-top:2mm;font-weight:800;color:{C["jungle"]}">30 Nature Missions · 5 Adventure Zones · Ages 4–8</div></div>
     </div>
     <div style="position:absolute;left:0;bottom:22mm;width:210mm">{img("P01_five_zone_panorama", "auto", "210mm")}</div>
     <div style="position:absolute;left:0;right:0;bottom:0;height:22mm;background:{C["jungle"]};color:#fff;
@@ -56,6 +55,19 @@ def p1():
       <div class="label" style="font-size:11pt;margin-top:1mm;letter-spacing:.16em">LITTLE BLOOMS BY LEGACY</div>
     </div>'''
     return f'<section class="page z1" data-page="1">{inner}</section>'
+
+
+def contents():
+    parts = [("Start here", "Welcome, map and checklist", "1–6", C["gold"])]
+    parts += [(f"Zone {z}", art.ZONES[z]["name"] + " · 6 missions + checkpoint", f"{7 + (z - 1) * 7}–{13 + (z - 1) * 7}",
+               art.ZONES[z]["col"]) for z in range(1, 6)]
+    parts += [("Final adventure", "Quest, certificate, notes and answers", "42–48", C["orange"])]
+    rows = "".join(f'<div style="display:flex;align-items:center;gap:3mm;padding:1.6mm 0;border-bottom:.35mm dashed #CFC6B2">'
+                   f'<span style="flex:none;width:4mm;height:4mm;border-radius:50%;background:{col}"></span>'
+                   f'<b style="flex:none;width:34mm;color:{C["jungle"]}">{a}</b><span style="flex:1">{b}</span>'
+                   f'<b style="color:{C["jungle"]}">p{pg}</b></div>' for a, b, pg, col in parts)
+    return (f'<div style="margin-top:5mm;background:{C["sand"]};border-radius:4mm;padding:4mm 5mm;font-size:11pt">'
+            f'<div class="label" style="font-size:13pt;color:{C["jungle"]};margin-bottom:1mm">WHAT\'S INSIDE</div>{rows}</div>')
 
 
 def p2():
@@ -76,6 +88,7 @@ def p2():
       {para("Young explorers should always visit forests, rivers, mangroves and beaches with a grown-up. Never touch, feed or chase wild animals.")}
       <div class="label" style="font-size:12pt;color:{C["jungle"]};margin-top:3mm">CREDITS</div>
       {para("Map outline based on Natural Earth data (public domain). Fonts: Lilita One, Bebas Neue and Nunito, used under the SIL Open Font License. All illustrations were made for this book.", "10.5pt")}
+      {contents()}
     </div>'''
     return page(2, "z1", inner)
 
@@ -100,7 +113,7 @@ MT = [  # code, name, how, icon svg (0 0 40 40)
 
 def p4():
     types = "".join(
-        f'<div style="display:flex;gap:4mm;align-items:center;background:{C["sand"]};border-radius:4mm;padding:3.5mm 4mm">'
+        f'<div style="display:flex;gap:4mm;align-items:center;background:{C["sand"]};border-radius:4mm;padding:5mm 4mm">'
         f'<div style="flex:none;width:15mm;height:15mm;background:#fff;border-radius:50%;display:flex;align-items:center;'
         f'justify-content:center;border:.6mm solid {C["jungle"]}">{sv("0 0 40 40", ic, "9mm", "9mm")}</div>'
         f'<div><div class="display" style="font-size:14pt;color:{C["jungle"]}">{name}</div>'
@@ -111,7 +124,7 @@ def p4():
              ("4", "Earn 5 badges", "Pass all five checkpoints, then take the Ultimate Nature Quest on page 42."),
              ("5", "Become a Guardian", "Fill in your certificate on page 44. You did it!")]
     st = "".join(
-        f'<div style="display:flex;gap:4mm;align-items:flex-start;margin-bottom:3.2mm">'
+        f'<div style="display:flex;gap:4mm;align-items:flex-start;margin-bottom:5mm">'
         f'<div style="flex:none;width:11mm;height:11mm;border-radius:50%;background:{C["gold"]};font-family:Lilita One;'
         f'font-size:16pt;display:flex;align-items:center;justify-content:center;border:.6mm solid {INK}">{n}</div>'
         f'<div><div style="font-weight:900;font-size:13pt;color:{C["jungle"]}">{t}</div><div style="font-size:11pt">{d}</div></div></div>'
@@ -128,10 +141,14 @@ def p4():
       <div style="display:flex;gap:7mm;margin-top:7mm">
         <div style="flex:1">{st}</div>
         <div style="flex:none;width:52mm;text-align:center">
-          {pic("I20_explorer_kid", "Explorer kid", "62mm", "52mm")}
+          {pic("I20_explorer_kid", "Explorer kid", "78mm", "52mm")}
           <div style="font-size:10.5pt;margin-top:2mm;font-weight:800">You will need: pencils, crayons and a curious mind!</div>
         </div>
       </div>
+      <div style="margin-top:3mm;border:.6mm dashed {C["teal"]};border-radius:4mm;padding:3.5mm 5mm;font-size:11pt">
+        <b style="color:{C["teal"]}">For grown-ups:</b> the missions get a little harder in each zone, from ages 4–5 in
+        Zone 1 to ages 7–8 in Zone 5. Younger explorers can skip ahead to the colouring pages. All answers and short
+        learning notes are on page 47.</div>
     </div>'''
     return page(4, "z1", inner)
 
@@ -170,7 +187,7 @@ def p6():
 
 # ================================================================== ZONE 1
 def p7():
-    t = lambda k: sv("0 0 40 40", art.track(k), "26mm", "26mm")
+    t = lambda k: sv("0 0 40 40", art.track(k), "34mm", "34mm")
     left = [t("tapir"), t("tiger"), t("bird"), t("bear")]
     right = [img("I05_sunbear_head"), img("I03_hornbill_perched"), img("I04_tapir_side", "auto", "100%"), img("I01_tiger_head")]
     names = ["Sun bear", "Rhinoceros hornbill", "Malayan tapir", "Malayan tiger"]
@@ -288,7 +305,7 @@ def p18():
     clues = [("#2B3A67", "", "Dark blue all over, with a whistling song. Lives in Peninsular Malaysia."),
              ("#C8372D", "", "Bright red. Lives in the mossy forest of Mount Kinabalu."),
              ("#8A6240", "eye", "Brown, with shiny blue eye-spots. Lives in Peninsular Malaysia.")]
-    left = [f'<div style="display:flex;align-items:center;gap:3mm;height:100%">{sv("0 0 100 100", feather(c, k), "34mm", "30mm")}'
+    left = [f'<div style="display:flex;align-items:center;gap:3mm;height:100%">{sv("0 0 100 100", feather(c, k), "34mm", "20mm")}'
             f'<div style="font-size:10.5pt;font-weight:800;line-height:1.25">{t}</div></div>' for c, k, t in clues]
     birds = [("I25_peacock_pheasant", "Mountain peacock-pheasant"), ("I26_whistling_thrush", "Malayan whistling-thrush"),
              ("I27_trogon", "Whitehead's trogon")]
@@ -309,12 +326,12 @@ def sort_page(pg, zone, num, title, age, mtype, intro, do, cats, items, fact_tex
         f'font-size:20pt;display:flex;align-items:center;justify-content:center">{l}</div>'
         f'<div class="display" style="font-size:14pt;line-height:1.05">{n}</div></div>' for l, n, col in cats)
     cards = "".join(
-        f'<div class="card" style="position:relative;height:{58 if len(items) <= 6 else 40}mm;padding:2.5mm;display:flex;flex-direction:column;align-items:center">'
+        f'<div class="card" style="position:relative;min-height:0;padding:2.5mm;display:flex;flex-direction:column;align-items:center">'
         f'<div style="position:absolute;right:2.5mm;top:2.5mm">{numbox("10mm")}</div>'
         f'<div style="flex:1;min-height:0;width:80%;display:flex;align-items:center;justify-content:center">{pic(c, l)}</div>'
         f'<div style="font-weight:800;font-size:10.5pt;text-align:center;line-height:1.15">{l}</div></div>' for c, l in items)
     body = (f'{head}<div style="display:flex;gap:4mm;margin-top:5mm">{ch}</div>'
-            f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:5mm">{cards}</div>{foot_note}')
+            f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:4mm;margin-top:5mm">{cards}</div>{foot_note}')
     return mission(pg, zone, num, title, age, mtype, intro, do, chip, body, fact_text)
 
 
@@ -553,7 +570,7 @@ def p32():
 def p33():
     row = [("I45_fiddler_male", ""), ("I50_fiddler_female", ""), ("I45_fiddler_male", ""),
            ("I50_fiddler_female", ""), ("I50_fiddler_female", ""), ("I45_fiddler_male", "")]
-    crabs = "".join(f'<div class="card" style="height:40mm;padding:2mm;display:flex;flex-direction:column;align-items:center">'
+    crabs = "".join(f'<div class="card" style="min-height:0;padding:2mm;display:flex;flex-direction:column;align-items:center">'
                     f'<div style="flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;'
                     f'{"transform:scaleX(-1);" if i % 2 and has(c) else ""}">{pic(c, "crab")}</div>'
                     f'<div class="label" style="font-size:10pt">{i + 1}</div></div>' for i, (c, _) in enumerate(row))
@@ -564,7 +581,7 @@ def p33():
     body = f'''
       <div class="label" style="font-size:13pt;color:{C["jungle"]};margin-top:4mm">PART A · CIRCLE THE MALE CRABS</div>
       <div style="font-size:11pt">A male fiddler crab has one very big claw. A female has two small claws.</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:2mm">{crabs}</div>
+      <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:3mm;margin-top:2mm">{crabs}</div>
       <div class="label" style="font-size:13pt;color:{C["jungle"]};margin-top:6mm">PART B · FIND A SAFE NURSERY</div>
       <div style="font-size:11pt">Draw a line from each baby to the safest place to grow up.</div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3mm">
@@ -685,7 +702,7 @@ def p39():
     items = [("I63_drink_can", "Drink can"), ("I67_cloth_bag", "Cloth bag"), ("I64_banana_peel", "Banana peel"),
              ("I34_plastic_bottle", "Plastic bottle"), ("I66_newspaper", "Newspaper"), ("I65_glass_jar", "Glass jar")]
     cards = "".join(
-        f'<div class="card" style="position:relative;height:40mm;padding:2mm;display:flex;flex-direction:column;align-items:center">'
+        f'<div class="card" style="position:relative;min-height:0;padding:2mm;display:flex;flex-direction:column;align-items:center">'
         f'<div style="position:absolute;right:2mm;top:2mm">{numbox("9mm")}</div>'
         f'<div style="flex:1;min-height:0;width:75%;display:flex;justify-content:center">{pic(c, l)}</div>'
         f'<div style="font-weight:800;font-size:10pt">{l}</div></div>' for c, l in items)
@@ -698,7 +715,7 @@ def p39():
       <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:2.5mm;margin-top:2mm">{a}</div>
       <div class="label" style="font-size:13pt;color:{C["jungle"]};margin-top:6mm">PART B · KEEP PLASTIC OUT OF THE SEA. WRITE U, R OR B.</div>
       <div style="display:flex;gap:3mm;margin-top:2mm">{cats}</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:3mm">{cards}</div>'''
+      <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:3mm;margin-top:3mm">{cards}</div>'''
     return mission(39, 5, 29, "Jellyfish or Plastic?", "7–8", "MH",
                    "A hungry sea turtle is looking for jellyfish. But some of these are plastic bags!",
                    "Circle the real jellyfish. Then sort the rubbish.", "SORT", body,
@@ -751,13 +768,13 @@ def p42():
                         f'padding:.8mm 3mm .8mm 1mm;margin-left:2mm;font-weight:800;font-size:10.5pt;background:#fff">'
                         f'<span style="width:6mm;height:6mm;border-radius:50%;background:{C["gold"]};font-family:Lilita One;'
                         f'display:flex;align-items:center;justify-content:center;font-size:10pt">{l}</span>{t}</span>' for t, l in ch)
-        rows += (f'<div style="display:flex;align-items:center;gap:3mm;padding:1.6mm 0;border-bottom:.4mm dashed {C["leaf"]}">'
+        rows += (f'<div style="display:flex;align-items:center;gap:3mm;padding:3.1mm 0;border-bottom:.4mm dashed {C["leaf"]}">'
                  f'<span style="flex:none;width:8mm;height:8mm;border-radius:50%;background:{zc};color:#fff;font-family:Lilita One;'
                  f'display:flex;align-items:center;justify-content:center;font-size:12pt">{i + 1}</span>'
-                 f'<span style="flex:1;font-weight:800;font-size:11pt;line-height:1.2">{q}</span>{chips}</div>')
+                 f'<span style="flex:1;font-weight:800;font-size:12pt;line-height:1.2">{q}</span>{chips}</div>')
     stones = "".join(
         f'<div style="display:flex;flex-direction:column;align-items:center;gap:1mm;transform:translateY({(-4 if i % 2 else 3)}mm)">'
-        f'<div style="width:18mm;height:15mm;border-radius:50% 50% 45% 55%;background:{C["sand"]};border:.7mm solid {INK};'
+        f'<div style="width:19mm;height:17mm;border-radius:50% 50% 45% 55%;background:{C["sand"]};border:.7mm solid {INK};'
         f'display:flex;align-items:center;justify-content:center"><div style="width:10mm;height:9mm;border-bottom:.6mm solid {INK}"></div></div>'
         f'<div class="label" style="font-size:9pt">{i + 1}</div></div>' for i in range(8))
     badges = "".join(f'<div style="width:20mm">{art.badge(z, "20mm", "colour", f"q{z}")}</div>' for z in range(1, 6))
@@ -776,6 +793,10 @@ def p42():
         <div style="width:18mm">{art.compass(60, C["jungle"], C["gold"], rot=-35)}</div></div>
       <div style="text-align:center;font-weight:900;font-size:13pt;color:{C["jungle"]};margin-top:6mm">
         The secret word is: ____ ____ ____ ____ ____ ____ ____ ____</div>
+      <div style="margin-top:7mm;background:{C["sand"]};border-radius:4mm;padding:4mm 5mm;display:flex;gap:4mm;align-items:center">
+        <div style="flex:none;width:16mm">{art.badge(1, "16mm", "colour", "qq")}</div>
+        <div style="font-size:12pt"><b style="color:{C["jungle"]}">Did you find the secret word?</b> That is what you are now!
+        Turn to page 44 and fill in your Malaysian Nature Guardian certificate.</div></div>
     </div>'''
     return page(42, "z1", inner)
 
@@ -792,8 +813,8 @@ PROMISES = [
 
 def p43():
     cards = "".join(
-        f'<div class="card" style="display:flex;gap:3mm;align-items:center;padding:3mm;height:44mm">'
-        f'<div style="flex:none;width:30mm;height:36mm;display:flex;align-items:center;justify-content:center">{pic(c, t)}</div>'
+        f'<div class="card" style="display:flex;gap:3mm;align-items:center;padding:3mm;height:50mm">'
+        f'<div style="flex:none;width:34mm;height:42mm;display:flex;align-items:center;justify-content:center">{pic(c, t)}</div>'
         f'<div style="flex:1"><div class="display" style="font-size:14pt;color:{C["jungle"]};line-height:1.05">{t}</div>'
         f'<div style="font-size:10.5pt;margin:1.5mm 0 2mm">{d}</div>'
         f'<div style="display:flex;align-items:center;gap:2mm;font-weight:800;font-size:10pt"><span style="width:6mm;height:6mm;'
@@ -808,7 +829,9 @@ def p43():
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:5mm">{cards}</div>
       <div style="margin-top:6mm;background:{C["sand"]};border-radius:4mm;padding:4mm 5mm">
         <div class="label" style="font-size:13pt;color:{C["jungle"]}">MY OWN PROMISE</div>
-        <div style="border-bottom:.5mm solid {INK};height:10mm"></div><div style="border-bottom:.5mm solid {INK};height:10mm"></div>
+        <div style="border-bottom:.5mm solid {INK};height:11mm"></div><div style="border-bottom:.5mm solid {INK};height:11mm"></div>
+        <div style="display:flex;gap:8mm;margin-top:5mm;font-weight:800;font-size:11pt"><div style="flex:1">Signed: <span style="display:inline-block;width:45mm;border-bottom:.5mm solid {INK}"></span></div>
+        <div style="flex:1">Date: <span style="display:inline-block;width:40mm;border-bottom:.5mm solid {INK}"></span></div></div>
       </div>
     </div>'''
     return page(43, "z1", inner)
@@ -846,8 +869,8 @@ def p44():
 def p45():
     field = lambda lab: (f'<div style="display:flex;align-items:flex-end;gap:2mm;flex:1"><span class="label" style="font-size:11pt;'
                          f'color:{C["jungle"]}">{lab}</span><span style="flex:1;border-bottom:.5mm solid {INK};height:7mm"></span></div>')
-    lines = "".join(f'<div style="border-bottom:.45mm solid #9AA7A0;height:9mm"></div>' for _ in range(5))
-    boxes = "".join(f'<div style="flex:1"><div class="card" style="height:58mm;border-style:dashed"></div>'
+    lines = "".join(f'<div style="border-bottom:.45mm solid #9AA7A0;height:10mm"></div>' for _ in range(6))
+    boxes = "".join(f'<div style="flex:1"><div class="card" style="height:74mm;border-style:dashed"></div>'
                     f'<div style="display:flex;gap:2mm;margin-top:1.5mm">{field("NAME")}</div></div>' for _ in range(2))
     weather = "".join(f'<span style="display:inline-flex;align-items:center;gap:1.5mm;margin-right:5mm"><span style="width:6mm;height:6mm;'
                       f'border:.5mm solid {INK};border-radius:1.2mm"></span>{w}</span>' for w in ("sunny", "cloudy", "rainy", "windy"))
@@ -894,9 +917,9 @@ GLOSSARY = [
 
 def p46():
     items = "".join(
-        f'<div style="display:flex;gap:3mm;padding:2.1mm 0;border-bottom:.4mm dashed {C["leaf"]}">'
-        f'<div class="display" style="flex:none;width:44mm;font-size:13pt;color:{C["jungle"]}">{w}</div>'
-        f'<div style="font-size:11pt;line-height:1.3">{d}</div></div>' for w, d in GLOSSARY)
+        f'<div style="display:flex;gap:3mm;padding:3.6mm 0;border-bottom:.4mm dashed {C["leaf"]}">'
+        f'<div class="display" style="flex:none;width:48mm;font-size:14.5pt;color:{C["jungle"]}">{w}</div>'
+        f'<div style="font-size:12pt;line-height:1.3">{d}</div></div>' for w, d in GLOSSARY)
     inner = f'''
     <div style="position:absolute;left:0;right:0;top:0;height:30mm;background:{C["jungle"]};color:#fff;padding:7mm 12mm">
       <div class="label" style="font-size:13pt;color:{C["gold"]}">WORDS EVERY EXPLORER SHOULD KNOW</div>
@@ -974,6 +997,10 @@ def p48():
       <div style="display:flex;gap:4mm;margin-top:3mm">{vh}</div>
       <p style="font-size:12pt;margin-top:8mm">If your explorer enjoyed this quest, we would love to hear about it.
       You can find all our books on Etsy at <b>Little Blooms by Legacy</b>.</p>
+      <div style="margin-top:8mm;display:flex;justify-content:center;gap:5mm">{"".join(f'<div style="width:28mm">{art.badge(z, "28mm", "colour", f"ab{z}")}</div>' for z in range(1, 6))}</div>
+      <div style="margin-top:6mm;background:{C["sand"]};border-radius:4mm;padding:4mm 5mm;font-size:11pt">
+        <b style="color:{C["jungle"]}">Printing again?</b> You may print extra copies of any page for your own family or
+        one classroom, for example a second certificate or more field notes pages.</div>
       <div style="text-align:center;margin-top:10mm">
         <div class="display" style="font-size:20pt;color:{C["jungle"]}">Every Discovery Begins with an Adventure.</div>
         <div class="label" style="font-size:13pt;color:{C["orange"]};margin-top:2mm;letter-spacing:.18em">EXPLORE • DISCOVER • SOLVE • PROTECT</div>
