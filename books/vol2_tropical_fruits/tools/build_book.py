@@ -22,6 +22,8 @@ def cover():
 
 
 pages = {1: cover(), **X.build()}
+if (ROOT / "art/back_cover.png").exists():   # designed back cover replaces the built one
+    pages[50] = '<section class="page" style="padding:0"><img src="../art/back_cover.png" style="width:100%;height:100%;object-fit:cover"></section>'
 for i, f in enumerate(FRUITS):
     pages[5 + i] = fruit_page(f, 5 + i, art=X.art(f["en"]), mini=X.art(f["en"]).replace("art/canva/", "art/colour/"))
 assert sorted(pages) == list(range(1, 51)), sorted(set(range(1, 51)) - set(pages))
