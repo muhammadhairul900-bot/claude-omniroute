@@ -41,3 +41,12 @@ Every source URL is listed against its claim in the files below.
   - kelah
 
 During production, each fact in `Editorial_Manuscript.md` will carry a tag (Z1-03 etc.) pointing back to the zone file line.
+
+## Additions from the creative-reset audit (11 Dec 2026)
+
+| Claim (child text) | Status | Source |
+|---|---|---|
+| "Otters have come back to some rivers in Kuala Lumpur as the water got cleaner." | [OK], hedged | SCMP; Malay Mail, 24 Nov 2026: Klang River otter sightings after the river improved to Class 3 |
+| "Since 2022, selling any turtle eggs is banned in Terengganu." | [OK] | The Star, 18 Nov 2021: Turtle Enactment (Amendment) 2021 passed, enforced from 1 June 2022 |
+| Orangutan range wording | Corrected | Say "In Malaysia, only in Sabah and Sarawak". Orangutans also live on Sumatra. |
+| Seahorses and CITES | Corrected | Say "trade is controlled by CITES" (Appendix II). Do not say "protected" or "banned". |
