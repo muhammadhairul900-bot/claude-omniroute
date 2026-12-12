@@ -29,7 +29,7 @@ export default function Visit() {
             {visit.address.map((l) => <span key={l}>{l}</span>)}
           </address>
           <div className="actions">
-            <a className="btn btn--solid" href={visit.orderHref}>{visit.orderLabel}</a>
+            <a className="btn btn--solid" href={visit.orderHref} target="_blank" rel="noopener noreferrer">{visit.orderLabel}</a>
             <a className="btn" href={visit.mapHref} target="_blank" rel="noopener noreferrer">Buka peta</a>
           </div>
         </div>

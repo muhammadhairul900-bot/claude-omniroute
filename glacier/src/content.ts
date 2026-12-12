@@ -63,7 +63,7 @@ export const visit = {
   address: ['Kampung Cherang', 'Kota Bharu, Kelantan'],
   mapHref: 'https://www.google.com/maps/search/?api=1&query=Kampung+Cherang+Kota+Bharu+Kelantan',
   orderLabel: 'Tempah melalui WhatsApp',
-  orderHref: '#', // PLACEHOLDER: https://wa.me/<number>
+  orderHref: 'https://wa.me/60132686753?text=' + encodeURIComponent('Salam Pak Mat, saya nak tempah ayam percik.'),
 }
 
 export const footer = {
