@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { nav } from '../content'
+import { scrollToTarget } from '../lib/scroll'
 import { motion } from 'framer-motion'
 
 function HomeIcon() {
@@ -43,15 +45,30 @@ function TargetIcon() {
   )
 }
 
-const items = [
-  { key: 'home', Icon: HomeIcon },
-  { key: 'tasks', Icon: CheckIcon },
-  { key: 'calendar', Icon: CalendarIcon },
-  { key: 'goals', Icon: TargetIcon },
-]
+const icons = { home: HomeIcon, menu: CheckIcon, hours: CalendarIcon, place: TargetIcon }
+const items = nav.map((n) => ({ ...n, Icon: icons[n.key] }))
 
 export default function Navbar() {
-  const [active, setActive] = useState('home')
+  const [active, setActive] = useState<string>('home')
+
+  // The highlight follows whichever section is in the middle of the screen.
+  useEffect(() => {
+    const targets = items
+      .map((it) => ({ key: it.key, el: document.querySelector<HTMLElement>(it.href) }))
+      .filter((t): t is { key: (typeof items)[number]['key']; el: HTMLElement } => t.el !== null)
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          const hit = targets.find((t) => t.el === e.target)
+          if (hit) setActive(hit.key)
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    )
+    targets.forEach((t) => io.observe(t.el))
+    return () => io.disconnect()
+  }, [])
 
   return (
     <div style={{ position: 'fixed', top: '26px', left: 0, right: 0, zIndex: 50, display: 'flex', justifyContent: 'center', padding: '0 20px' }}>
@@ -67,13 +84,15 @@ export default function Navbar() {
           boxShadow: '0 12px 44px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.16)',
         }}
       >
-        {items.map(({ key, Icon }) => {
+        {items.map(({ key, href, label, Icon }) => {
           const isActive = active === key
           return (
-            <button
+            <a
               key={key}
-              onClick={() => setActive(key)}
-              aria-label={key}
+              href={href}
+              onClick={(e) => { e.preventDefault(); setActive(key); scrollToTarget(href) }}
+              aria-label={label}
+              aria-current={isActive ? 'true' : undefined}
               style={{
                 position: 'relative', width: '58px', height: '30px', borderRadius: '999px',
                 border: 'none', background: 'transparent', cursor: 'pointer',
@@ -81,8 +100,8 @@ export default function Navbar() {
                 color: isActive ? '#fff' : 'rgba(255,255,255,0.62)',
                 transition: 'color 0.2s ease',
               }}
-              onMouseEnter={(e) => { if (!isActive) (e.currentTarget as HTMLButtonElement).style.color = 'rgba(255,255,255,0.85)' }}
-              onMouseLeave={(e) => { if (!isActive) (e.currentTarget as HTMLButtonElement).style.color = 'rgba(255,255,255,0.62)' }}
+              onMouseEnter={(e) => { if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.85)' }}
+              onMouseLeave={(e) => { if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.62)' }}
             >
               {isActive && (
                 <motion.span
@@ -92,7 +111,7 @@ export default function Navbar() {
                 />
               )}
               <span style={{ position: 'relative', zIndex: 1, display: 'flex' }}><Icon /></span>
-            </button>
+            </a>
           )
         })}
       </motion.nav>

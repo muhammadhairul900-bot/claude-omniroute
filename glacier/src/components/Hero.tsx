@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion'
+import { brand } from '../content'
+import { scrollToTarget } from '../lib/scroll'
 
 const label: React.CSSProperties = {
   fontSize: '10.5px', fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase',
@@ -15,7 +17,7 @@ function Social({ path }: { path: string }) {
 
 export default function Hero() {
   return (
-    <section style={{ position: 'relative', width: '100%', height: '100vh', overflow: 'hidden' }}>
+    <section id="top" style={{ position: 'relative', width: '100%', height: '100svh', overflow: 'hidden' }}>
       {/* No film yet: a warm charcoal ground with the glow of embers rising from below. Drop a video in at public/hero.mp4 and restore the <video> here. */}
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(120% 70% at 50% 112%, rgba(232,105,42,0.5) 0%, rgba(150,52,18,0.22) 36%, transparent 70%), #0d0907' }} />
       {/* The ayam percik photo: public/hero-d.jpg (desktop) and public/hero-m.jpg (phone). Until they exist, the ember ground above shows through. */}
@@ -38,7 +40,7 @@ export default function Hero() {
               <path d="M12 2.5 C13.2 6 17.5 8.4 17.5 13.6 A5.5 5.5 0 0 1 6.5 13.6 C6.5 10.6 8.4 9 9.4 7.2 C9.9 9 10.8 9.9 11.8 10.2 C11.4 7.6 11.2 5 12 2.5 Z" stroke="#e8692a" strokeWidth="1.3" strokeLinejoin="round" />
               <path d="M12 21.5 C10.3 21.5 9.4 20.2 9.4 18.8 C9.4 17.2 10.8 16.4 11.3 15 C12.3 16.2 14.6 17 14.6 18.8 C14.6 20.2 13.7 21.5 12 21.5 Z" fill="#e8692a" opacity="0.55" />
             </svg>
-            <span style={{ fontSize: '15px', fontWeight: 500, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#fff', fontFamily: "'Inter', sans-serif", paddingLeft: '0.28em' }}>Warung Bara</span>
+            <span style={{ fontSize: '15px', fontWeight: 500, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#fff', fontFamily: "'Inter', sans-serif", paddingLeft: '0.28em' }}>{brand.name}</span>
           </div>
           <span style={{ fontSize: '10px', fontWeight: 500, letterSpacing: '0.34em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', fontFamily: "'Inter', sans-serif", paddingLeft: '0.34em' }}>Menghidangkan</span>
         </motion.div>
@@ -63,6 +65,7 @@ export default function Hero() {
         {/* Oval button — true ellipse via border-radius: 50% */}
         <motion.a
           href="#menu"
+          onClick={(e) => { e.preventDefault(); scrollToTarget('#menu') }}
           initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.58, ease: 'easeOut' }}
           whileHover={{ backgroundColor: 'rgba(255,255,255,0.12)' }}
           whileTap={{ scale: 0.97 }}
