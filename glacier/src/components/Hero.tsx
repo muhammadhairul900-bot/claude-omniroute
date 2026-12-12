@@ -18,6 +18,8 @@ export default function Hero() {
     <section style={{ position: 'relative', width: '100%', height: '100vh', overflow: 'hidden' }}>
       {/* No film yet: a warm charcoal ground with the glow of embers rising from below. Drop a video in at public/hero.mp4 and restore the <video> here. */}
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(120% 70% at 50% 112%, rgba(232,105,42,0.5) 0%, rgba(150,52,18,0.22) 36%, transparent 70%), #0d0907' }} />
+      {/* The ayam percik photo: public/hero-d.jpg (desktop) and public/hero-m.jpg (phone). Until they exist, the ember ground above shows through. */}
+      <div className="hero-photo" aria-hidden="true" />
       {/* Overlays — opacity reduced by 70%, then bumped back up slightly on user request */}
       <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.20)' }} />
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.26) 0%, transparent 22%, transparent 60%, rgba(0,0,0,0.38) 100%)' }} />

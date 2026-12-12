@@ -23,3 +23,13 @@
   .footer-bar { padding: 0 20px 22px !important; }
   .footer-link { display: none; }
 }
+
+/* Hero photo: a CSS background, so a missing file leaves the ember ground instead of a broken image. */
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  background: url('/hero-d.jpg') center 78% / cover no-repeat;
+}
+@media (max-aspect-ratio: 3/4) {
+  .hero-photo { background-image: url('/hero-m.jpg'); background-position: center bottom; }
+}
