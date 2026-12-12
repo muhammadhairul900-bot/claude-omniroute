@@ -1,5 +1,4 @@
-// Every word on the page lives here. Items marked PLACEHOLDER are invented: replace them with the
-// stall's real name, prices, hours, address and contact before publishing.
+// Every word on the page lives here.
 
 export const brand = {
   name: 'Warung Pak Mat',
@@ -31,7 +30,7 @@ export const process = {
   eyebrow: 'Dari bara ke pinggan',
   title: 'Empat langkah, satu garis',
   readoutLabel: 'Masa atas bara',
-  minutesOnCoals: 40, // PLACEHOLDER: the real grilling time, in minutes
+  minutesOnCoals: 30,
   steps: [
     { n: '01', title: 'Perap', body: 'Ayam diperap semalaman dengan kunyit, bawang dan garam supaya rasa masuk sampai ke tulang.' },
     { n: '02', title: 'Bakar', body: 'Dicucuk pada buluh dan dibakar perlahan atas bara arang yang merah, bukan api yang marak.' },
