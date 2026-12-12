@@ -6,14 +6,20 @@
     margin: 0;
     padding: 0;
   }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background: #0d0907; }
   body {
     font-family: 'Inter', sans-serif;
-    background: #000;
+    background: #0d0907;
     color: #fff;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   #root { width: 100%; min-height: 100svh; }
+}
+
+/* Phones: the footer links collide with the centred scroll cue, so keep the icons and the cue only. */
+@media (max-width: 640px) {
+  .footer-bar { padding: 0 20px 22px !important; }
+  .footer-link { display: none; }
 }
