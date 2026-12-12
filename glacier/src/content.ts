@@ -43,12 +43,12 @@ export const process = {
 export const menu = {
   eyebrow: 'Menu',
   title: 'Pilih ayam anda',
-  note: 'Harga Set Keluarga akan dikemas kini.', // remove once the family set has a price
+  note: '',
   items: [
     { name: 'Ayam Percik', size: 'Suku ayam', desc: 'Peha dan dada, dibakar atas bara dan disiram kuah percik.', price: 'RM 12' },
     { name: 'Ayam Percik', size: 'Separuh ekor', desc: 'Untuk yang betul-betul lapar, atau untuk berkongsi berdua.', price: 'RM 20' },
     { name: 'Nasi + Ayam Percik', size: 'Set', desc: 'Nasi panas, suku ayam percik, ulam dan sambal.', price: 'RM 15' },
-    { name: 'Set Keluarga', size: 'Seekor ayam', desc: 'Seekor ayam percik penuh dengan nasi untuk empat orang.', price: 'RM —' }, // PLACEHOLDER: no price given yet,
+    { name: 'Set Keluarga', size: 'Seekor ayam', desc: 'Seekor ayam percik penuh dengan nasi untuk empat orang.', price: 'RM 45' },
   ],
 }
 
