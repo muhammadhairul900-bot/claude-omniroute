@@ -30,7 +30,7 @@ export default function Visit() {
           </address>
           <div className="actions">
             <a className="btn btn--solid" href={visit.orderHref}>{visit.orderLabel}</a>
-            <a className="btn" href={visit.mapHref}>Buka peta</a>
+            <a className="btn" href={visit.mapHref} target="_blank" rel="noopener noreferrer">Buka peta</a>
           </div>
         </div>
       </div>

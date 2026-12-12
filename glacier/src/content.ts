@@ -56,13 +56,12 @@ export const visit = {
   eyebrow: 'Datang makan',
   title: 'Waktu & lokasi',
   hours: [
-    // PLACEHOLDER: real opening hours
     { d: 'Isnin – Khamis', t: '5.00 ptg – 11.00 mlm' },
     { d: 'Jumaat', t: 'Tutup' },
     { d: 'Sabtu – Ahad', t: '4.00 ptg – 11.00 mlm' },
   ],
-  address: ['Alamat warung', 'Bandar, Negeri'], // PLACEHOLDER: real address
-  mapHref: '#', // PLACEHOLDER: Google Maps link
+  address: ['Kampung Cherang', 'Kota Bharu, Kelantan'],
+  mapHref: 'https://www.google.com/maps/search/?api=1&query=Kampung+Cherang+Kota+Bharu+Kelantan',
   orderLabel: 'Tempah melalui WhatsApp',
   orderHref: '#', // PLACEHOLDER: https://wa.me/<number>
 }
