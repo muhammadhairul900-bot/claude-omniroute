@@ -24,8 +24,9 @@ const pathD = (c: [Pt, Pt, Pt, Pt], tall: boolean) => {
 }
 const LEGS = CURVES
 
+// Phones, and tablets held upright: the screen is taller than wide, so the line runs down it.
 function useTall() {
-  const query = '(max-width: 640px)'
+  const query = '(max-width: 640px), (orientation: portrait) and (max-width: 1024px)'
   const [tall, setTall] = useState(() => matchMedia(query).matches)
   useEffect(() => {
     const mq = matchMedia(query)
@@ -88,7 +89,7 @@ export default function Process() {
           {process.readoutLabel} <span ref={timer} className="tabular">00:00</span>
         </p>
 
-        <svg className="process__svg" viewBox={tall ? '0 0 760 1130' : '0 0 1130 460'} role="img" aria-label="Garis empat langkah: perap, bakar, siram percik, hidang.">
+        <svg className={tall ? 'process__svg is-tall' : 'process__svg'} viewBox={tall ? '0 0 760 1130' : '0 0 1130 460'} role="img" aria-label="Garis empat langkah: perap, bakar, siram percik, hidang.">
           <g fill="none" stroke="#f3e9dc" strokeOpacity="0.12" strokeWidth="1.5" strokeDasharray="3 7">
             {LEGS.map((c, i) => <path key={i} d={pathD(c, tall)} />)}
           </g>
