@@ -8,6 +8,15 @@ Already done: `02_malayan_tapir.png`, `07_proboscis_monkey.png` (used in the pil
 
 Checklist when choosing a version: correct body shape and markings, no extra legs/toes, no text, closed outlines, white background.
 
+## 00. Mascot "Tapi" (baby Malayan tapir)
+File: `00_tapi_mascot.png` · **Ratio: Square**
+
+```
+A cute, friendly baby Malayan tapir mascot standing and facing the viewer three-quarter view, smiling, short trunk-like nose, round ears,
+watermelon-like stripes and spots on its body, holding a small magnifying glass with one front foot. Plain white background, no plants.
+Children's colouring book mascot. Clean vector line art, pure black outlines on a pure white background, consistent medium-thick outlines, smooth closed shapes, large open areas easy for a 7-year-old to colour, anatomically accurate, friendly natural expression (not cartoonish). No shading, no grey, no hatching, no gradients, no colour, no text, no watermark, no border. Centred with generous white margin, nothing cropped.
+```
+
 ## 01. Malayan Tiger (Harimau Malaya)
 File: `01_malayan_tiger.png`
 

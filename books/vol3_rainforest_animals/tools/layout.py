@@ -141,7 +141,7 @@ def animal_page(a, page_no, art, mini=None):
 <section class="page">
   <div class="head">
     <div class="tag"><small>ANIMAL</small><b>{a['n']:02d}</b></div>
-    <div class="htxt"><div class="title">{e(a['en'].upper())}</div>
+    <div class="htxt"><div class="title"{' style="font-size:%dpt"' % (27 if len(a['en']) > 22 else 30) if len(a['en']) > 17 else ''}>{e(a['en'].upper())}</div>
       <div class="names"><b>Malay:</b> {e(a['ms'])} &nbsp;·&nbsp; <i>{e(a['sci'])}</i></div>
       <div class="info"><b>Home:</b> {e(a['habitat'])} &nbsp;·&nbsp; <b>Eats:</b> {e(a['eats'])}<br><b>Awake:</b> {e(a['active'])}</div></div>
     <div class="map"><div class="lbl">WHERE I LIVE</div>{map_svg(a['range'])}<div class="where">{WHERE[a['range']]}</div></div>

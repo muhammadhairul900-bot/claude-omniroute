@@ -79,7 +79,7 @@ ANIMALS = [
         tip="On a river boat trip, stay quiet so the monkeys are not scared.",
         colours=[("Red-brown head", "#B5652F"), ("Cream arms", "#E6DCC6"), ("Pink-orange face", "#E8A07C"), ("Grey tail", "#B9B6AE")],
     ),
-    dict(n=8, slug="clouded_leopard", en="Clouded Leopard", ms="Harimau Dahan", sci="Neofelis spp.", range="both",
+    dict(n=8, slug="clouded_leopard", en="Clouded Leopard", ms="Harimau Dahan", sci="Neofelis nebulosa & N. diardi", range="both",
          habitat="Rainforest", eats="Monkeys, birds and small deer", active="Mostly night",
          art="A clouded leopard lying along a thick branch, long tail hanging, cloud-shaped markings as closed shapes.",
          colours=[("Tawny", "#C9A26A"), ("Dark cloud", "#4B3E33"), ("Cream", "#EFE6D2")],
@@ -176,5 +176,12 @@ ANIMALS = [
          colours=[("Black", "#1F1F1F"), ("Hidden spots", "#3A3A3A"), ("Eye green-gold", "#B9B24A")],
          verify=["Black leopards are leopards with dark fur; rosettes still visible. Peninsula only in Malaysia."]),
 ]
+
+from facts_v1 import FACTS  # noqa: E402
+for _a in ANIMALS:
+    _f = FACTS.get(_a["slug"])
+    if _f and "facts" not in _a:
+        _a["facts"], _a["tip"] = _f["facts"], _f["tip"]
+        _a["verify"] = _a.get("verify", []) + _f.get("verify", [])
 
 BY_SLUG = {a["slug"]: a for a in ANIMALS}
