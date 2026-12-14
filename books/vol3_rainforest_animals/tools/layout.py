@@ -100,26 +100,21 @@ def trail_svg():
     return f'<svg class="trail" viewBox="0 0 740 14" preserveAspectRatio="xMidYMid meet" width="100%">{prints}</svg>'
 
 
-# Simplified outlines: Peninsular Malaysia (left) and the island of Borneo (right).
-# Only the Malaysian part of Borneo (Sarawak + Sabah, the north) is shaded, using a clip path.
-PEN = ("M17 4 C20 4 22 7 23 11 C25 17 29 22 32 28 C35 34 34 40 31 42 C27 44 24 40 22 35 "
-       "C20 29 17 23 16 17 C15 12 14 6 17 4Z")
-BORNEO = ("M96 3 C99 4 101 6 103 8 C106 9 109 10 108 13 C107 15 103 15 102 17 C104 21 103 26 101 30 "
-          "C99 35 95 40 90 43 C84 46 77 45 71 41 C66 37 62 31 60 26 C59 23 61 21 64 20 C70 18 77 16 84 12 C88 9 92 4 96 3Z")
-MY_BORNEO = "M50 0 L116 0 L116 16 L104 17 L96 19 L88 23 L75 25 L61 23 L50 23Z"
+from my_map import W as MAP_W, H as MAP_H, MY_PEN, MY_BOR, OTHER  # noqa: E402  real outlines (Natural Earth)
+
 WHERE = {"peninsula": "Peninsular Malaysia", "borneo": "Sabah & Sarawak", "both": "Peninsula, Sabah & Sarawak"}
 
 
 def map_svg(rng):
     pen = TEAL if rng in ("peninsula", "both") else "#fff"
     bor = TEAL if rng in ("borneo", "both") else "#fff"
-    return (f'<svg viewBox="0 0 116 48"><defs><clipPath id="bc{rng}"><path d="{BORNEO}"/></clipPath></defs>'
-            f'<rect x="1" y="1" width="114" height="46" rx="9" fill="#fff" stroke="{FOREST}" stroke-width="1.4"/>'
-            f'<path d="{PEN}" fill="{pen}" stroke="{FOREST}" stroke-width="1.6"/>'
-            f'<path d="{BORNEO}" fill="#EEEAE0"/>'
-            f'<path d="{MY_BORNEO}" fill="{bor}" clip-path="url(#bc{rng})"/>'
-            f'<path d="{BORNEO}" fill="none" stroke="{FOREST}" stroke-width="1.6"/>'
-            f'<path d="M58 23 L61 23 L75 25 L88 23 L96 19 L104 17" fill="none" stroke="{FOREST}" stroke-width="0.9" stroke-dasharray="2 1.6" clip-path="url(#bc{rng})"/></svg>')
+    box = f'x="0.8" y="0.8" width="{MAP_W - 1.6}" height="{MAP_H - 1.6}" rx="8"'
+    return (f'<svg viewBox="0 0 {MAP_W} {MAP_H}"><defs><clipPath id="mc{rng}"><rect {box}/></clipPath></defs>'
+            f'<rect {box} fill="#fff"/>'
+            f'<g clip-path="url(#mc{rng})"><path d="{OTHER}" fill="#E6E2D6"/>'
+            f'<path d="{MY_PEN}" fill="{pen}" stroke="{FOREST}" stroke-width="1.1" stroke-linejoin="round"/>'
+            f'<path d="{MY_BOR}" fill="{bor}" stroke="{FOREST}" stroke-width="1.1" stroke-linejoin="round"/></g>'
+            f'<rect {box} fill="none" stroke="{FOREST}" stroke-width="1.4"/></svg>')
 
 
 def guide_svg(word):

@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "data")]
 from layout import CSS, INK, FOREST, GOLD, TEAL, LEAF, SAND, SOFT, PAPER, LENS, BRUSH, PAW, trail_svg, map_svg  # noqa: E402
-from layout import PEN, BORNEO, MY_BORNEO  # noqa: E402
+from layout import MAP_W, MAP_H, MY_PEN, MY_BOR, OTHER  # noqa: E402
 from animals import ANIMALS, BY_SLUG  # noqa: E402
 
 E = html.escape
@@ -108,18 +108,22 @@ def p3():
 
 
 def big_map():
-    return (f'<svg viewBox="0 0 116 48" width="100%" style="display:block">'
-            f'<rect x="0.5" y="0.5" width="115" height="47" rx="5" fill="#EAF3F2" stroke="{FOREST}" stroke-width="0.6"/>'
-            f'<defs><clipPath id="bigb"><path d="{BORNEO}"/></clipPath></defs>'
-            f'<path d="{PEN}" fill="#fff" stroke="{FOREST}" stroke-width="0.8"/>'
-            f'<path d="{BORNEO}" fill="#F1EEE6" stroke="{FOREST}" stroke-width="0.8"/>'
-            f'<path d="{MY_BORNEO}" fill="#fff" clip-path="url(#bigb)"/>'
-            f'<path d="{BORNEO}" fill="none" stroke="{FOREST}" stroke-width="0.8"/>'
-            f'<path d="M58 23 L61 23 L75 25 L88 23 L96 19 L104 17" fill="none" stroke="{FOREST}" stroke-width="0.5" stroke-dasharray="1.4 1" clip-path="url(#bigb)"/>'
+    return (f'<svg viewBox="0 0 {MAP_W} {MAP_H}" width="100%" style="display:block">'
+            f'<defs><clipPath id="bigc"><rect x="0.5" y="0.5" width="{MAP_W - 1}" height="{MAP_H - 1}" rx="5"/></clipPath></defs>'
+            f'<rect x="0.5" y="0.5" width="{MAP_W - 1}" height="{MAP_H - 1}" rx="5" fill="#EAF3F2"/>'
+            f'<g clip-path="url(#bigc)"><path d="{OTHER}" fill="#E6E2D6" stroke="#C9C3B3" stroke-width="0.3"/>'
+            f'<path d="{MY_PEN}" fill="#fff" stroke="{FOREST}" stroke-width="0.7" stroke-linejoin="round"/>'
+            f'<path d="{MY_BOR}" fill="#fff" stroke="{FOREST}" stroke-width="0.7" stroke-linejoin="round"/></g>'
+            f'<rect x="0.5" y="0.5" width="{MAP_W - 1}" height="{MAP_H - 1}" rx="5" fill="none" stroke="{FOREST}" stroke-width="0.6"/>'
             f'<g font-family="Baloo 2" font-weight="700" fill="{FOREST}" font-size="3.2" text-anchor="middle">'
-            f'<text x="23" y="46">PENINSULAR MALAYSIA</text><text x="70" y="15">SARAWAK</text><text x="101" y="11.5" font-size="2.6">SABAH</text></g>'
-            f'<g font-family="Andika" font-style="italic" fill="{TEAL}" font-size="2.8" text-anchor="middle">'
-            f'<text x="48" y="10">South China Sea</text><text x="84" y="36" fill="{SOFT}" font-size="2.4">(Kalimantan, Indonesia)</text></g></svg>')
+            f'<text x="34" y="14">PENINSULAR</text><text x="34" y="17.6">MALAYSIA</text>'
+            f'<text x="78" y="31">SARAWAK</text><text x="101.5" y="14" font-size="2.8">SABAH</text></g>'
+            f'<g font-family="Andika" font-style="italic" font-size="2.6" text-anchor="middle">'
+            f'<text x="58" y="9" fill="{TEAL}" font-size="3">South China Sea</text>'
+            f'<text x="84" y="52" fill="{SOFT}">Kalimantan (Indonesia)</text>'
+            f'<text x="26" y="5.5" fill="{SOFT}">Thailand</text>'
+            f'<text x="16" y="50" fill="{SOFT}">Sumatra</text>'
+            f'<text x="82" y="15.5" fill="{SOFT}" font-size="2.2">Brunei ↘</text></g></svg>')
 
 
 def p4():
