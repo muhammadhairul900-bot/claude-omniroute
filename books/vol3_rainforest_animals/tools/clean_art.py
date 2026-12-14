@@ -7,7 +7,7 @@ import sys
 
 from PIL import Image, ImageOps
 
-MIN_W = 2200                   # about 7.3 in at 300 DPI, the width of the art area
+MIN_W = 2200                   # about 7.3 in at 300 DPI; build later caps the long edge at 2400 px
 WHITE_AT, BLACK_AT = 205, 95   # >= WHITE_AT becomes white, <= BLACK_AT becomes black
 
 

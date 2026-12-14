@@ -211,10 +211,10 @@ COUNTS = [("atlas_moth", 5), ("wallaces_flying_frog", 7), ("lesser_mouse_deer", 
 def p37():
     rows = ""
     for s, k in COUNTS:
-        imgs = "".join(pic(s, "width:15mm;height:15mm") for _ in range(k))
+        imgs = "".join(pic(s, "width:21mm;height:19mm;background:#fff;border-radius:6pt") for _ in range(k))
         rows += (f'<div style="display:flex;align-items:center;gap:6pt;flex:1;border-bottom:1.5px dashed #BDBDBD">'
                  f'<b style="font-family:\'Baloo 2\';font-size:13pt;width:30mm;line-height:1.05">{E(BY_SLUG[s]["en"])}</b>'
-                 f'<div style="flex:1;display:flex;flex-wrap:wrap;gap:2pt">{imgs}</div><div class="wb"></div></div>')
+                 f'<div style="flex:1;display:flex;flex-wrap:wrap;gap:4pt;padding:4pt 0">{imgs}</div><div class="wb"></div></div>')
     bonus = (f'<div class="box" style="padding:14pt 14pt 10pt;margin-top:12pt;display:flex;align-items:center;gap:10pt;background:#fff">'
              f'<div class="tab">Bonus</div><div style="font-size:13.5pt;flex:1">How many legs do all the mouse-deer have together?</div><div class="wb"></div></div>')
     return page("Count the Rainforest Animals", "Count the pictures in each row. Write the number in the box.",
