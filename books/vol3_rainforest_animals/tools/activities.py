@@ -453,38 +453,93 @@ LAYER_ANIMALS = ["gaur", "bornean_orangutan", "western_tarsier", "water_monitor"
                  "colugo", "white_handed_gibbon"]
 
 
-def forest_svg():
-    t = f'stroke="{INK}" stroke-width="3" fill="#fff"'
-    bands = [(0, 190), (190, 360), (360, 520), (520, 640)]
-    seps = "".join(f'<path d="M0 {y} H300" stroke="{FOREST}" stroke-width="2" stroke-dasharray="8 6"/>' for _, y in bands[:-1])
-    canopy = (f'<path d="M70 640 V120 M230 640 V100" stroke="{INK}" stroke-width="5"/>'
-              + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" {t}/>' for x, y, rx, ry in
-                        [(70, 110, 66, 50), (150, 70, 70, 52), (232, 100, 64, 50), (120, 150, 60, 32), (200, 160, 58, 30)]))
-    under = "".join(f'<path d="M{x} 520 V{y}" stroke="{INK}" stroke-width="3"/><ellipse cx="{x}" cy="{y}" rx="26" ry="20" {t}/>'
-                    for x, y in [(130, 300), (170, 340), (270, 320)])
-    floor = "".join(f'<path d="M{x} 515 q14 -26 28 0" {t}/>' for x in (10, 100, 150, 260)) + f'<path d="M0 520 H300" stroke="{INK}" stroke-width="3"/>'
-    river = "".join(f'<path d="M{10 + 40 * i} {y} q10 -8 20 0 t20 0" fill="none" stroke="{INK}" stroke-width="2.5"/>' for y in (565, 600) for i in range(7))
-    labels = "".join(f'<rect x="6" y="{y0 + 8}" width="46" height="46" rx="10" fill="{GOLD}" stroke="{FOREST}" stroke-width="3"/>'
-                     f'<text x="29" y="{y0 + 43}" text-anchor="middle" font-family="\'Baloo 2\'" font-weight="800" font-size="34" fill="{FOREST}">{L}</text>'
-                     for (L, _, _), (y0, _) in zip(LAYERS, bands))
-    return (f'<svg viewBox="0 0 300 640" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block">'
-            f'<rect x="1" y="1" width="298" height="638" rx="14" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
-            f'{canopy}{under}{floor}{river}{seps}{labels}</svg>')
+def _leaf(x, y, L, ang, w=.36):
+    """One leaf with a midrib, base at (x, y), pointing at angle ang (degrees)."""
+    return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({ang:.0f})">'
+            f'<path d="M0 0 C{L * .3:.1f} {-L * w:.1f} {L * .75:.1f} {-L * w:.1f} {L:.1f} 0 C{L * .75:.1f} {L * w:.1f} {L * .3:.1f} {L * w:.1f} 0 0Z" '
+            f'fill="#fff" stroke="{INK}" stroke-width="2.4" stroke-linejoin="round"/>'
+            f'<path d="M0 0 L{L * .85:.1f} 0" stroke="{INK}" stroke-width="1.5"/></g>')
+
+
+def _crown(cx, cy, rx, ry, n, L, seed):
+    """A tree crown for colouring: a scalloped leafy outline with a few leaf details inside."""
+    import math
+    r = random.Random(seed)
+    pts = [(cx + rx * math.cos(2 * math.pi * i / n), cy + ry * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    d = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
+    for i in range(n):
+        x0, y0 = pts[i]
+        x1, y1 = pts[(i + 1) % n]
+        rr = math.hypot(x1 - x0, y1 - y0) * .62
+        d += f" A{rr:.1f} {rr:.1f} 0 0 1 {x1:.1f} {y1:.1f}"
+    out = f'<path d="{d}Z" fill="#fff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    for _ in range(max(2, n // 4)):
+        t, dd = r.uniform(0, 2 * math.pi), r.uniform(.15, .5)
+        out += _leaf(cx + rx * dd * math.cos(t) - L * .4, cy + ry * dd * math.sin(t), L * .8, r.uniform(-40, 40))
+    return out
+
+
+def _fern(x, y, h, lean):
+    out = f'<path d="M{x} {y} Q{x + lean * .5:.0f} {y - h * .6:.0f} {x + lean} {y - h}" fill="none" stroke="{INK}" stroke-width="2.4"/>'
+    for i in range(1, 7):
+        f = i / 7
+        px, py = x + lean * f * f, y - h * f
+        size = h * .24 * (1 - f * .6)
+        out += _leaf(px, py, size, -155, .4) + _leaf(px, py, size, -25, .4)
+    return out
+
+
+def forest_svg(W=300, H=980):
+    k = f'stroke="{INK}" stroke-width="3"'
+    bands = [(0, 340), (340, 610), (610, 820), (820, H)]  # A canopy, B understorey, C forest floor, D river
+    ground, water = bands[2][1] - 10, bands[3][0] + 10
+    trunks = "".join(
+        f'<path d="M{x - 10} {ground} C{x - 8} {ground - 200} {x - 6} 320 {x - 5} {top} L{x + 5} {top} C{x + 6} 320 {x + 8} {ground - 200} {x + 10} {ground}Z" fill="#fff" {k}/>'
+        f'<path d="M{x - 9} {ground - 34} Q{x - 22} {ground - 10} {x - 36} {ground} M{x + 9} {ground - 34} Q{x + 22} {ground - 10} {x + 36} {ground}" fill="none" {k}/>'
+        for x, top in [(80, 170), (222, 150)])
+    vines = "".join(f'<path d="M{x} {y0} q{d} 50 0 100 t0 100" fill="none" stroke="{INK}" stroke-width="2"/>' + _leaf(x, y0 + 100, 16, 30) + _leaf(x, y0 + 200, 16, 150)
+                    for x, y0, d in [(122, 270, 14), (182, 260, -14)])
+    canopy = (_crown(40, 285, 52, 38, 9, 26, 4) + _crown(262, 280, 52, 38, 9, 26, 5) + _crown(150, 250, 74, 52, 12, 28, 3)
+              + _crown(82, 170, 84, 72, 14, 30, 1) + _crown(222, 150, 86, 74, 14, 30, 2))
+    under = ""
+    for x, top, s in [(40, 500, 7), (262, 485, 8), (150, 520, 6)]:
+        under += f'<path d="M{x - 4} {ground} V{top + 20} M{x + 4} {ground} V{top + 20}" {k} fill="none"/>' + _crown(x, top, 42, 34, 9, 22, s)
+    litter = "".join(_leaf(x, ground + 30 + (i % 3) * 25, 22, a) for i, (x, a) in enumerate([(30, 10), (95, 160), (150, 40), (205, 200), (262, -20), (60, 120), (185, 80)]))
+    floor = (f'<path d="M0 {ground} H{W}" {k}/>'
+             f'<rect x="112" y="{ground - 30}" width="104" height="28" rx="14" fill="#fff" {k}/><ellipse cx="216" cy="{ground - 16}" rx="8" ry="14" fill="#fff" {k}/>'
+             f'<path d="M140 {ground - 22} h40 M150 {ground - 12} h46" stroke="{INK}" stroke-width="1.6"/>'
+             + _fern(32, ground, 86, 16) + _fern(270, ground, 76, -14) + litter
+             + f'<path d="M250 {ground - 2} v-14 M242 {ground - 14} q8 -14 16 0 z" fill="#fff" {k}/>')
+    river = (f'<path d="M0 {water} H{W}" stroke="{INK}" stroke-width="2.5"/>'
+             + "".join(f'<path d="M{8 + 56 * i + (18 if j % 2 else 0)} {water + 82 + 30 * j} q13 -10 26 0 t26 0" fill="none" stroke="{INK}" stroke-width="2.4"/>'
+                       for j in range(3) for i in range(5))
+             + "".join(f'<ellipse cx="{x}" cy="{water + 4}" rx="{rx}" ry="12" fill="#fff" {k}/>' for x, rx in [(36, 24), (262, 28)])
+             + "".join(f'<path d="M{x} {water + 2} q{d} -26 {d * 2} -46" fill="none" stroke="{INK}" stroke-width="2.4"/>' for x, d in [(140, -4), (150, 3), (160, 8)]))
+    labels = ""
+    for (L, a, b), (y0, _) in zip(LAYERS, bands):
+        labels += (f'<rect x="8" y="{y0 + 10}" width="{W - 16}" height="54" rx="12" fill="#fff" stroke="{FOREST}" stroke-width="2.5"/>'
+                   f'<rect x="8" y="{y0 + 10}" width="54" height="54" rx="12" fill="{GOLD}" stroke="{FOREST}" stroke-width="2.5"/>'
+                   f'<text x="35" y="{y0 + 50}" text-anchor="middle" font-family="\'Baloo 2\'" font-weight="800" font-size="36" fill="{FOREST}">{L}</text>'
+                   f'<text x="72" y="{y0 + 34}" font-family="\'Baloo 2\'" font-weight="800" font-size="19" fill="{FOREST}">{E(a)}</text>'
+                   f'<text x="72" y="{y0 + 55}" font-family="Andika" font-size="16" fill="{INK}">{E(b)}</text>')
+    seps = "".join(f'<path d="M0 {y} H{W}" stroke="{FOREST}" stroke-width="2.5" stroke-dasharray="10 7"/>' for _, y in bands[:3])
+    return (f'<svg viewBox="0 0 {W} {H}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block">'
+            f'<clipPath id="fclip"><rect x="0" y="0" width="{W}" height="{H}" rx="16"/></clipPath>'
+            f'<g clip-path="url(#fclip)">{trunks}{under}{canopy}{vines}{floor}{river}{seps}</g>{labels}'
+            f'<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="16" fill="none" stroke="{INK}" stroke-width="3"/></svg>')
 
 
 def p42():
-    legend = "".join(f'<div style="font-size:11pt;line-height:1.2;margin-bottom:3pt"><b style="font-family:\'Baloo 2\';color:{FOREST};font-size:13pt">{L}</b> '
-                     f'{E(a)} <span style="color:{SOFT}">({E(b)})</span></div>' for L, a, b in LAYERS)
     cards = "".join(f'<div class="box" style="padding:6pt;background:#fff;display:flex;align-items:center;gap:6pt;min-height:0">'
-                    f'{med(s, "22mm")}<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5pt">'
+                    f'{med(s, "25mm")}<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6pt">'
                     f'<div style="line-height:1">{name_tag(en(s), 11.5)}</div><div class="wb" style="width:30pt;height:26pt"></div></div></div>'
                     for s in LAYER_ANIMALS)
     bear = (f'<div class="box" style="padding:12pt 8pt 6pt;background:#fff;display:flex;align-items:center;gap:8pt;grid-column:1/3"><div class="tab">{level(3)} Bonus</div>'
             f'{med("sun_bear", "21mm")}<div style="font-size:11pt;flex:1;line-height:1.25">The <b>sun bear</b> uses <b>two</b> layers. Write two letters!</div>'
             f'<div class="wb" style="width:30pt;height:26pt"></div><div class="wb" style="width:30pt;height:26pt"></div></div>')
-    right = (f'<div style="flex:1;min-width:0;display:flex;flex-direction:column">{legend}'
-             f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr)) auto;gap:7pt;margin-top:4pt">{cards}{bear}</div></div>')
-    body = f'<div style="flex:1;min-height:0;display:flex;gap:11pt"><div style="width:62mm;flex:none">{forest_svg()}</div>{right}</div>'
+    right = (f'<div style="flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr)) auto;gap:8pt">'
+             f'{cards}{bear}</div>')
+    body = f'<div style="flex:1;min-height:0;display:flex;gap:11pt"><div style="width:70mm;flex:none">{forest_svg()}</div>{right}</div>'
     lay = {s: fact("layer", s) for s in LAYER_ANIMALS + ["sun_bear"]}
     key = {"Layers": " · ".join(f"{en(s)} {('C or D' if v == 'CD' else v)}" for s, v in lay.items() if s != "sun_bear")
            + " · Bonus: sun bear A and C"}
