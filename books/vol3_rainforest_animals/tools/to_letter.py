@@ -5,7 +5,7 @@ import sys
 import pikepdf
 
 W, H = 612.0, 792.0
-PAPER, FOREST = (0xFA, 0xF6, 0xEC), (0x19, 0x4A, 0x37)
+PAPER, FOREST = (0xFF, 0xFF, 0xFF), (0x19, 0x4A, 0x37)
 
 pdf = pikepdf.open(sys.argv[1])
 for i, page in enumerate(pdf.pages):

@@ -57,7 +57,7 @@ p.txt {{ font-size:13pt; line-height:1.45; margin-bottom:8pt; }}
 
 def page(title, sub, body, pno):
     head = (f'<div class="ptitle">{title}</div>' + (f'<div class="psub">{sub}</div>' if sub else "") + trail_svg()) if title else ""
-    foot = (f'<div class="foot"><div>Colour · Learn · Protect</div>'
+    foot = (f'<div class="foot"><div>Colour · Learn · Explore</div>'
             f'<div>Little Blooms by Legacy · Rainforest Animals of Malaysia · Vol. 3 &nbsp; <span class="pno">{pno}</span></div></div>')
     return f'<section class="page">{head}<div class="body">{body}</div>{foot}</section>'
 
@@ -90,17 +90,17 @@ def p3():
     steps = [("Colour", "the big picture with any colours you like."),
              ("Read", "the <b>Wild Facts</b> to learn true things about each animal."),
              ("Look", "at <b>Real Colours</b> for colours to try."),
-             ("Find", "the <b>WHERE I LIVE</b> map to see where the animal lives in Malaysia."),
+             ("Find", "the <b>Where I live</b> map to see where the animal lives in Malaysia."),
              ("Trace", "the animal's name on the dotted letters."),
              ("Stamp", f"your Rainforest Passport on page 44 after every animal.")]
     rows = "".join(f'<div style="display:flex;gap:14pt;align-items:center;flex:1"><div class="num" style="width:30pt;height:30pt;font-size:16pt">{i}</div>'
                    f'<div style="font-size:17pt"><b style="font-family:\'Baloo 2\';color:{FOREST}">{a}</b> {b}</div></div>'
                    for i, (a, b) in enumerate(steps, 1))
     grown = """<ul style="list-style:none;font-size:11.2pt;line-height:1.4">
-<li>• <b>Printing:</b> print at 100% scale (actual size) on plain white A4 paper.</li>
+<li>• <b>Printing:</b> use the A4 file for A4 paper or the US Letter file for Letter paper. Print at 100% / "Actual size", not "Fit". Pages 1 and 50 are covers: skip them to save ink.</li>
 <li>• <b>Wildlife safety:</b> the Kind Explorer Tips teach children to watch wild animals from a distance and never touch or feed them.</li>
 <li>• <b>Home and class:</b> try one animal a day. Pages 35–47 are activities, with answers on page 48.</li>
-<li>• <b>Facts:</b> every Wild Fact was checked against a trusted source. The sources are on page 49.</li>
+<li>• <b>Facts:</b> every Wild Fact has a numbered source (for example 5a = page 5, fact a). The list is on page 49.</li>
 <li>• <b>Licence:</b> print as many copies as you need for your own family or one classroom.</li></ul>"""
     body = (f'<div style="flex:1;display:flex;flex-direction:column;padding:8pt 0 18pt">{rows}</div>'
             f'<div class="box" style="padding:17pt 15pt 11pt;background:{LEAF}"><div class="tab">For grown-ups</div>{grown}</div>')
@@ -115,7 +115,7 @@ def big_map():
             f'<path d="{MY_PEN}" fill="#fff" stroke="{FOREST}" stroke-width="0.7" stroke-linejoin="round"/>'
             f'<path d="{MY_BOR}" fill="#fff" stroke="{FOREST}" stroke-width="0.7" stroke-linejoin="round"/></g>'
             f'<rect x="0.5" y="0.5" width="{MAP_W - 1}" height="{MAP_H - 1}" rx="5" fill="none" stroke="{FOREST}" stroke-width="0.6"/>'
-            f'<g font-family="Baloo 2" font-weight="700" fill="{FOREST}" font-size="3.2" text-anchor="middle">'
+            f'<g font-family="\'Baloo 2\'" font-weight="700" fill="{FOREST}" font-size="3.2" text-anchor="middle">'
             f'<text x="34" y="14">PENINSULAR</text><text x="34" y="17.6">MALAYSIA</text>'
             f'<text x="78" y="31">SARAWAK</text><text x="101.5" y="14" font-size="2.8">SABAH</text></g>'
             f'<g font-family="Andika" font-style="italic" font-size="2.6" text-anchor="middle">'
@@ -131,7 +131,9 @@ def p4():
     txt = ("Malaysia is a land of warm, rainy rainforests, full of amazing animals. "
            "Our country has two parts. <b>Peninsular Malaysia</b> is joined to mainland Asia. "
            "<b>Sabah and Sarawak</b> are across the sea, on the big island of Borneo.")
-    counts = (f"In this book, {n['both']} animals live in both parts, {n['peninsula']} live only in Peninsular Malaysia "
+    n_ps = sum(a["range"] == "pen_sabah" for a in ANIMALS)
+    counts = (f"In this book, {n['both'] + n_ps} animals live in both parts (in Borneo, the elephant lives only in Sabah), "
+              f"{n['peninsula']} live only in Peninsular Malaysia "
               f"and {n['borneo']} live only in Sabah and Sarawak. Many of them live in other countries too.")
     key = (f'<div style="display:flex;gap:16pt;align-items:center;justify-content:center;margin-top:6pt;font-size:11.5pt">'
            + "".join(f'<div style="text-align:center;width:30mm">{map_svg(r)}<div>{w}</div></div>'
@@ -139,7 +141,7 @@ def p4():
     body = (f'<p class="txt" style="font-size:14pt">{txt}</p>'
             f'<div class="box" style="padding:10pt;background:#fff">{big_map()}</div>'
             f'<p class="txt" style="margin-top:10pt">{counts}</p>'
-            f'<div class="box" style="padding:15pt 10pt 8pt;margin-top:6pt"><div class="tab">How to read the WHERE I LIVE map</div>{key}</div>'
+            f'<div class="box" style="padding:15pt 10pt 8pt;margin-top:6pt"><div class="tab">How to read the Where I live map</div>{key}</div>'
             f'<div style="flex:1"></div>'
             + tapi_says("Hello! I am Tapi, a baby Malayan tapir. My stripes and spots will fade as I grow up. Let's explore!"))
     return page("Hello From Malaysia!", "", body, 4)
@@ -201,8 +203,8 @@ def p36():
     for s in COLOUR6:
         a = BY_SLUG[s]
         dots = "".join(f'<span class="dotsm" style="background:{h}"></span>' for _, h in a["colours"])
-        cells += (f'<div class="box" style="padding:7pt;display:flex;flex-direction:column;background:#fff">'
-                  f'{pic(s, "flex:1;width:100%")}'
+        cells += (f'<div class="box" style="padding:7pt;display:flex;flex-direction:column;background:#fff;min-height:0;overflow:hidden">'
+                  f'{pic(s, "flex:1 1 0;min-height:0;width:100%")}'
                   f'<div style="display:flex;align-items:center;gap:5pt;margin-top:5pt"><b style="font-family:\'Baloo 2\';font-size:12.5pt;flex:1;line-height:1">{E(a["en"])}</b>'
                   f'{dots}<div class="tick"></div></div></div>')
     body = f'<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:11pt">{cells}</div>'
@@ -215,10 +217,10 @@ COUNTS = [("atlas_moth", 5), ("wallaces_flying_frog", 7), ("lesser_mouse_deer", 
 def p37():
     rows = ""
     for s, k in COUNTS:
-        imgs = "".join(pic(s, "width:21mm;height:19mm;background:#fff;border-radius:6pt") for _ in range(k))
+        imgs = "".join(pic(s, f"width:{min(27, 128 / k - 1.5):.1f}mm;height:26mm;flex:none;background:#fff") for _ in range(k))
         rows += (f'<div style="display:flex;align-items:center;gap:6pt;flex:1;border-bottom:1.5px dashed #BDBDBD">'
                  f'<b style="font-family:\'Baloo 2\';font-size:13pt;width:30mm;line-height:1.05">{E(BY_SLUG[s]["en"])}</b>'
-                 f'<div style="flex:1;display:flex;flex-wrap:wrap;gap:4pt;padding:4pt 0">{imgs}</div><div class="wb"></div></div>')
+                 f'<div style="flex:1;display:flex;flex-wrap:nowrap;gap:3pt;padding:4pt 0">{imgs}</div><div class="wb"></div></div>')
     bonus = (f'<div class="box" style="padding:14pt 14pt 10pt;margin-top:12pt;display:flex;align-items:center;gap:10pt;background:#fff">'
              f'<div class="tab">Bonus</div><div style="font-size:13.5pt;flex:1">How many legs do all the mouse-deer have together?</div><div class="wb"></div></div>')
     return page("Count the Rainforest Animals", "Count the pictures in each row. Write the number in the box.",
@@ -261,12 +263,42 @@ def hidden_scene(w=540, h=520, marked=False, seed=9):
             f'{"".join(out)}{"".join(leaves)}{marks}</svg>')
 
 
+# Food chains (3.1, replaces the old hidden-animals page). Every link is from a source listed on page 49.
+CHAINS = [("Fruit", ["rhinoceros_hornbill"]),
+          ("Insects", ["sunda_slow_loris", "clouded_leopard"]),
+          ("Ants & termites", ["sunda_pangolin"]),
+          ("Rats", ["reticulated_python"]),
+          ("Insects on flowers", ["orchid_mantis"])]
+
+
+def food_box(text):
+    return (f'<div style="width:34mm;height:24mm;border:2px solid {INK};border-radius:12pt;display:flex;align-items:center;'
+            f'justify-content:center;text-align:center;font-family:\'Baloo 2\';font-weight:700;font-size:15pt;line-height:1.05;'
+            f'color:{FOREST};background:#fff;flex:none">{E(text)}</div>')
+
+
+def gap(solved):
+    if solved:
+        return (f'<svg viewBox="0 0 40 20" style="width:13mm;flex:none"><path d="M3 10 H33 M25 3 L34 10 L25 17" fill="none" '
+                f'stroke="#D3302F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    return f'<div style="width:22mm;flex:none;border-bottom:2px dashed #BDBDBD;align-self:center"></div>'
+
+
+def chain_row(food, animals, solved=False, h="100%"):
+    cells = [food_box(food)]
+    for s_ in animals:
+        cells += [gap(solved), pic(s_, f"width:46mm;height:36mm;flex:none")]
+    return f'<div style="display:flex;align-items:center;gap:5pt;min-height:0">{"".join(cells)}</div>'
+
+
 def p38():
-    lst = "".join(f'<div style="display:flex;align-items:center;gap:6pt;font-size:12pt;width:33%;margin-bottom:5pt">'
-                  f'<div class="tick" style="width:15pt;height:15pt"></div>{E(BY_SLUG[s]["en"])}</div>' for s in HIDDEN)
-    body = (f'<div style="flex:1;min-height:0">{hidden_scene()}</div>'
-            f'<div style="display:flex;flex-wrap:wrap;margin-top:10pt">{lst}</div>')
-    return page("Find the Hidden Animals", "10 shy animals are hiding among the leaves. Find each one and tick it on the list.", body, 38)
+    rows = "".join(f'<div style="display:flex;align-items:center;gap:8pt;min-height:0;border-bottom:1.5px dashed #BDBDBD;padding:4pt 0">'
+                   f'<div class="num">{i}</div>{chain_row(f, a)}</div>' for i, (f, a) in enumerate(CHAINS, 1))
+    body = (f'<p class="txt">Every animal needs food. A <b>food chain</b> shows who eats what. '
+            f'Draw an arrow <b>→</b> on each dotted line. The arrow means <b>"is eaten by"</b>.</p>'
+            f'<div style="flex:1;min-height:0;display:grid;grid-template-rows:repeat({len(CHAINS)},minmax(0,1fr))">{rows}</div>'
+            + tapi_says("Fruit → hornbill means the fruit is eaten by the hornbill. Then colour the animals!"))
+    return page("Rainforest Food Chains", "Who eats what? Draw the arrows.", body, 38)
 
 
 WORDS = ["TIGER", "TAPIR", "ORANGUTAN", "HORNBILL", "ELEPHANT", "SIAMANG", "PANGOLIN", "KANCIL", "TARSIER", "PYTHON", "COLUGO", "BINTURONG"]
@@ -277,9 +309,9 @@ def make_grid(seed=21):
     rnd = random.Random(seed)
     while True:
         g, placed, ok = [[None] * N for _ in range(N)], {}, True
-        for wd in sorted(WORDS, key=len, reverse=True):
+        for i, wd in enumerate(sorted(WORDS, key=len, reverse=True)):
             for _ in range(500):
-                d = rnd.choice("AD")
+                d = "AD"[i % 2]  # 3.1: half the words go across, half go down
                 r, c = (rnd.randrange(N), rnd.randrange(N - len(wd) + 1)) if d == "A" else (rnd.randrange(N - len(wd) + 1), rnd.randrange(N))
                 cells = [(r, c + i) if d == "A" else (r + i, c) for i in range(len(wd))]
                 if all(g[y][x] in (None, ch) for (y, x), ch in zip(cells, wd)):
@@ -317,7 +349,8 @@ def grid_svg(size, solved=False):
 def p39():
     words = "".join(f'<div style="display:flex;align-items:center;gap:6pt;font-size:12.5pt;width:25%;margin-bottom:5pt">'
                     f'<div class="tick" style="width:15pt;height:15pt"></div>{w}</div>' for w in WORDS)
-    body = (f'<div style="flex:1;min-height:0;display:flex;justify-content:center"><div style="height:100%;aspect-ratio:1">{grid_svg(600)}</div></div>'
+    body = (f'<div style="flex:1;min-height:0;display:flex;justify-content:center;align-items:center">'
+            f'<div style="height:100%;max-height:160mm;aspect-ratio:1">{grid_svg(600)}</div></div>'
             f'<div style="display:flex;flex-wrap:wrap;margin-top:10pt">{words}</div>')
     return page("Rainforest Word Search", "Find the 12 animal names. They go <b>across →</b> or <b>down ↓</b>.", body, 39)
 
@@ -336,7 +369,9 @@ WHERE41 = ["proboscis_monkey", "malayan_tiger", "sun_bear", "bornean_orangutan",
 
 
 def p41():
-    hdr = "".join(f'<div style="width:27mm;text-align:center">{map_svg(r)}<div style="font-size:9.5pt;line-height:1.05">{w}</div></div>'
+    hdr = "".join(f'<div style="width:27mm;text-align:center;display:flex;flex-direction:column;align-items:center">'
+                  f'<div style="width:27mm;height:17.5mm;flex:none">{map_svg(r)}</div>'
+                  f'<div style="font-size:9.5pt;line-height:1.05;height:2.2em">{w}</div></div>'
                   for r, w in [("peninsula", "Peninsula only"), ("borneo", "Sabah & Sarawak only"), ("both", "Both")])
     rows = "".join(f'<div style="display:flex;align-items:center;flex:1;border-bottom:1.5px dashed #BDBDBD">'
                    f'<div style="flex:1;font-size:14pt"><b style="font-family:\'Baloo 2\'">{E(BY_SLUG[s]["en"])}</b></div>'
@@ -344,7 +379,7 @@ def p41():
                    + "</div>" for s in WHERE41)
     body = (f'<div style="display:flex;align-items:flex-end;margin-bottom:4pt"><div style="flex:1"></div>{hdr}</div>'
             f'<div style="flex:1;display:flex;flex-direction:column">{rows}</div>'
-            + tapi_says("Stuck? Look at the WHERE I LIVE map on each animal's page."))
+            + tapi_says("Stuck? Look at the Where I live map on each animal's page."))
     return page("Where Do I Live?", "Tick one box for each animal: where does it live in Malaysia?", body, 41)
 
 
@@ -353,7 +388,7 @@ def p42():
     qs = ["My favourite rainforest animal is", "It lives in", "It eats", "Its colours are", "I like it because"]
     lines = "".join(f'<div class="line"><b>{E(q)}:</b></div>' for q in qs)
     return page("My Favourite Rainforest Animal", "",
-                f'<div class="box" style="flex:1;background:#fff"><div class="tab">{BRUSH} Draw your favourite animal</div></div><div style="margin-top:6pt">{lines}</div>', 42)
+                f'<div class="box" style="flex:1;background:#fff;margin-top:12pt"><div class="tab">{BRUSH} Draw your favourite animal</div></div><div style="margin-top:6pt">{lines}</div>', 42)
 
 
 def p43():
@@ -361,12 +396,12 @@ def p43():
               ("CANOPY", "A thick roof of leaves, full of fruit and flowers.", 220),
               ("UNDERSTOREY", "Shady and quiet, with young trees and vines.", 380),
               ("FOREST FLOOR", "Dark and damp, covered in fallen leaves.", 520)]
-    lab = "".join(f'<text x="14" y="{y}" font-family="Baloo 2" font-weight="800" font-size="19" fill="{FOREST}">{t}</text>'
+    lab = "".join(f'<text x="14" y="{y}" font-family="\'Baloo 2\'" font-weight="800" font-size="19" fill="{FOREST}">{t}</text>'
                   f'<text x="14" y="{y + 22}" font-family="Andika" font-size="15" fill="{INK}">{E(d)}</text>' for t, d, y in layers)
     seps = "".join(f'<path d="M10 {y} H590" stroke="{FOREST}" stroke-width="1.5" stroke-dasharray="7 6"/>' for y in (150, 315, 470))
     tree = lambda x, top, w: (f'<path d="M{x} 600 V{top}" stroke="{INK}" stroke-width="3"/>'
                               f'<path d="M{x - w} {top} q{w} -{w * .8:.0f} {2 * w} 0 q-{w} {w * .5:.0f} -{2 * w} 0z" fill="#fff" stroke="{INK}" stroke-width="3"/>')
-    trees = (tree(510, 70, 70) + tree(400, 210, 55) + tree(560, 230, 35) + tree(455, 400, 30)
+    trees = (tree(510, 70, 70) + tree(400, 210, 55) + tree(540, 230, 35) + tree(455, 400, 30)
              + f'<path d="M10 600 Q150 585 300 598 T590 594" fill="none" stroke="{INK}" stroke-width="3"/>')
     svg = (f'<svg viewBox="0 0 600 610" width="100%" height="100%" style="display:block" preserveAspectRatio="xMidYMid meet">'
            f'<rect x="1" y="1" width="598" height="608" rx="16" fill="#fff" stroke="{INK}" stroke-width="2.5"/>{seps}{trees}{lab}</svg>')
@@ -376,9 +411,9 @@ def p43():
 
 
 def p44():
-    cells = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'
+    cells = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding-top:2pt">'
                     f'<div style="width:20mm;height:20mm;border-radius:50%;border:2px dashed {FOREST};background:#fff"></div>'
-                    f'<div style="font-family:\'Baloo 2\';font-weight:700;font-size:9.5pt;margin-top:2pt;line-height:1">{E(a["en"])}</div>'
+                    f'<div style="font-family:\'Baloo 2\';font-weight:700;font-size:9.5pt;margin-top:2pt;line-height:1;height:2em;display:flex;align-items:flex-start">{E(a["en"])}</div>'
                     f'<div style="font-size:8pt;color:{SOFT}">page {a["n"] + 4}</div></div>' for a in ANIMALS)
     body = f'<div style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(6,1fr);gap:3pt">{cells}</div>'
     return page("My Rainforest Passport", "Finished an animal page? Draw a stamp or a tick in its circle!", body, 44)
@@ -399,22 +434,22 @@ def p45():
 
 
 def p46():
-    corners = [("rhinoceros_hornbill", 26, 26), ("malayan_tapir", 640, 26), ("sun_bear", 26, 800), ("proboscis_monkey", 640, 800)]
-    border = "".join(f'<image style="mix-blend-mode:multiply" href="{art(s)}" x="{x}" y="{y}" width="134" height="134"/>' for s, x, y in corners if art(s))
-    paws = "".join(f'<g transform="translate({x} {y}) scale(2.2)">{PAW[PAW.index(">") + 1:-6]}</g>' for x, y in [(330, 640), (382, 652), (434, 640)])
+    corners = [("rhinoceros_hornbill", 30, 30), ("malayan_tapir", 646, 30), ("sun_bear", 30, 806), ("proboscis_monkey", 646, 806)]
+    border = "".join(f'<image style="mix-blend-mode:multiply" href="{art(s)}" x="{x}" y="{y}" width="124" height="124"/>' for s, x, y in corners if art(s))
+    paws = "".join(f'<g transform="translate({x} {y}) scale(2.2)">{PAW[PAW.index(">") + 1:-6]}</g>' for x, y in [(330, 600), (382, 612), (434, 600)])
     svg = f"""<svg viewBox="0 0 800 960" width="100%" height="100%" style="display:block" preserveAspectRatio="xMidYMid meet">
 <rect x="6" y="6" width="788" height="948" rx="26" fill="#fff" stroke="{FOREST}" stroke-width="5"/>
 <rect x="22" y="22" width="756" height="916" rx="18" fill="none" stroke="{GOLD}" stroke-width="3" stroke-dasharray="10 7"/>
 {border}
-<text x="400" y="230" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="66" fill="{FOREST}">CERTIFICATE</text>
-<text x="400" y="282" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="32" fill="{INK}">Junior Rainforest Ranger</text>
+<text x="400" y="230" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="66" fill="{FOREST}">CERTIFICATE</text>
+<text x="400" y="282" text-anchor="middle" font-family="'Baloo 2'" font-weight="700" font-size="32" fill="{INK}">Junior Rainforest Ranger</text>
 <text x="400" y="370" text-anchor="middle" font-family="Andika" font-size="26">This certifies that</text>
 <line x1="150" y1="450" x2="650" y2="450" stroke="{INK}" stroke-width="2.5"/>
 <text x="400" y="510" text-anchor="middle" font-family="Andika" font-size="25">has met all 30 rainforest animals of Malaysia</text>
 <text x="400" y="546" text-anchor="middle" font-family="Andika" font-size="25">and promises to be a kind explorer!</text>
 {paws}
-<line x1="110" y1="790" x2="350" y2="790" stroke="{INK}" stroke-width="2"/><text x="230" y="822" text-anchor="middle" font-family="Andika" font-size="20">Date</text>
-<line x1="450" y1="790" x2="690" y2="790" stroke="{INK}" stroke-width="2"/><text x="570" y="822" text-anchor="middle" font-family="Andika" font-size="20">Parent / teacher</text>
+<line x1="110" y1="720" x2="350" y2="720" stroke="{INK}" stroke-width="2"/><text x="230" y="752" text-anchor="middle" font-family="Andika" font-size="20">Date</text>
+<line x1="450" y1="720" x2="690" y2="720" stroke="{INK}" stroke-width="2"/><text x="570" y="752" text-anchor="middle" font-family="Andika" font-size="20">Parent / teacher</text>
 </svg>"""
     return page("", "", f'<div style="flex:1;min-height:0">{svg}</div>', 46)
 
@@ -457,7 +492,7 @@ def p48(key35, key40):
   {block("Page 41 · Where do I live?", f'<div style="{small}">{k41}</div>', "grid-column:1/3")}
 </div>
 <div style="display:flex;gap:12pt;flex:1;min-height:0;margin-top:13pt">
-  {block("Page 38 · Hidden animals", f'<div style="height:100%;max-height:82mm">{hidden_scene(marked=True)}</div>', "flex:1;display:flex;flex-direction:column")}
+  {block("Page 38 · Food chains", f'<div style="{small}">' + "".join(f"<div>{i}. {E(f)} → " + " → ".join(E(BY_SLUG[x]['en']) for x in a) + "</div>" for i, (f, a) in enumerate(CHAINS, 1)) + '<div style="margin-top:5pt">Each arrow means "is eaten by".</div></div>', "flex:1")}
   {block("Page 39 · Word search", f'<div style="height:82mm;display:flex;justify-content:center"><div style="height:100%;aspect-ratio:1">{grid_svg(600, solved=True)}</div></div>', "flex:1")}
 </div>
 {block("Page 47 · Quiz", f'<div style="{small};columns:2;column-gap:14pt">{quiz}</div>', "margin-top:13pt")}"""
@@ -470,40 +505,54 @@ GLOSSARY = [("Habitat", "The natural home of an animal."), ("Rainforest", "A thi
             ("Reptile", "An animal with scaly skin, like snakes and lizards."), ("Venom", "A harmful juice some animals use to protect themselves."),
             ("Glide", "To float through the air without flapping."), ("Endangered", "At risk of disappearing from the wild forever.")]
 
-SOURCES = ["Smithsonian's National Zoo · San Diego, Denver, Cincinnati and Columbus Zoos", "National Geographic · Natural History Museum, London",
-           "Animal Diversity Web (University of Michigan) · Primate Info Net (University of Wisconsin)",
-           "WWF · MyBIS Malaysia Biodiversity Information System · NParks Singapore", "Peer-reviewed papers and university pages (listed in our research file)"]
-
-
 def p49():
-    g = "".join(f'<div style="display:flex;gap:10pt;align-items:baseline;padding:3.5pt 0;border-bottom:1.5px dashed #BDBDBD">'
-                f'<b style="font-family:\'Baloo 2\';font-size:13.5pt;color:{FOREST};width:30mm;flex:none">{E(w)}</b><div style="font-size:11.5pt">{E(d)}</div></div>'
-                for w, d in GLOSSARY)
-    src = "".join(f"<div>• {E(s)}</div>" for s in SOURCES)
-    notes = ("The WHERE I LIVE maps show where each animal lives <b>in Malaysia</b>. Many also live in other countries. "
-             "Wild Facts were checked on 13 December 2026; our research file links every fact to its source. Real Colours are suggestions: real animals vary.")
+    from sources import name_of
+    g = "".join(f'<div style="padding:2pt 0;border-bottom:1.2px dashed #BDBDBD;font-size:10pt;line-height:1.25;break-inside:avoid">'
+                f'<b style="font-family:\'Baloo 2\';font-size:11pt;color:{FOREST}">{E(w)}:</b> {E(d)}</div>' for w, d in GLOSSARY)
+    rows = "".join(f'<div style="break-inside:avoid;padding:1.2pt 0"><b style="color:{FOREST}">p{a["n"] + 4}</b> '
+                   + " · ".join(f'<b>{"abc"[i]}</b> {E(name_of(u))}' for i, (_, u) in enumerate(a["facts"])) + "</div>"
+                   for a in ANIMALS)
+    notes = ("Each Wild Fact has a code, like <b>5a</b> (page 5, fact a). The full web address of every source is in the file "
+             "<b>Sources and Links</b> that comes with this book. Facts were checked in December 2026; some sources were read from "
+             "search summaries, and the links file says which. The Where I live maps show where each animal lives <b>in Malaysia</b>. "
+             "Real Colours are suggestions: real animals vary.")
     pub = ("© 2026 Little Blooms by Legacy. All rights reserved. You may print copies for your own family or one classroom. "
            "Please do not resell or share the file. Original line art made with the help of digital tools.")
-    body = (f'<div class="box" style="padding:13pt 12pt 6pt;background:#fff"><div class="tab">Glossary: big words made easy</div>{g}</div>'
-            f'<div class="box" style="padding:13pt 12pt 8pt;margin-top:13pt;font-size:10.5pt;line-height:1.4;background:{LEAF}"><div class="tab">Where our facts come from</div>{src}'
-            f'<div style="margin-top:5pt">{notes}</div></div>'
-            f'<div class="box" style="padding:13pt 12pt 8pt;margin-top:13pt;font-size:9.8pt;line-height:1.35"><div class="tab">About this book</div>{pub}</div>')
+    body = (f'<div class="box" style="padding:12pt 11pt 5pt;background:#fff"><div class="tab">Glossary: big words made easy</div>'
+            f'<div style="columns:2;column-gap:14pt">{g}</div></div>'
+            f'<div class="box" style="padding:12pt 11pt 6pt;margin-top:12pt;background:#fff;flex:1;min-height:0"><div class="tab">Where our facts come from</div>'
+            f'<div style="columns:2;column-gap:12pt;font-size:8.3pt;line-height:1.22">{rows}</div>'
+            f'<div style="margin-top:5pt;font-size:9pt;line-height:1.3">{notes}</div></div>'
+            f'<div style="margin-top:8pt;font-size:8.5pt;line-height:1.3;color:{SOFT}">{pub}</div>')
     return page("Glossary & Sources", "", body, 49)
 
 
 def p50():
-    pics = "".join(f'<div style="width:36mm;height:36mm;background:#fff;border-radius:50%;padding:8pt;display:flex">{pic(s, "flex:1")}</div>'
-                   for s in ("malayan_tiger", "bornean_orangutan", "rhinoceros_hornbill"))
+    feats = [("malayan_tiger", "30 colouring pages", "Big line art of real Malaysian animals"),
+             ("western_tarsier", "Wild Facts", "3 true facts on every page, with sources"),
+             ("asian_elephant", "Where I live maps", "Peninsula, Sabah or Sarawak?"),
+             ("rhinoceros_hornbill", "Puzzles & food chains", "Footprints, word search, counting, quiz"),
+             ("sun_bear", "Passport & missions", "Stamp 30 animals, finish 10 ranger missions"),
+             ("bornean_orangutan", "Certificate", "Become a Junior Rainforest Ranger")]
+    cards = "".join(f'<div class="box" style="padding:7pt;display:flex;gap:7pt;align-items:center;background:#fff;min-height:0">'
+                    f'{pic(sl, "width:20mm;height:20mm;flex:none")}<div><b style="font-family:\'Baloo 2\';font-size:13pt;color:{FOREST};line-height:1">{E(t)}</b>'
+                    f'<div style="font-size:10.5pt;line-height:1.25">{E(d)}</div></div></div>' for sl, t, d in feats)
     blurb = ("Meet 30 amazing animals from Malaysia's rainforests, from the Malayan tiger and the orangutan to the tiny tarsier "
-             "and the popcorn-smelling binturong. Colour each animal, read true Wild Facts, find where it lives on the map "
-             "and stamp your Rainforest Passport. With puzzles, a quiz and a Junior Ranger certificate.")
-    body = f"""<div style="flex:1;background:{FOREST};border-radius:22px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36pt;text-align:center">
-<div style="font-family:'Baloo 2';font-weight:800;font-size:38pt;line-height:1">Rainforest Animals<br>of Malaysia</div>
-<div style="font-size:14.5pt;margin:16pt 0 24pt;line-height:1.5;max-width:150mm">{E(blurb)}</div>
-<div style="display:flex;gap:14pt">{pics}</div>
-<div style="font-family:'Baloo 2';font-weight:700;font-size:20pt;margin-top:28pt">Little Blooms by Legacy · Vol. 3</div>
-<div style="font-size:11.5pt;margin-top:6pt;opacity:.9">Also in the series: Flowers Coloring Book (Vol. 1) · Tropical Fruits of Malaysia (Vol. 2)</div></div>"""
-    return f'<section class="page" style="padding:12mm">{body}</section>'
+             "and the popcorn-smelling binturong. Colour each animal, read true Wild Facts and find where it lives on the map.")
+    body = f"""<div style="background:{FOREST};border-radius:18px;color:#fff;padding:14pt 18pt;text-align:center;flex:none">
+<div style="font-family:'Baloo 2';font-weight:700;font-size:12pt;letter-spacing:2pt;color:{GOLD}">COLOUR · LEARN · EXPLORE</div>
+<div style="font-family:'Baloo 2';font-weight:800;font-size:30pt;line-height:1">Rainforest Animals of Malaysia</div></div>
+<p class="txt" style="font-size:13.5pt;text-align:center;margin:12pt 6mm 10pt">{E(blurb)}</p>
+<div style="font-family:'Baloo 2';font-weight:800;font-size:17pt;color:{FOREST};text-align:center;margin-bottom:8pt">What's inside?</div>
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:10pt">{cards}</div>
+<div class="box" style="padding:9pt 12pt;margin-top:12pt;text-align:center;background:#fff;flex:none">
+<b style="font-family:'Baloo 2';font-size:14pt;color:{FOREST}">50 printable pages · Ages 4–8 · Instant PDF download · A4 + US Letter</b>
+<div style="font-size:10.5pt;margin-top:2pt">Print at home or in class, as many times as your family or one classroom needs.</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10pt;flex:none">
+<div style="font-size:10.5pt;line-height:1.35"><b style="color:{FOREST}">Also in the series:</b><br>Vol. 1 Flowers Coloring Book · Vol. 2 Tropical Fruits of Malaysia</div>
+<div style="text-align:right"><div style="font-family:'Baloo 2';font-weight:800;font-size:17pt;color:{FOREST};line-height:1">Little Blooms by Legacy</div>
+<div style="font-size:10pt;color:{SOFT}">Vol. 3 · Nurture · Inspire · Grow</div></div></div>"""
+    return f'<section class="page" style="padding:12mm 13mm">{body}</section>'
 
 
 def build():

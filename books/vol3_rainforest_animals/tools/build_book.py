@@ -23,6 +23,7 @@ html = (f'<!doctype html><html><head><meta charset="utf-8"><style>{styles()}</st
         + "".join(pages[k] for k in sorted(pages)) + "</body></html>")
 # Chromium re-encodes PNGs as RGB (3x the size) but passes JPEGs through, so embed grey JPEG copies.
 from PIL import Image
+THIN = {"flying_dragon", "dusky_leaf_monkey", "large_flying_fox", "black_panther"}
 jdir = ROOT / "build" / "jpg"
 jdir.mkdir(parents=True, exist_ok=True)
 for kind in ("canva", "colour"):
@@ -30,7 +31,11 @@ for kind in ("canva", "colour"):
         im = Image.open(png)
         jpg = jdir / f"{kind}_{png.stem}.jpg"
         if im.mode in ("L", "1"):
-            im.convert("L").save(jpg, quality=90, dpi=(300, 300))
+            im = im.convert("L")
+            if png.stem in THIN:  # 3.1: these four were drawn with ~0.35 mm lines; thicken to match the rest
+                from PIL import ImageFilter
+                im = im.filter(ImageFilter.MinFilter(5))
+            im.save(jpg, quality=90, dpi=(300, 300))
         else:
             continue
         html = html.replace(png.as_uri(), jpg.as_uri())

@@ -11,12 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 FONTS = (ROOT / "fonts").as_uri()
 
 INK = "#1B1B1B"
-PAPER = "#FAF6EC"       # page background (warm paper)
+PAPER = "#FFFFFF"       # page background: white (Ed. 3.1, printer-friendly)
+CREAM = "#FAF6EC"       # brand cream, used only on the cover
 FOREST = "#194A37"      # headings, lines
 GOLD = "#E5A23C"        # number tag, bullets
 TEAL = "#4C9A9A"        # map highlight
-LEAF = "#E3EBD3"        # facts panel
-SAND = "#F1E7D0"        # colours panel
+LEAF = "#FFFFFF"        # facts panel (outline only in 3.1)
+SAND = "#FFFFFF"        # colours panel (outline only in 3.1)
 SOFT = "#5E5E57"
 
 CSS = f"""
@@ -29,7 +30,7 @@ CSS = f"""
 @page {{ size: 210mm 297mm; margin: 0; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 html, body {{ background: {PAPER}; color: {INK}; font-family: 'Andika', sans-serif; }}
-.page {{ background: {PAPER}; width: 210mm; height: 297mm; padding: 11mm 13mm 9mm; position: relative;
+.page {{ background: {PAPER}; width: 210mm; height: 297mm; padding: 11mm 13mm 12mm; position: relative;
         display: flex; flex-direction: column; page-break-after: always; overflow: hidden; }}
 
 .head {{ display: flex; align-items: flex-start; gap: 10pt; }}
@@ -40,36 +41,38 @@ html, body {{ background: {PAPER}; color: {INK}; font-family: 'Andika', sans-ser
 .tag small {{ font-size: 6.5pt; font-weight: 700; letter-spacing: .4pt; }}
 .htxt {{ flex: 1; min-width: 0; }}
 .title {{ color: {FOREST}; font-family: 'Baloo 2'; font-weight: 800; font-size: 33pt; line-height: .95; letter-spacing: .4pt; }}
-.names {{ font-size: 12.5pt; margin-top: 4pt; }}
+.names {{ font-size: 12.5pt; margin-top: 4pt; line-height: 1.2; }}
+.names .r {{ font-style: normal; }}
 .names b {{ color: {FOREST}; }}
-.info {{ font-size: 9.8pt; margin-top: 3pt; color: {SOFT}; line-height: 1.35; }}
+.info {{ font-size: 11pt; margin-top: 3pt; color: {SOFT}; line-height: 1.35; }}
 .info b {{ color: {FOREST}; }}
 .map {{ flex: none; width: 34mm; text-align: center; }}
 .map svg {{ width: 34mm; height: 22mm; display: block; }}
-.map .lbl {{ font-family: 'Baloo 2'; font-weight: 800; font-size: 8pt; letter-spacing: .8pt; color: {FOREST}; line-height: 1; }}
-.map .where {{ font-size: 8.5pt; color: {INK}; line-height: 1.1; margin-top: 1pt; }}
-.trail {{ height: 13px; margin: 4pt 0 2pt; }}
+.map .lbl {{ font-family: 'Baloo 2'; font-weight: 800; font-size: 9.5pt; letter-spacing: .3pt; color: {FOREST}; line-height: 1; }}
+.map .where {{ font-size: 9.5pt; color: {INK}; line-height: 1.1; margin-top: 1pt; }}
+.trail {{ height: 13px; margin: 4pt 0 2pt; flex: none; }}
 
 .art {{ flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center;
        border: 1.6px solid {FOREST}; border-radius: 16px; background: #fff; padding: 5mm; }}
 .art img {{ max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }}
 
-.cards {{ display: flex; gap: 11pt; margin-top: 13pt; height: 47mm; flex: none; }}
+.cards {{ display: flex; gap: 11pt; margin-top: 13pt; height: 60mm; flex: none; }}
 .card {{ border: 1.6px solid {FOREST}; border-radius: 14px; padding: 14pt 11pt 8pt; position: relative; }}
 .card .tab {{ position: absolute; top: -11pt; left: 11pt; background: {PAPER}; border: 1.6px solid {FOREST}; border-radius: 10pt;
              padding: 0 8pt; font-family: 'Baloo 2'; font-weight: 700; font-size: 12.5pt; color: {FOREST};
              display: flex; gap: 4pt; align-items: center; }}
-.facts {{ flex: 2.15; display: flex; flex-direction: column; background: {LEAF}; }}
-.facts ul {{ list-style: none; font-size: 10.6pt; line-height: 1.24; }}
+.facts {{ flex: 2.9; display: flex; flex-direction: column; background: {LEAF}; }}
+.facts ul {{ list-style: none; font-size: 12pt; line-height: 1.27; }}
 .facts li {{ padding-left: 14pt; position: relative; margin-bottom: 3pt; }}
-.facts li svg {{ position: absolute; left: 0; top: 2.5pt; }}
-.tip {{ margin-top: auto; padding-top: 4pt; border-top: 1px dashed {FOREST}; font-size: 9.5pt; line-height: 1.2; }}
+.fid {{ font-size: 8pt; color: {SOFT}; white-space: nowrap; }}
+.facts li svg {{ position: absolute; left: 0; top: 3.5pt; }}
+.tip {{ margin-top: auto; padding-top: 4pt; border-top: 1px dashed {FOREST}; font-size: 11pt; line-height: 1.22; }}
 .tip b {{ color: {FOREST}; }}
 .palette {{ flex: 1; display: flex; gap: 6pt; align-items: center; background: {SAND}; }}
 .dots {{ display: grid; gap: 3.5pt; flex: 1; }}
 .dot {{ display: flex; align-items: center; gap: 5pt; }}
 .dot span {{ flex: none; width: 15pt; height: 15pt; border-radius: 50%; border: 1.5px solid {INK}; }}
-.dot em {{ font-style: normal; font-size: 9.5pt; line-height: 1.05; }}
+.dot em {{ font-style: normal; font-size: 10.5pt; line-height: 1.08; }}
 .mini {{ width: 24mm; flex: none; display: flex; align-items: center; justify-content: center; }}
 .mini img {{ max-width: 100%; max-height: 30mm; mix-blend-mode: multiply; }}
 
@@ -102,18 +105,33 @@ def trail_svg():
 
 from my_map import W as MAP_W, H as MAP_H, MY_PEN, MY_BOR, OTHER  # noqa: E402  real outlines (Natural Earth)
 
-WHERE = {"peninsula": "Peninsular Malaysia", "borneo": "Sabah & Sarawak", "both": "Peninsula, Sabah & Sarawak"}
+WHERE = {"peninsula": "Peninsular Malaysia", "borneo": "Sabah & Sarawak", "both": "Peninsula, Sabah & Sarawak",
+         "pen_sabah": "Peninsula & east Sabah"}
+
+
+def _xy(lon, lat):
+    return f"{(lon - 99.4) / 20.2 * MAP_W:.2f},{(7.6 - lat) / 12.1 * MAP_H:.2f}"
+
+
+# Rough Sabah-only window (east of the Sabah-Sarawak border); MY_BOR clipped by it = Sabah.
+SABAH_CLIP = "M" + " L".join(_xy(lo, la) for lo, la in
+                             [(115.62, 7.6), (115.62, 4.95), (115.72, 4.6), (115.85, 4.35), (116.1, 4.25),
+                              (116.1, 3.0), (119.6, 3.0), (119.6, 7.6)]) + " Z"
 
 
 def map_svg(rng):
-    pen = TEAL if rng in ("peninsula", "both") else "#fff"
+    pen = TEAL if rng in ("peninsula", "both", "pen_sabah") else "#fff"
     bor = TEAL if rng in ("borneo", "both") else "#fff"
     box = f'x="0.8" y="0.8" width="{MAP_W - 1.6}" height="{MAP_H - 1.6}" rx="8"'
     return (f'<svg viewBox="0 0 {MAP_W} {MAP_H}"><defs><clipPath id="mc{rng}"><rect {box}/></clipPath></defs>'
             f'<rect {box} fill="#fff"/>'
             f'<g clip-path="url(#mc{rng})"><path d="{OTHER}" fill="#E6E2D6"/>'
             f'<path d="{MY_PEN}" fill="{pen}" stroke="{FOREST}" stroke-width="1.1" stroke-linejoin="round"/>'
-            f'<path d="{MY_BOR}" fill="{bor}" stroke="{FOREST}" stroke-width="1.1" stroke-linejoin="round"/></g>'
+            f'<path d="{MY_BOR}" fill="{bor}" stroke="{FOREST}" stroke-width="1.1" stroke-linejoin="round"/>'
+            + (f'<clipPath id="sab{rng}"><path d="{SABAH_CLIP}"/></clipPath>'
+               f'<path d="{MY_BOR}" fill="{TEAL}" clip-path="url(#sab{rng})"/>'
+               f'<path d="{MY_BOR}" fill="none" stroke="{FOREST}" stroke-width="1.1" stroke-linejoin="round"/>'
+               if rng == "pen_sabah" else "") + '</g>'
             f'<rect {box} fill="none" stroke="{FOREST}" stroke-width="1.4"/></svg>')
 
 
@@ -127,19 +145,33 @@ def guide_svg(word):
             f'stroke-width="1.5" stroke-dasharray="3.5 2.5">{html.escape(word)}</text></svg>')
 
 
+def sci_html(sci):
+    """Italic scientific name; words in brackets, '&' and 'spp.' stay roman."""
+    import re
+    out = []
+    for part in re.split(r"(\([^)]*\)|&|\bspp\.)", sci):
+        if not part:
+            continue
+        if part.startswith("(") or part in ("&", "spp."):
+            out.append(f'<span class="r">{html.escape(part)}</span>')
+        elif part.strip():
+            out.append(f"<i>{html.escape(part.strip())}</i>")
+    return " ".join(out)
+
+
 def animal_page(a, page_no, art, mini=None):
     e = html.escape
-    facts = "".join(f"<li>{PAW}{e(t)}</li>" for t, _ in a["facts"])
+    facts = "".join(f'<li>{PAW}{e(t)} <span class="fid">{page_no}{"abc"[i]}</span></li>' for i, (t, _) in enumerate(a["facts"]))
     dots = "".join(f'<div class="dot"><span style="background:{h}"></span><em>{e(n)}</em></div>' for n, h in a["colours"])
-    mini_html = f'<div class="mini"><img src="{mini}" alt=""></div>' if mini else ""
+    mini_html = ""  # 3.1: no mini colour picture (was only on p6), for consistency
     return f"""
 <section class="page">
   <div class="head">
     <div class="tag"><small>ANIMAL</small><b>{a['n']:02d}</b></div>
     <div class="htxt"><div class="title"{' style="font-size:%dpt"' % (27 if len(a['en']) > 22 else 30) if len(a['en']) > 17 else ''}>{e(a['en'].upper())}</div>
-      <div class="names"><b>Malay:</b> {e(a['ms'])} &nbsp;·&nbsp; <i>{e(a['sci'])}</i></div>
+      <div class="names"><b>Malay:</b> {e(a['ms'])} &nbsp;·&nbsp; {sci_html(a['sci'])}</div>
       <div class="info"><b>Home:</b> {e(a['habitat'])} &nbsp;·&nbsp; <b>Eats:</b> {e(a['eats'])}<br><b>Awake:</b> {e(a['active'])}</div></div>
-    <div class="map"><div class="lbl">WHERE I LIVE</div>{map_svg(a['range'])}<div class="where">{WHERE[a['range']]}</div></div>
+    <div class="map"><div class="lbl">Where I live</div>{map_svg(a['range'])}<div class="where">{WHERE[a['range']]}</div></div>
   </div>
   {trail_svg()}
   <div class="art"><img src="{art}" alt=""></div>
@@ -149,7 +181,7 @@ def animal_page(a, page_no, art, mini=None):
     <div class="card palette"><div class="tab">{BRUSH} Real Colours</div><div class="dots">{dots}</div>{mini_html}</div>
   </div>
   <div class="trace"><label>Trace the name</label>{guide_svg(a['en'])}</div>
-  <div class="foot"><div>Colour · Learn · Protect</div>
+  <div class="foot"><div>Colour · Learn · Explore</div>
     <div>Little Blooms by Legacy · Rainforest Animals of Malaysia · Vol. 3 &nbsp; <span class="pno">{page_no}</span></div></div>
 </section>"""
 

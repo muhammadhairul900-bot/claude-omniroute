@@ -8,6 +8,40 @@ Already done: `02_malayan_tapir.png`, `07_proboscis_monkey.png` (used in the pil
 
 Checklist when choosing a version: correct body shape and markings, no extra legs/toes, no text, closed outlines, white background.
 
+## EDITION 3.1: please re-generate these 4 (the old pictures are wrong)
+
+Upload them with the same file names; the book rebuilds automatically.
+
+### 18. Great Argus (Kuang Raya): old picture is a PEACOCK
+File: `18_great_argus.png`
+```
+Male great argus pheasant (Argusianus argus) displaying: its two very long WINGS spread forward into a huge round fan covered in rows of round eye-spots, small bare head peeking over the top of the fan, NO crest, two very long central tail feathers rising behind, standing on the rainforest floor. Not a peacock. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent thick outlines (about 1 mm), smooth closed shapes, large open areas easy for a 7-year-old to colour, anatomically accurate, no shading, no grey, no hatching, no gradients, no colour, no text, no watermark, no border. Centred with generous white margin, nothing cropped. Only 2-3 simple plants, no busy background.
+```
+
+### 21. Wallace's Flying Frog (Katak Terbang): old picture has bat-like wings
+File: `21_wallaces_flying_frog.png`
+```
+Wallace's flying frog (Rhacophorus nigropalmatus) gliding, seen from above: four very large WEBBED FEET spread wide like parachutes, big round toe pads, small skin flaps on the forearms only, NO wings and NO skin between the legs and body, big eyes, slim body. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent thick outlines (about 1 mm), smooth closed shapes, large open areas easy for a 7-year-old to colour, anatomically accurate, no shading, no grey, no hatching, no gradients, no colour, no text, no watermark, no border. Centred with generous white margin, nothing cropped. Only 2-3 simple plants, no busy background.
+```
+
+### 22. Rajah Brooke's Birdwing (Kupu-kupu Raja Brooke): old picture is a generic butterfly
+File: `22_rajah_brookes_birdwing.png`
+```
+Rajah Brooke's birdwing butterfly (Trogonoptera brookiana) with open wings, seen from above: long narrow POINTED forewings like a bird's wings, a row of large tooth-shaped (triangular) bands across each forewing, rounded hindwings with a band of long patches, slim body, short antennae, no cartoon face. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent thick outlines (about 1 mm), smooth closed shapes, large open areas easy for a 7-year-old to colour, anatomically accurate, no shading, no grey, no hatching, no gradients, no colour, no text, no watermark, no border. Centred with generous white margin, nothing cropped. Only 2-3 simple plants, no busy background.
+```
+
+### 24. Orchid Mantis (Mentadak Orkid): body and legs not clear
+File: `24_orchid_mantis.png`
+```
+Orchid mantis (Hymenopus coronatus) standing on a stem next to one simple orchid flower, side view, the mantis clearly separate from the flower: six legs easy to count, the four walking legs with wide petal-shaped lobes, folded front grabbing legs, triangular head with two eyes, curled-up abdomen. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent thick outlines (about 1 mm), smooth closed shapes, large open areas easy for a 7-year-old to colour, anatomically accurate, no shading, no grey, no hatching, no gradients, no colour, no text, no watermark, no border. Centred with generous white margin, nothing cropped. Only 2-3 simple plants, no busy background.
+```
+
+### Optional: full-colour cover picture (to match Vol. 1 and Vol. 2)
+File: `cover_colour.png` (Portrait 3:4)
+```
+Bright, friendly full-colour children's book illustration of a Malaysian rainforest: a Malayan tiger in front, an orangutan in the trees, a rhinoceros hornbill flying, a baby Malayan tapir with stripes and spots, big green leaves and flowers. Warm, cheerful, painted style. Leave the top third of the picture as soft green leaves for the title. No text, no letters, no watermark.
+```
+
 ## 00. Mascot "Tapi" (baby Malayan tapir)
 File: `00_tapi_mascot.png` · **Ratio: Square**
 
