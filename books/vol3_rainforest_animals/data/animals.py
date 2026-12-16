@@ -45,7 +45,7 @@ ANIMALS = [
         sci="Buceros rhinoceros", range="both",
         habitat="Tall rainforest", eats="Figs and other fruit, small animals", active="Day",
         art="A rhinoceros hornbill perched on a fig branch, side view, curved casque clearly shown.",
-        colours=[("Black", "#1F1F1F"), ("White tail", "#F6F3EA"), ("Red-orange casque", "#E0502A"), ("Yellow", "#F2C14E")],
+        colours=[("Black", "#1F1F1F"), ("White tail, black band", "#F6F3EA"), ("Red-orange casque", "#E0502A"), ("Yellow", "#F2C14E")],
     ),
     dict(
         n=5, slug="sun_bear", en="Sun Bear", ms="Beruang Madu",
@@ -128,7 +128,7 @@ ANIMALS = [
     dict(n=19, slug="blue_crowned_hanging_parrot", en="Blue-crowned Hanging Parrot", ms="Serindit", sci="Loriculus galgulus",
          range="both", habitat="Forest and gardens", eats="Nectar, flowers and fruit", active="Day",
          art="A small hanging parrot hanging upside down from a flowering branch.",
-         colours=[("Green", "#4FA34A"), ("Blue crown", "#2F6DB5"), ("Red throat (male)", "#D63A2F"), ("Red rump", "#C8352E")]),
+         colours=[("Green", "#4FA34A"), ("Blue crown", "#2F6DB5"), ("Red throat (male)", "#D63A2F"), ("Yellow back (male)", "#F2B705"), ("Red rump", "#C8352E")]),
     dict(n=20, slug="reticulated_python", en="Reticulated Python", ms="Ular Sawa Batik", sci="Malayopython reticulatus", range="both",
          habitat="Forest, rivers and even towns", eats="Rats, birds and other animals", active="Mostly night",
          art="A reticulated python coiled on a log by a stream, net-like pattern as closed shapes.",
