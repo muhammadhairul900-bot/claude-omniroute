@@ -214,11 +214,61 @@ def colourize(name, assign, palette):
         near = gap & (ndi.distance_transform_edt(~filled) <= CLOSE[name] + 1)
         rgb[near] = rgb[iy[near], ix[near]]
     rgb[ink] = (27, 27, 27)
+    if assign.get("animal_only", True):        # 3.7: keep the animal only; plants, branches and rocks go
+        hx = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+        drop = {"leaf", "leaf2", "wood", "rafflesia", "stem", "bark"} | set(assign.get("drop", ()))
+        dropc = [hx(palette.get(c) or EXTRA[c]) for c in drop if (palette.get(c) or EXTRA.get(c))]
+        white = np.all(rgb >= 250, axis=2)
+        plant = np.zeros_like(ink)
+        for c in dropc:
+            plant |= np.all(rgb == c, axis=2)
+        fill = ~white & ~ink & ~plant
+        fill = ndi.binary_opening(fill, iterations=1)
+        lab5, n5 = ndi.label(fill)
+        if n5:                                     # small loose bits (berries, petals) are not the animal
+            sz = ndi.sum(np.ones_like(lab5), lab5, index=np.arange(1, n5 + 1))
+            fill = np.isin(lab5, 1 + np.nonzero(sz >= assign.get("min_part", 60))[0])
+        body = ndi.binary_fill_holes(ndi.binary_closing(fill, iterations=assign.get("close", 6)))
+        yy2, xx2 = np.mgrid[:ink.shape[0], :ink.shape[1]]
+        for x0, y0, x1, y1 in assign.get("add", []):    # white parts of the animal open to the paper (a white face)
+            cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+            body |= (((xx2 - cx) / rx) ** 2 + ((yy2 - cy) / ry) ** 2 <= 1) & ~plant
+        for x0, y0, x1, y1 in assign.get("erase", []):  # scenery left over in a box
+            body[max(y0, 0):y1, max(x0, 0):x1] = False
+        for x0, y0, x1, y1 in assign.get("keep", []):   # thin parts drawn only in ink (antennae, whiskers, tail)
+            body[y0:y1, x0:x1] |= ink[y0:y1, x0:x1]
+        near = ndi.binary_dilation(body, iterations=4)
+        keepi = ink & near
+        for x0, y0, x1, y1 in assign.get("erase", []):
+            keepi[max(y0, 0):y1, max(x0, 0):x1] = False
+        out = np.full_like(rgb, 255)
+        sel = body & ~plant
+        out[sel] = rgb[sel]
+        out[keepi] = (27, 27, 27)
+        rgb = out
     img = Image.fromarray(rgb)
     bbox = Image.fromarray(~(np.all(rgb == 255, axis=2)) * np.uint8(255)).getbbox()
     out = ROOT / f"art/colour/{slug(name)}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.crop(bbox).save(out)
+    img = img.crop(bbox)
+    if assign.get("animal_only", True):        # drop small loose bits left from the scenery
+        a = np.array(img)
+        nw = ~np.all(a >= 250, axis=2)
+        labc, nc = ndi.label(nw, structure=np.ones((3, 3)))
+        if nc > 1:
+            sz = ndi.sum(np.ones_like(labc), labc, index=np.arange(1, nc + 1))
+            small = 1 + np.nonzero(sz < assign.get("bits", 0.02) * sz.sum())[0]
+            a[np.isin(labc, small)] = 255
+            img = Image.fromarray(a)
+            img = img.crop(Image.fromarray(~(np.all(a >= 250, axis=2)) * np.uint8(255)).getbbox())
+    if assign.get("erase_out"):                # boxes in the cropped picture's own pixels
+        a = np.array(img)
+        for x0, y0, x1, y1 in assign["erase_out"]:
+            a[y0:y1, x0:x1] = 255
+        img = Image.fromarray(a)
+        bb = Image.fromarray(~(np.all(a == 255, axis=2)) * np.uint8(255)).getbbox()
+        img = img.crop(bb)
+    img.save(out)
     return out
 
 

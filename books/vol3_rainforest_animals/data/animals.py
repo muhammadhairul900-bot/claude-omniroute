@@ -160,7 +160,7 @@ ANIMALS = [
     dict(n=27, slug="flying_dragon", en="Flying Dragon", ms="Cicak Terbang", sci="Draco (several species)", range="both",
          habitat="Rainforest trees", eats="Ants and termites", active="Day",
          art="A flying lizard gliding between two tree trunks with its colourful wing flaps spread.",
-         colours=[("Bark brown", "#8A6A4A"), ("Dark mottled wings", "#43362C"), ("Yellow throat flag (male)", "#F5C518")]),
+         colours=[("Bark brown", "#8B6B4B"), ("Dark mottled wings", "#43362C"), ("Yellow throat flag (male)", "#F5C518")]),
     dict(n=28, slug="dusky_leaf_monkey", en="Dusky Leaf Monkey", ms="Lotong Bercelak", sci="Trachypithecus obscurus",
          range="peninsula", habitat="Forest and parks", eats="Leaves and fruit", active="Day",
          art="A dusky leaf monkey with white 'spectacle' rings round its eyes, mother with bright orange baby.",
