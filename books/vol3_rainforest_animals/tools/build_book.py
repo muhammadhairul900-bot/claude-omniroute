@@ -36,6 +36,8 @@ for kind in ("canva", "colour"):
                 from PIL import ImageFilter
                 im = im.filter(ImageFilter.MinFilter(5))
             im.save(jpg, quality=90, dpi=(300, 300))
+        elif kind == "colour":
+            im.convert("RGB").save(jpg, quality=88, dpi=(300, 300))
         else:
             continue
         html = html.replace(png.as_uri(), jpg.as_uri())

@@ -68,13 +68,13 @@ html, body {{ background: {PAPER}; color: {INK}; font-family: 'Andika', sans-ser
 .facts li svg {{ position: absolute; left: 0; top: 3.5pt; }}
 .tip {{ margin-top: auto; padding-top: 4pt; border-top: 1px dashed {FOREST}; font-size: 11pt; line-height: 1.22; }}
 .tip b {{ color: {FOREST}; }}
-.palette {{ flex: 1; display: flex; gap: 6pt; align-items: center; background: {SAND}; }}
+.palette {{ flex: 1.3; display: flex; gap: 6pt; align-items: center; background: {SAND}; }}
 .dots {{ display: grid; gap: 3.5pt; flex: 1; }}
 .dot {{ display: flex; align-items: center; gap: 5pt; }}
 .dot span {{ flex: none; width: 15pt; height: 15pt; border-radius: 50%; border: 1.5px solid {INK}; }}
 .dot em {{ font-style: normal; font-size: 10.5pt; line-height: 1.08; }}
-.mini {{ width: 24mm; flex: none; display: flex; align-items: center; justify-content: center; }}
-.mini img {{ max-width: 100%; max-height: 30mm; mix-blend-mode: multiply; }}
+.mini {{ width: 31mm; flex: none; display: flex; align-items: center; justify-content: center; }}
+.mini img {{ max-width: 100%; max-height: 29mm; border-radius: 6pt; }}
 
 .trace {{ display: flex; align-items: flex-start; gap: 10pt; margin-top: 6pt; }}
 .trace label {{ font-family: 'Baloo 2'; font-weight: 700; font-size: 12pt; color: {FOREST}; width: 21mm; line-height: 1; margin-top: 13pt; }}
@@ -163,7 +163,7 @@ def animal_page(a, page_no, art, mini=None):
     e = html.escape
     facts = "".join(f'<li>{PAW}{e(t)} <span class="fid">{page_no}{"abc"[i]}</span></li>' for i, (t, _) in enumerate(a["facts"]))
     dots = "".join(f'<div class="dot"><span style="background:{h}"></span><em>{e(n)}</em></div>' for n, h in a["colours"])
-    mini_html = ""  # 3.1: no mini colour picture (was only on p6), for consistency
+    mini_html = f'<div class="mini"><img src="{mini}" alt=""></div>' if mini else ""  # 3.5: coloured reference picture on every animal page
     return f"""
 <section class="page">
   <div class="head">
