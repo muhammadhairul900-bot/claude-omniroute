@@ -34,7 +34,7 @@ MED = {
     "sunda_pangolin": (.52, .42, .60), "lesser_mouse_deer": (.55, .46, .62), "blue_crowned_hanging_parrot": (.52, .60, .42),
     "reticulated_python": (.55, .46, .62), "atlas_moth": (.5, .45, .62), "flying_dragon": (.45, .45, .55),
     "water_monitor": (.55, .45, .62), "large_flying_fox": (.47, .62, .80), "malayan_porcupine": (.62, .48, .62),
-    "clouded_leopard": (.60, .35, .50), "orchid_mantis": (.42, .30, .46), "black_panther": (.34, .30, .46), "proboscis_monkey": (.55, .28, .42),
+    "clouded_leopard": (.60, .35, .50), "orchid_mantis": (.66, .40, .58), "black_panther": (.34, .30, .46), "proboscis_monkey": (.55, .28, .42),
 }
 ZOOM = {"tiger_face": ("malayan_tiger", .66, .27, .18), "pangolin_scales": ("sunda_pangolin", .47, .56, .15),
         "tarsier_eyes": ("western_tarsier", .43, .19, .36), "hornbill_casque": ("rhinoceros_hornbill", .69, .12, .24)}

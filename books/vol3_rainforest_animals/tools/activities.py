@@ -4,15 +4,15 @@ Every activity page is a function returning (html, key). The key feeds the gener
 page 48, so a page and its answers can never drift apart. Every fact an activity relies on is in
 ACT_FACTS with a source; the build stops if an activity uses an animal or a fact that is not there.
 
-Art comes from art/act (made by tools/act_art.py from the 30 Canva drawings). The great argus and
-the flying frog drawings are not used here: both still need to be redrawn.
+Art comes from art/act (made by tools/act_art.py from the 30 Canva drawings), plus the six Tapi poses
+(art/canva/tapi_*.png) for the guide.
 """
 import json
 import random
 from collections import deque
 from pathlib import Path
 
-from extra_pages import page, E, BY_SLUG, PAGE_OF, tapi_says
+from extra_pages import page, E, BY_SLUG, PAGE_OF, tapi_says, art
 from layout import INK, FOREST, GOLD, TEAL, SOFT, PAPER
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -201,7 +201,8 @@ def p35():
     branch = f'<path d="M376 120 C430 110 480 116 520 104" stroke="{INK}" stroke-width="5" fill="none" stroke-linecap="round"/>'
     crowns = _crown(80, 40, 120, 52, 12, 22, 351) + _crown(350, 30, 130, 50, 12, 22, 352) + _crown(620, 40, 120, 52, 12, 22, 353)
     ground = (f'<path d="M0 270 Q120 262 240 270 T480 268 T700 270" fill="none" stroke="{INK}" stroke-width="3"/>'
-              + _fern(250, 270, 50, -1) + _fern(470, 270, 46, 1) + _fern(30, 270, 40, 1))
+              + _fern(250, 270, 50, -1) + _fern(470, 270, 46, 1)
+              + f'<image href="{art("tapi_peek")}" x="8" y="166" width="116" height="102" style="mix-blend-mode:multiply"/>')
     spots = [("atlas_moth", 132, 150, 110, 70), ("colugo", 200, 66, 120, 80), ("large_flying_fox", 478, 108, 60, 82),
              ("sunda_pangolin", 560, 196, 90, 76)]
     shadows = ""
@@ -233,7 +234,7 @@ def p35():
     bottom = box(f"{level(2)} Look through the binoculars. Whose close-up is this?", l2, "flex:1;display:flex;flex-direction:column;margin-top:14pt")
     body = top + bottom
     key = {"Shadows": " · ".join(f"{n}–{l}" for n, l in k1.items()), "Close-ups": " · ".join(f"{n}–{l}" for n, l in k2.items())}
-    return mpage(35, 0, "Tapi's friends are hiding at the forest gate. Can you find them?", body), key
+    return mpage(35, 0, "Tapi is peeking out at the forest gate. Tapi's friends are hiding too: can you find their shadows?", body), key
 
 
 def fig_tree(W, H):
@@ -548,6 +549,9 @@ def p39():
                              for x, y in [(1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7)]) + '</g>'
                    f'<path d="M110 170 q10 -26 34 -14 q16 -18 34 2 q20 0 16 20 Z" fill="#fff" stroke="{INK}" stroke-width="2.4"/>')
             shade, word = "", "DAY"
+            sky += f'<image href="{art("tapi_sleep")}" x="8" y="{H / 2 + 44}" width="184" height="102" style="mix-blend-mode:multiply"/>'
+            trees = _crown(40, H - 95, 56, 34, 9, 15, 391) + _crown(160, H - 105, 56, 34, 9, 15, 393)
+            trunks = f'<path d="M34 {H} V{H - 70} M46 {H} V{H - 70} M154 {H} V{H - 80} M166 {H} V{H - 80}" stroke="{INK}" stroke-width="3" fill="none"/>'
         else:
             sky = (f'<path d="M150 46 A40 40 0 1 0 172 112 A32 32 0 1 1 150 46Z" fill="#fff" stroke="{INK}" stroke-width="2.6"/>'
                    + "".join(f'<path d="M{x} {y} l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="#fff" stroke="{INK}" stroke-width="1.6"/>'
@@ -609,6 +613,7 @@ def p40():
     garden = (f'<div style="display:flex;gap:10pt;align-items:stretch;flex:1;min-height:0">'
               f'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet" style="flex:1.3;height:100%;display:block">'
               f'<path d="M0 250 H400" stroke="{INK}" stroke-width="3"/>{stems}</svg>'
+              f'<img src="{art("tapi_sniff")}" style="height:30mm;align-self:flex-end;mix-blend-mode:multiply" alt="">'
               f'<div style="flex:1;font-size:12pt;line-height:1.5"><b>1.</b> Draw a round middle on top of each stem.<br>'
               f'<b>2.</b> Add five petals around it.<br><b>3.</b> Colour your flowers.</div></div>')
     body = (f'<div style="height:112mm;flex:none">{dot_svg(s)}</div>'
@@ -731,6 +736,7 @@ def forest_svg(W=300, H=980):
                    f'<text x="35" y="{y0 + 50}" text-anchor="middle" font-family="\'Baloo 2\'" font-weight="800" font-size="36" fill="{FOREST}">{L}</text>'
                    f'<text x="72" y="{y0 + 34}" font-family="\'Baloo 2\'" font-weight="800" font-size="19" fill="{FOREST}">{E(a)}</text>'
                    f'<text x="72" y="{y0 + 55}" font-family="Andika" font-size="16" fill="{INK}">{E(b)}</text>')
+    floor += f'<image href="{art("tapi_walk")}" x="{W - 128}" y="{ground - 70}" width="104" height="70" style="mix-blend-mode:multiply"/>'
     seps = "".join(f'<path d="M0 {y} H{W}" stroke="{FOREST}" stroke-width="2.5" stroke-dasharray="10 7"/>' for _, y in bands[:3])
     return (f'<svg viewBox="0 0 {W} {H}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block">'
             f'<clipPath id="fclip"><rect x="0" y="0" width="{W}" height="{H}" rx="16"/></clipPath>'
@@ -752,7 +758,7 @@ def p42():
     lay = {s: fact("layer", s) for s in LAYER_ANIMALS + ["sun_bear"]}
     key = {"Layers": " · ".join(f"{en(s)} {('C or D' if v == 'CD' else v)}" for s, v in lay.items() if s != "sun_bear")
            + " · Bonus: sun bear A and C"}
-    return mpage(42, 3, "Every animal needs a home! Write the letter of the place where each animal spends most of its time.", body), key
+    return mpage(42, 3, "Every animal needs a home! Write the letter of the place where each animal spends most of its time. Can you spot Tapi too?", body), key
 
 
 # --- p43 Word search -------------------------------------------------------------------------------------

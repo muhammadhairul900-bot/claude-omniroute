@@ -64,7 +64,7 @@ def page(title, sub, body, pno):
 
 # --- Mascot: Tapi the tapir calf (Canva line art, optional) -------------------
 def tapi(h="1.6in"):
-    u = art("tapi_mascot")
+    u = art("tapi_stand")
     return f'<div class="thumb" style="height:{h};width:{h}"><img src="{u}" alt=""></div>' if u else ""
 
 
@@ -176,7 +176,7 @@ PROMISES = ["I will never buy anything made from wild animals.", "I will never f
 
 
 def certificate():
-    corners = [("rhinoceros_hornbill", 30, 30), ("malayan_tapir", 646, 30), ("sun_bear", 30, 806), ("proboscis_monkey", 646, 806)]
+    corners = [("rhinoceros_hornbill", 30, 30), ("tapi_happy", 646, 30), ("sun_bear", 30, 806), ("proboscis_monkey", 646, 806)]
     border = "".join(f'<image style="mix-blend-mode:multiply" href="{art(s)}" x="{x}" y="{y}" width="124" height="124"/>' for s, x, y in corners if art(s))
     leaf = ('<path d="M-13 12 C-13 -4 -3 -12 13 -12 C13 4 3 12 -13 12Z" fill="#fff" stroke="{c}" stroke-width="2.4"/>'
             '<path d="M-13 12 L5 -6" stroke="{c}" stroke-width="2"/>').format(c=FOREST)
