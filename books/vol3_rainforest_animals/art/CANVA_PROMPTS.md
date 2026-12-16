@@ -8,6 +8,40 @@ Already done: `02_malayan_tapir.png`, `07_proboscis_monkey.png` (used in the pil
 
 Checklist when choosing a version: correct body shape and markings, no extra legs/toes, no text, closed outlines, white background.
 
+## WAVE 2: Tapi the guide (6 poses)
+
+Tapi must look like a REAL baby tapir: no clothes, no props, no cartoon face. Upload with these exact file names.
+
+### tapi_stand.png · Ratio: Square
+```
+A baby Malayan tapir calf (Tapirus indicus), realistic young animal with a rounded body, short flexible snout, small round ears with pale edges, and clear horizontal rows of white stripes and spots along its body like a watermelon, standing on all four feet in three-quarter view, head turned to look at the viewer, gentle friendly face, no plants. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent thick outlines (about 1 mm), smooth closed shapes, large open areas easy for a 7-year-old to colour, anatomically accurate real animal, no clothes, no hat, not holding anything, no shading, no grey, no hatching, no gradients, no colour, no text, no watermark, no border. Centred with generous white margin, nothing cropped.
+```
+
+### tapi_peek.png · Ratio: Square
+```
+A baby Malayan tapir calf (Tapirus indicus), realistic young animal with a rounded body, short flexible snout, small round ears with pale edges, and clear horizontal rows of white stripes and spots along its body like a watermelon, peeking out from behind one big rainforest leaf, only its head and front feet showing, curious face. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent thick outlines (about 1 mm), smooth closed shapes, large open areas easy for a 7-year-old to colour, anatomically accurate real animal, no clothes, no hat, not holding anything, no shading, no grey, no hatching, no gradients, no colour, no text, no watermark, no border. Centred with generous white margin, nothing cropped.
+```
+
+### tapi_sleep.png · Ratio: Landscape 5:4
+```
+A baby Malayan tapir calf (Tapirus indicus), realistic young animal with a rounded body, short flexible snout, small round ears with pale edges, and clear horizontal rows of white stripes and spots along its body like a watermelon, lying down asleep, legs tucked under, eyes closed, chin resting on the ground, on a small patch of leaf litter. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent thick outlines (about 1 mm), smooth closed shapes, large open areas easy for a 7-year-old to colour, anatomically accurate real animal, no clothes, no hat, not holding anything, no shading, no grey, no hatching, no gradients, no colour, no text, no watermark, no border. Centred with generous white margin, nothing cropped.
+```
+
+### tapi_sniff.png · Ratio: Square
+```
+A baby Malayan tapir calf (Tapirus indicus), realistic young animal with a rounded body, short flexible snout, small round ears with pale edges, and clear horizontal rows of white stripes and spots along its body like a watermelon, stretching its snout up to sniff one simple flower on a tall stem, standing side view. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent thick outlines (about 1 mm), smooth closed shapes, large open areas easy for a 7-year-old to colour, anatomically accurate real animal, no clothes, no hat, not holding anything, no shading, no grey, no hatching, no gradients, no colour, no text, no watermark, no border. Centred with generous white margin, nothing cropped.
+```
+
+### tapi_walk.png · Ratio: Landscape 5:4
+```
+A baby Malayan tapir calf (Tapirus indicus), realistic young animal with a rounded body, short flexible snout, small round ears with pale edges, and clear horizontal rows of white stripes and spots along its body like a watermelon, walking calmly in side view, one front foot lifted, no plants. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent thick outlines (about 1 mm), smooth closed shapes, large open areas easy for a 7-year-old to colour, anatomically accurate real animal, no clothes, no hat, not holding anything, no shading, no grey, no hatching, no gradients, no colour, no text, no watermark, no border. Centred with generous white margin, nothing cropped.
+```
+
+### tapi_happy.png · Ratio: Square
+```
+A baby Malayan tapir calf (Tapirus indicus), realistic young animal with a rounded body, short flexible snout, small round ears with pale edges, and clear horizontal rows of white stripes and spots along its body like a watermelon, trotting happily in a playful bouncy step, three-quarter view, ears up, no plants. Children's colouring book page. Clean vector line art, pure black outlines on a pure white background, consistent thick outlines (about 1 mm), smooth closed shapes, large open areas easy for a 7-year-old to colour, anatomically accurate real animal, no clothes, no hat, not holding anything, no shading, no grey, no hatching, no gradients, no colour, no text, no watermark, no border. Centred with generous white margin, nothing cropped.
+```
+
 ## EDITION 3.1: please re-generate these 4 (the old pictures are wrong)
 
 Upload them with the same file names; the book rebuilds automatically.
@@ -42,7 +76,7 @@ File: `cover_colour.png` (Portrait 3:4)
 Bright, friendly full-colour children's book illustration of a Malaysian rainforest: a Malayan tiger in front, an orangutan in the trees, a rhinoceros hornbill flying, a baby Malayan tapir with stripes and spots, big green leaves and flowers. Warm, cheerful, painted style. Leave the top third of the picture as soft green leaves for the title. No text, no letters, no watermark.
 ```
 
-## 00. Mascot "Tapi" (baby Malayan tapir)
+## 00. Mascot "Tapi" (OLD prompt, replaced by WAVE 2 above)
 File: `00_tapi_mascot.png` · **Ratio: Square**
 
 ```
