@@ -85,7 +85,7 @@ def fact(kind, slug):
 # --- Small shared pieces ---------------------------------------------------------------------------
 LEAF = ('<svg viewBox="0 0 20 20" width="13" height="13" style="display:block"><path d="M3 17 C3 7 9 3 17 3 C17 11 13 17 3 17Z" '
         f'fill="{GOLD}" stroke="{FOREST}" stroke-width="1.6"/><path d="M3 17 L12 8" stroke="{FOREST}" stroke-width="1.4"/></svg>')
-AGES = {1: "Ages 4–6", 2: "Ages 6–8", 3: "Ages 8–10"}
+AGES = {1: "Sprout", 2: "Explorer", 3: "Ranger"}
 
 
 def level(n):
@@ -96,6 +96,55 @@ def level(n):
 
 def titled(title, n):
     return f'{E(title)} <span style="font-size:0;vertical-align:middle">&nbsp;</span>{level(n)}'
+
+
+def progress(stop):
+    """Tapi's Ranger Trail: 11 leaves on a winding path; the current stop is gold and bigger."""
+    x0, x1 = 232, 640
+    xs = [x0 + i * (x1 - x0) / 10 for i in range(11)]
+    path = "M" + " ".join(f"{x:.0f},{17 + (4 if i % 2 else -4)}" for i, x in enumerate(xs))
+    leaves = ""
+    for i, x in enumerate(xs, 1):
+        y = 17 + (4 if (i - 1) % 2 else -4)
+        s = 1.25 if i == stop else .8
+        fill = GOLD if i == stop else "#fff"
+        leaves += (f'<g transform="translate({x:.0f} {y}) scale({s})"><path d="M-9 8 C-9 -3 -2 -8 9 -8 C9 3 2 8 -9 8Z" fill="{fill}" '
+                   f'stroke="{FOREST}" stroke-width="2"/><path d="M-9 8 L4 -4" stroke="{FOREST}" stroke-width="1.6"/></g>')
+    return (f'<svg class="trail" viewBox="0 0 740 34" width="100%" style="height:24pt;margin:5pt 0 1pt">'
+            f'<text x="2" y="23" font-family="\'Baloo 2\'" font-weight="800" font-size="17" fill="{FOREST}">TAPI\'S RANGER TRAIL</text>'
+            f'<text x="738" y="23" text-anchor="end" font-family="\'Baloo 2\'" font-weight="800" font-size="16" fill="{FOREST}">Stop {stop} of 11</text>'
+            f'<path d="{path}" fill="none" stroke="{FOREST}" stroke-width="2" stroke-dasharray="5 5"/>{leaves}</svg>')
+
+
+MISSIONS = {35: (1, "Shadows at the Forest Gate"), 36: (2, "Count at the Fig Tree"), 37: (3, "Pangolin's Supper"),
+            38: (4, "Lunchtime in the Forest"), 39: (5, "Day Shift, Night Shift"), 40: (6, "Who's Hiding in the Mist?"),
+            41: (7, "Fix the Torn Photos"), 42: (8, "Find Everyone a Home"), 43: (9, "Ranger's Name Hunt"),
+            44: (10, "Dad Hornbill's Figs"), 45: (11, "Forest Champions")}
+TIPS = {
+    35: "Ask: How did you know which shadow it was? Look at the wings, tail and feet together.",
+    36: "Count together. Point to each animal once, then colour one stone for it.",
+    37: "Ask: Which way did you turn? Why not the other path? Trying again after a dead end is what explorers do.",
+    38: "Ask: Which animal eats more than one food? Which food do two animals share?",
+    39: "Ask: What do night animals need to find food in the dark?",
+    40: "Let your child count the dots out loud. Then ask: What colours do you think it really is?",
+    41: "Ask: What is the same on both sides? Try holding a small mirror on the middle line.",
+    42: "Ask: Why might a tarsier live low down and an orangutan high up?",
+    43: "Say each word together first. Ask which letter it starts with, then hunt for that letter.",
+    44: "This maze is hard. Praise careful work, like tracing the path with a finger before drawing.",
+    45: "Ask: Which record surprised you most? Then visit that animal's page together.",
+}
+
+
+def mpage(pno, lv, sub, body):
+    """An activity page: mission title, level badge, the trail progress strip and a grown-up tip."""
+    stop, name = MISSIONS[pno]
+    title = titled(name, lv) if lv else E(name)
+    tip = (f'<div style="flex:none;margin-top:8pt;border:1.6px dashed {TEAL};border-radius:10pt;padding:3pt 10pt;font-size:10pt;line-height:1.3">'
+           f'<b style="color:{TEAL};font-family:\'Baloo 2\'">Grown-up tip:</b> {E(TIPS[pno])}</div>')
+    foot = (f'<div class="foot"><div>Colour · Learn · Explore</div>'
+            f'<div>Little Blooms by Legacy · Rainforest Animals of Malaysia · Vol. 3 &nbsp; <span class="pno">{pno}</span></div></div>')
+    return (f'<section class="page"><div class="ptitle">{title}</div><div class="psub">{sub}</div>{progress(stop)}'
+            f'<div class="body">{body}{tip}</div>{foot}</section>')
 
 
 def box(tab, inner, style=""):
@@ -143,45 +192,116 @@ CLOSE = [("tiger_face", "malayan_tiger"), ("pangolin_scales", "sunda_pangolin"),
 
 
 def p35():
-    l1, k1 = match_rows([(s, pic(f"sil_{s}", "46mm", "25mm")) for s in SHADOWS],
-                        [(s, pic(f"iso_{s}", "46mm", "25mm")) for s in SHADOWS], seed=35)
-    l2, k2 = match_rows([(s, med(s, "25mm", img(f"zoom_{z}"))) for z, s in CLOSE],
-                        [(s, name_tag(en(s))) for _, s in CLOSE], seed=53)
-    body = (box(f"{level(1)} Match each shadow to its animal", l1, "flex:1;display:flex;flex-direction:column")
-            + box(f"{level(2)} Whose close-up is this? Match it to the name", l2, "flex:1;display:flex;flex-direction:column;margin-top:15pt"))
+    # --- Sprout: four shadows hidden in a dusk forest strip, matched to four ranger photos.
+    W, H = 700, 300
+    trees = ""
+    for tx in (120, 360, 600):
+        trees += f'<path d="M{tx - 16} {H} V70 M{tx + 16} {H} V70" stroke="{INK}" stroke-width="3" fill="none"/>'
+        trees += "".join(f'<path d="M{tx + 16 * s} {y} q{8 * s} -6 {4 * s} -14" stroke="{INK}" stroke-width="2" fill="none"/>' for s in (-1, 1) for y in (150, 230))
+    branch = f'<path d="M376 120 C430 110 480 116 520 104" stroke="{INK}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    crowns = _crown(80, 40, 120, 52, 12, 22, 351) + _crown(350, 30, 130, 50, 12, 22, 352) + _crown(620, 40, 120, 52, 12, 22, 353)
+    ground = (f'<path d="M0 270 Q120 262 240 270 T480 268 T700 270" fill="none" stroke="{INK}" stroke-width="3"/>'
+              + _fern(250, 270, 50, -1) + _fern(470, 270, 46, 1) + _fern(30, 270, 40, 1))
+    spots = [("atlas_moth", 132, 150, 110, 70), ("colugo", 200, 66, 120, 80), ("large_flying_fox", 478, 108, 60, 82),
+             ("sunda_pangolin", 560, 196, 90, 76)]
+    shadows = ""
+    for i, (s, x, y, w, h) in enumerate(spots, 1):
+        shadows += (f'<image href="{img("sil_" + s)}" x="{x}" y="{y}" width="{w}" height="{h}" style="mix-blend-mode:multiply"/>'
+                    f'<circle cx="{x + 4}" cy="{y + 4}" r="15" fill="{GOLD}" stroke="{INK}" stroke-width="2.4"/>'
+                    f'<text x="{x + 4}" y="{y + 4}" dy=".36em" text-anchor="middle" font-family="\'Baloo 2\'" font-weight="800" font-size="19">{i}</text>')
+    scene = (f'<svg viewBox="0 0 {W} {H}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block">'
+             f'<clipPath id="c35"><rect width="{W}" height="{H}" rx="14"/></clipPath><g clip-path="url(#c35)">{trees}{branch}{crowns}{ground}{shadows}</g>'
+             f'<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="14" fill="none" stroke="{INK}" stroke-width="2.5"/></svg>')
+    order = SHADOWS[:]
+    random.Random(35).shuffle(order)
+    photos = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:3pt">'
+                     f'<div style="border:2px solid {INK};background:#fff;padding:4pt 4pt 10pt;transform:rotate({r}deg);box-shadow:3px 3px 0 #D9D9D9">'
+                     f'{pic("iso_" + s, "34mm", "22mm")}</div><b style="font-family:\'Baloo 2\';font-size:15pt;color:{FOREST}">{LETTERS[i]}</b></div>'
+                     for i, (s, r) in enumerate(zip(order, (-3, 2, -2, 3))))
+    k1 = {i: LETTERS[order.index(s)] for i, (s, *_) in enumerate(spots, 1)}
+    top = box(f"{level(1)} Find 4 shadows in the forest. Draw a line from each shadow to its photo",
+              f'<div style="height:62mm">{scene}</div><div style="display:flex;justify-content:space-around;margin-top:6pt">{photos}</div>',
+              "flex:none")
+    # --- Explorer: close-ups seen through binoculars.
+    def bino(z):
+        return (f'<svg viewBox="0 0 160 96" style="width:40mm;height:24mm;flex:none;display:block"><defs><clipPath id="b{z}">'
+                f'<circle cx="50" cy="48" r="44"/><circle cx="110" cy="48" r="44"/></clipPath></defs>'
+                f'<image href="{img("zoom_" + z)}" x="20" y="-12" width="120" height="120" clip-path="url(#b{z})" preserveAspectRatio="xMidYMid slice"/>'
+                f'<circle cx="50" cy="48" r="44" fill="none" stroke="{FOREST}" stroke-width="4"/><circle cx="110" cy="48" r="44" fill="none" stroke="{FOREST}" stroke-width="4"/>'
+                f'<rect x="68" y="6" width="24" height="14" rx="5" fill="#fff" stroke="{FOREST}" stroke-width="3"/></svg>')
+    l2, k2 = match_rows([(s, bino(z)) for z, s in CLOSE], [(s, name_tag(en(s))) for _, s in CLOSE], seed=53)
+    bottom = box(f"{level(2)} Look through the binoculars. Whose close-up is this?", l2, "flex:1;display:flex;flex-direction:column;margin-top:14pt")
+    body = top + bottom
     key = {"Shadows": " · ".join(f"{n}–{l}" for n, l in k1.items()), "Close-ups": " · ".join(f"{n}–{l}" for n, l in k2.items())}
-    return page("Shadows &amp; Close-ups", "Draw a line from each dot on the left to the matching dot on the right.", body, 35), key
+    return mpage(35, 0, "Tapi's friends are hiding at the forest gate. Can you find them?", body), key
+
+
+def fig_tree(W, H):
+    """A big fig tree for the counting page: trunk with buttress roots, branches, a leafy crown and figs."""
+    k = f'fill="#fff" stroke="{INK}" stroke-width="3.2" stroke-linejoin="round"'
+    trunk = (f'<path d="M{W / 2 - 46} {H - 40} C{W / 2 - 40} {H - 160} {W / 2 - 34} {H - 300} {W / 2 - 30} 200 L{W / 2 + 30} 200 '
+             f'C{W / 2 + 34} {H - 300} {W / 2 + 40} {H - 160} {W / 2 + 46} {H - 40} '
+             f'C{W / 2 + 70} {H - 30} {W / 2 + 110} {H - 22} {W / 2 + 130} {H - 18} L{W / 2 - 130} {H - 18} '
+             f'C{W / 2 - 110} {H - 22} {W / 2 - 70} {H - 30} {W / 2 - 46} {H - 40}Z" {k}/>')
+    bark = "".join(f'<path d="M{W / 2 + dx} {y} q4 18 0 36" stroke="{INK}" stroke-width="2" fill="none"/>'
+                   for dx, y in [(-14, 250), (10, 300), (-6, 360), (14, 410), (-16, 440)])
+    branches = (f'<path d="M{W / 2 - 20} 230 C{W / 2 - 90} 220 {W / 2 - 170} 230 {W / 2 - 250} 212" stroke="{INK}" stroke-width="12" fill="none" stroke-linecap="round"/>'
+                f'<path d="M{W / 2 - 20} 230 C{W / 2 - 90} 220 {W / 2 - 170} 230 {W / 2 - 250} 212" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>'
+                f'<path d="M{W / 2 + 20} 214 C{W / 2 + 90} 204 {W / 2 + 170} 214 {W / 2 + 250} 196" stroke="{INK}" stroke-width="12" fill="none" stroke-linecap="round"/>'
+                f'<path d="M{W / 2 + 20} 214 C{W / 2 + 90} 204 {W / 2 + 170} 214 {W / 2 + 250} 196" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>')
+    crown = (_crown(W / 2 - 200, 110, 140, 70, 13, 22, 361) + _crown(W / 2 + 200, 100, 140, 70, 13, 22, 362)
+             + _crown(W / 2, 80, 170, 78, 15, 24, 363))
+    figs = "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="#fff" stroke="{INK}" stroke-width="2.4"/>'
+                   for x, y in [(160, 140), (240, 160), (300, 120), (420, 140), (470, 112), (560, 150), (610, 120), (360, 150)])
+    ground = (f'<path d="M0 {H - 18} H{W}" stroke="{INK}" stroke-width="3"/>' + _fern(70, H - 18, 48, 1) + _fern(W - 70, H - 18, 48, -1))
+    return trunk + bark + branches + crown + figs + ground
 
 
 # --- p36 Count the animals (I-spy) -----------------------------------------------------------------
 COUNTS = [("atlas_moth", 3), ("rajah_brookes_birdwing", 5), ("colugo", 2), ("sunda_pangolin", 4), ("large_flying_fox", 6)]
 
 
+# (x, y, w, h) slots in a 700 x 520 scene: bats hang under the branches, butterflies fly, colugos cling to the
+# trunk, pangolins walk on the ground.
+COUNT_SLOTS = {
+    "large_flying_fox": [(110, 224, 46, 62), (190, 228, 46, 62), (258, 232, 46, 62), (412, 214, 46, 62), (482, 216, 46, 62), (548, 208, 46, 62)],
+    "rajah_brookes_birdwing": [(20, 300, 90, 52), (600, 290, 90, 52), (150, 330, 86, 50), (470, 330, 90, 52), (20, 20, 90, 52)],
+    "atlas_moth": [(600, 20, 90, 54), (566, 372, 90, 54), (110, 432, 80, 50)],
+    "colugo": [(240, 300, 84, 58), (376, 340, 84, 58)],
+    "sunda_pangolin": [(30, 446, 66, 56), (196, 448, 66, 56), (438, 448, 66, 56), (610, 446, 66, 56)],
+}
+
+
 def p36():
-    rnd = random.Random(36)
-    items = [s for s, k in COUNTS for _ in range(k)]
-    rnd.shuffle(items)
-    cols, rows = 5, 5
-    cells = rnd.sample(range(cols * rows), len(items))
-    placed = ""
-    for s, c in zip(items, cells):
-        cx, cy = c % cols, c // cols
-        w = 15.5 if s in ("large_flying_fox",) else 17.5
-        x = cx * 20 + 1.5 + rnd.uniform(0, 20 - w - 3)
-        y = cy * 20 + 1.5 + rnd.uniform(0, 3)
-        placed += (f'<img src="{img("iso_" + s)}" style="position:absolute;left:{x:.1f}%;top:{y:.1f}%;width:{w}%;height:16%;'
-                   f'object-fit:contain;mix-blend-mode:multiply" alt="">')
-    assert sorted(items) == sorted(s for s, k in COUNTS for _ in range(k))
-    scene = f'<div style="position:relative;flex:1;min-height:0;border:2px solid {FOREST};border-radius:16px;background:#fff">{placed}</div>'
-    tally = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:3pt">{pic("iso_" + s, "26mm", "15mm")}'
-                    f'<div style="font-size:10pt;text-align:center;line-height:1.05;height:2.1em">{E(en(s))}</div><div class="wb"></div></div>'
-                    for s, _ in COUNTS)
+    W, H = 700, 520
+    placed, boxes = "", []
+    for s, k in COUNTS:
+        slots = COUNT_SLOTS[s]
+        assert len(slots) == k, s
+        for x, y, w, h in slots:
+            placed += f'<image href="{img("iso_" + s)}" x="{x}" y="{y}" width="{w}" height="{h}" style="mix-blend-mode:multiply"/>'
+            boxes.append((x, y, x + w, y + h))
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1:]:
+            assert a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1], f"animals overlap: {a} {b}"
+    scene = (f'<svg viewBox="0 0 {W} {H}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block">'
+             f'<clipPath id="c36"><rect width="{W}" height="{H}" rx="14"/></clipPath><g clip-path="url(#c36)">{fig_tree(W, H)}{placed}</g>'
+             f'<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="14" fill="none" stroke="{INK}" stroke-width="2.5"/></svg>')
+    stones = "".join(f'<circle cx="{14 + i * 27}" cy="13" r="11" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+                     f'<text x="{14 + i * 27}" y="13" dy=".36em" text-anchor="middle" font-family="Andika" font-size="11" fill="{SOFT}">{i + 1}</text>'
+                     for i in range(10))
+    track = "".join(f'<div style="display:flex;align-items:center;gap:6pt;height:11mm">{pic("iso_" + s, "16mm", "10mm")}'
+                    f'<div style="width:36mm;font-size:10.5pt;line-height:1.05">{E(en(s))}</div>'
+                    f'<svg viewBox="0 0 280 26" style="height:9mm;flex:1;display:block">{stones}</svg></div>' for s, _ in COUNTS)
     total = sum(k for _, k in COUNTS)
-    body = (scene + f'<div style="display:flex;justify-content:space-between;margin-top:9pt">{tally}</div>'
-            + box(f"{level(2)} Bonus", f'<div style="display:flex;align-items:center;gap:10pt"><div style="font-size:13pt;flex:1">'
-                  f'How many animals are there altogether?</div><div class="wb"></div></div>', "margin-top:13pt;flex:none"))
-    key = {"Count": " · ".join(f"{en(s)} {k}" for s, k in COUNTS) + f" · Bonus: {total} altogether"}
-    return page(titled("Count the Rainforest Animals", 1), "Find every animal in the big box. Count each kind and write the number.", body, 36), key
+    most = max(COUNTS, key=lambda c: c[1])
+    assert sum(1 for _, k in COUNTS if k == most[1]) == 1
+    body = (f'<div style="flex:1;min-height:0">{scene}</div>'
+            + box(f"{level(1)} Colour one stone for each animal you find", track, "flex:none;margin-top:13pt")
+            + box(f"{level(2)} Bonus", f'<div style="display:flex;align-items:center;gap:10pt"><div style="font-size:12.5pt;flex:1">'
+                  f'How many animals altogether? Which animal did you find the most?</div><div class="wb"></div></div>', "margin-top:13pt;flex:none"))
+    key = {"Count": " · ".join(f"{en(s)} {k}" for s, k in COUNTS) + f" · Bonus: {total} altogether; most: {en(most[0])}"}
+    return mpage(36, 0, "Lots of animals visit the fig tree. Find them all and count each kind.", body), key
 
 
 # --- Mazes -------------------------------------------------------------------------------------------
@@ -229,7 +349,7 @@ def branches(walls, path):
     return sum(1 for c in path[1:-1] if 4 - len(walls[c]) > 2)
 
 
-def maze_svg(walls, n, size, path=None, start_icon="", goal_icon="", wall=7):
+def maze_svg(walls, n, size, path=None, start_icon="", goal_icon="", wall=7, deco="", pad_k=1.3):
     c = size / n
     lines = ""
     for (x, y), w in walls.items():
@@ -246,9 +366,9 @@ def maze_svg(walls, n, size, path=None, start_icon="", goal_icon="", wall=7):
     if path:
         pts = " ".join(f"{(x + .5) * c:.1f},{(y + .5) * c:.1f}" for x, y in path)
         sol = f'<polyline points="{c / 2:.1f},{-c / 2:.1f} {pts} {size - c / 2:.1f},{size + c / 2:.1f}" fill="none" stroke="#D3302F" stroke-width="{c * .22:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
-    pad = c * 1.3
+    pad = c * pad_k
     return (f'<svg viewBox="{-pad:.1f} {-pad:.1f} {size + 2 * pad:.1f} {size + 2 * pad:.1f}" width="100%" height="100%" style="display:block">'
-            f'{start_icon}{goal_icon}<path d="{lines}" fill="none" stroke="{INK}" stroke-width="{wall}" stroke-linecap="round"/>{sol}</svg>')
+            f'{deco}{start_icon}{goal_icon}<path d="{lines}" fill="none" stroke="{INK}" stroke-width="{wall}" stroke-linecap="round"/>{sol}</svg>')
 
 
 def arrow_in(x, y, size):
@@ -271,7 +391,15 @@ def nest_tree(x, y, s):
             f'<path d="M{x:.1f} {y + s * .1:.1f} v{s * .3:.1f}" stroke="{INK}" stroke-width="5"/>')
 
 
-def maze_page(n, seed, maxb, title, lv, sub, start_html, goal_draw, pno, story):
+def ant(x, y, s):
+    k = f'fill="{INK}"'
+    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({s:.2f})"><ellipse cx="-7" cy="0" rx="4" ry="3.4" {k}/><ellipse cx="0" cy="0" rx="3" ry="2.6" {k}/>'
+            f'<ellipse cx="8" cy="0" rx="5.4" ry="4.2" {k}/>'
+            + "".join(f'<path d="M0 0 l{dx} {dy}" stroke="{INK}" stroke-width="1.4"/>' for dx, dy in [(-5, 6), (0, 7), (5, 6), (-5, -6), (0, -7), (5, -6)])
+            + f'<path d="M-9 -2 l-4 -5 M-8 -3 l0 -6" stroke="{INK}" stroke-width="1.3" fill="none"/></g>')
+
+
+def maze_page(n, seed, maxb, pno, lv, sub, start_html, goal_draw, story, deco=None, pad_k=1.3):
     for s in range(seed, seed + 400):
         walls = make_maze(n, s)
         path = solve(walls, n, (0, 0), (n - 1, n - 1))
@@ -282,25 +410,62 @@ def maze_page(n, seed, maxb, title, lv, sub, start_html, goal_draw, pno, story):
     size = 600
     c = size / n
     goal = goal_draw(size - c / 2, size + c * .1, c)
-    svg = maze_svg(walls, n, size, start_icon=arrow_in(c / 2, 0, c * 1.1), goal_icon=goal, wall=max(5, 9 - n // 3))
+    extra, key_extra = deco(walls, path, size, c) if deco else ("", {})
+    kw = dict(start_icon=arrow_in(c / 2, 0, c * 1.1), goal_icon=goal, wall=max(5, 9 - n // 3), deco=extra, pad_k=pad_k)
+    svg = maze_svg(walls, n, size, **kw)
     body = (f'<div style="display:flex;align-items:center;gap:10pt;flex:none">{start_html}'
             f'<p class="txt" style="flex:1;margin:0">{story}</p></div>'
             f'<div style="flex:1;min-height:0;display:flex;justify-content:center;margin-top:6pt"><div style="height:100%;aspect-ratio:1">{svg}</div></div>')
-    key = maze_svg(walls, n, size, path=path, start_icon=arrow_in(c / 2, 0, c * 1.1), goal_icon=goal, wall=max(5, 9 - n // 3))
-    return page(titled(title, lv), sub, body, pno), {"maze": key}
+    key = {"maze": maze_svg(walls, n, size, path=path, **kw)}
+    key.update(key_extra)
+    return mpage(pno, lv, sub, body), key
+
+
+def floor_deco(walls, path, size, c):
+    """Forest-floor frame for the pangolin maze, plus ants: 5 on the right path and 3 in dead ends."""
+    rnd = random.Random(370)
+    on = path[1:-1]
+    pick = [on[round(i * (len(on) - 1) / 4)] for i in range(5)]
+    off = [cell for cell in walls if cell not in path]
+    rnd.shuffle(off)
+    ants = "".join(ant((x + .5) * c, (y + .5) * c, c / 46) for x, y in pick + off[:3])
+    p = c * 1.3
+    frame = (_fern(-p * .55, size + p * .95, p * 1.1, 1) + _fern(size + p * .55, size + p * .95, p * 1.1, -1)
+             + _fern(-p * .55, p * 1.4, p * .9, 1) + _fern(size + p * .55, p * 1.4, p * .9, -1)
+             + f'<g transform="translate({size * .3:.0f} {size + p * .62:.0f})"><rect x="0" y="-16" width="{size * .3:.0f}" height="32" rx="16" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+             f'<ellipse cx="{size * .3:.0f}" cy="0" rx="10" ry="16" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+             f'<path d="M30 -6 h60 M70 6 h70" stroke="{INK}" stroke-width="2" fill="none"/></g>')
+    return frame + ants, {"ants": f"{len(pick)} ants on the right path"}
+
+
+def tree_deco(walls, path, size, c):
+    """The hornbill maze sits inside a tall fig tree: crown above, bark at the sides, figs in some cells."""
+    rnd = random.Random(440)
+    p = c * 2.2
+    crown = "".join(_crown(x, -p * .62, size * .2, p * .4, 10, c * .7, 441 + i) for i, x in enumerate((size * .12, size * .5, size * .88)))
+    bark = "".join(f'<path d="M{xx:.0f} {y:.0f} q{6 * sgn} 20 0 40" stroke="{INK}" stroke-width="3" fill="none"/>'
+                   for sgn, xx in ((1, -p * .55), (-1, size + p * .55)) for y in range(int(size * .1), int(size), 90))
+    sides = (f'<path d="M{-p * .3:.0f} {-p * .2:.0f} V{size + p * .6:.0f} M{size + p * .3:.0f} {-p * .2:.0f} V{size + p * .6:.0f}" '
+             f'stroke="{INK}" stroke-width="4" fill="none"/>')
+    cells = [cell for cell in walls if cell not in ((0, 0), (len(walls) ** .5 - 1,) * 2)]
+    rnd.shuffle(cells)
+    figs = "".join(f'<circle cx="{(x + .5) * c:.1f}" cy="{(y + .5) * c:.1f}" r="{c * .16:.1f}" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+                   f'<circle cx="{(x + .5) * c:.1f}" cy="{(y + .5) * c:.1f}" r="{c * .04:.1f}" fill="{INK}"/>' for x, y in cells[:14])
+    return crown + bark + sides + figs, {}
 
 
 def p37():
-    return maze_page(6, 3700, 3, "Maze: Pangolin's Supper", 1, "Start at the green arrow. Find the way to the termite mound.",
-                     pic("iso_sunda_pangolin", "34mm", "26mm"), lambda x, y, c: termite_mound(x, y + c * .9, c * 1.1), 37,
-                     "The Sunda pangolin eats <b>ants and termites</b>. It is hungry! Help it walk to the termite mound.")
+    return maze_page(6, 3700, 3, 37, 1, "Start at the green arrow. Find the way to the termite mound.",
+                     pic("iso_sunda_pangolin", "44mm", "34mm"), lambda x, y, c: termite_mound(x, y + c * .9, c * 1.1),
+                     "The Sunda pangolin eats <b>ants and termites</b>. It is hungry! Help it walk to the termite mound. "
+                     "<b>Ranger bonus:</b> count the ants you pass on the right path.", deco=floor_deco)
 
 
 def p44():
-    return maze_page(12, 4400, 99, "Maze: Dad Hornbill's Figs", 3, "Start at the green arrow. Find the way to the nest hole in the tree.",
-                     med("rhinoceros_hornbill", "26mm"), lambda x, y, c: nest_tree(x, y + c * .55, c * 1.2), 44,
+    return maze_page(12, 4400, 99, 44, 3, "Start at the green arrow. Find the way to the nest hole in the tree.",
+                     med("rhinoceros_hornbill", "26mm"), lambda x, y, c: nest_tree(x, y + c * .55, c * 1.2),
                      "Mum hornbill stays sealed inside a tree hole with her eggs. Dad brings her <b>figs</b> through a small slit. "
-                     "Help Dad find the way!")
+                     "Help Dad find the way down the fig tree!", deco=tree_deco, pad_k=2.2)
 
 
 # --- p38 Who Eats What? ------------------------------------------------------------------------------
@@ -331,14 +496,21 @@ EATERS = ["rhinoceros_hornbill", "sunda_pangolin", "blue_crowned_hanging_parrot"
 
 
 def p38():
-    head = '<div></div>' + "".join(f'<div style="display:flex;flex-direction:column;align-items:center"><div style="width:15mm;height:15mm">{food_icon(f)}</div>'
-                                   f'<div style="font-size:10pt;font-weight:700;text-align:center;line-height:1;height:2em">{t}</div></div>' for f, t in FOODS)
-    rows = ""
-    for s in EATERS:
-        rows += (f'<div style="display:flex;align-items:center;gap:6pt;border-top:1.5px dashed #BDBDBD">{med(s, "19mm")}{name_tag(en(s), 12)}</div>'
-                 + "".join(f'<div style="display:flex;align-items:center;justify-content:center;border-top:1.5px dashed #BDBDBD"><div class="tick"></div></div>' for _ in FOODS))
-    grid = (f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:62mm repeat(6,1fr);grid-template-rows:auto repeat(6,minmax(0,1fr));'
-            f'column-gap:2pt">{head}{rows}</div>')
+    order = EATERS[:]
+    random.Random(38).shuffle(order)
+    vine = "".join(_leaf(20 + i * 52, 6 + (i % 2) * 6, 26, 70 + (i % 3) * 20) for i in range(14))
+    grass = "".join(f'<path d="M{x} 40 q3 -16 8 -22 M{x + 8} 40 q2 -12 -2 -20" stroke="{INK}" stroke-width="2" fill="none"/>' for x in range(10, 720, 38))
+    stations = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:2pt">'
+                       f'<div style="width:22mm;height:22mm;border:2px solid {FOREST};border-radius:12pt;background:#fff;padding:3mm">{food_icon(f)}</div>'
+                       f'<div style="font-size:10.5pt;font-weight:700;text-align:center;line-height:1;height:2em">{t}</div>{DOT}</div>' for f, t in FOODS)
+    eaters = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:3pt">{DOT}{med(s, "26mm")}'
+                     f'<div style="text-align:center;height:2.2em;line-height:1.05">{name_tag(en(s), 11.5)}</div></div>' for s in order)
+    scene = (f'<div class="box" style="flex:1;min-height:0;background:#fff;padding:0;display:flex;flex-direction:column;overflow:hidden">'
+             f'<svg viewBox="0 0 740 40" style="width:100%;height:12mm;display:block;flex:none">{vine}</svg>'
+             f'<div style="display:flex;justify-content:space-around;flex:none;padding:0 6pt">{stations}</div>'
+             f'<div style="flex:1;min-height:14mm"></div>'
+             f'<div style="display:flex;justify-content:space-around;flex:none;padding:0 6pt">{eaters}</div>'
+             f'<svg viewBox="0 0 740 40" style="width:100%;height:10mm;display:block;flex:none">{grass}</svg></div>')
     chain = "".join(
         (f'<div style="display:flex;flex-direction:column;align-items:center"><div style="width:15mm;height:15mm">{food_icon(i)}</div>'
          f'<div style="font-size:10.5pt">{t}</div></div>' if i else
@@ -346,14 +518,14 @@ def p38():
         + ('<div style="width:22mm;height:12mm;border:2px dashed #9A9A9A;border-radius:8pt"></div>' if i else "")
         for i, t in [("flower", "flower"), ("insect", "insect"), (None, "")])
     bonus = box(f"{level(3)} Bonus food chain", f'<div style="display:flex;align-items:center;justify-content:space-around">{chain}</div>'
-                f'<div style="font-size:10.5pt;margin-top:3pt">Draw an arrow <b>→</b> in each dashed box. The arrow means <b>"is food for"</b>: '
-                f'a plant is food for an insect, and the insect is food for the mantis.</div>', "margin-top:13pt;flex:none")
+                f'<div style="font-size:10.5pt;margin-top:3pt">Draw an arrow <b>→</b> in each dashed box: a plant is food for an insect, '
+                f'and the insect is food for the mantis.</div>', "margin-top:13pt;flex:none")
     for s in EATERS:
         fact("eats", s)
     key = {"Who eats what": " · ".join(f"{en(s)}: " + ", ".join(dict(FOODS)[f].replace('&amp;', '&') for f in fact("eats", s)) for s in EATERS)
            + " · Bonus: flower → insect → orchid mantis"}
-    return page(titled("Who Eats What?", 2), "Tick every food each animal eats. Some animals eat more than one food!",
-                grid + bonus, 38), key
+    return mpage(38, 2, "Draw an arrow <b>→</b> from each food to every animal that eats it. The arrow means <b>\"is food for\"</b>.",
+                 scene + bonus), key
 
 
 # --- p39 Day or Night? -------------------------------------------------------------------------------
@@ -366,20 +538,39 @@ DAYNIGHT = ["sunda_slow_loris", "bornean_orangutan", "colugo", "siamang", "flyin
 
 
 def p39():
-    def opt(icon, word):
-        return (f'<div style="display:flex;flex-direction:column;align-items:center;border:2px solid {INK};border-radius:10pt;padding:3pt 6pt 1pt">'
-                f'<div style="width:11mm;height:11mm">{icon}</div><div style="font-size:10pt;font-weight:700">{word}</div></div>')
-    cards = "".join(f'<div class="box" style="padding:8pt;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:0">'
-                    f'{med(s, "37mm")}{name_tag(en(s), 12.5)}<div style="display:flex;gap:10pt">{opt(SUN, "DAY")}{opt(MOON, "NIGHT")}</div></div>'
-                    for s in DAYNIGHT)
-    grid = f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:10pt">{cards}</div>'
+    def panel(day):
+        W, H = 200, 620
+        trees = _crown(40, H - 150, 60, 40, 9, 16, 391 + day) + _crown(160, H - 170, 60, 40, 9, 16, 393 + day)
+        trunks = f'<path d="M34 {H} V{H - 120} M46 {H} V{H - 120} M154 {H} V{H - 140} M166 {H} V{H - 140}" stroke="{INK}" stroke-width="3" fill="none"/>'
+        if day:
+            sky = (f'<g transform="translate(60 70) scale(2.2)"><circle cx="0" cy="0" r="9" fill="{GOLD}" stroke="{INK}" stroke-width="1.6"/>'
+                   + "".join(f'<path d="M{12 * x:.1f} {12 * y:.1f} L{18 * x:.1f} {18 * y:.1f}" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
+                             for x, y in [(1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7)]) + '</g>'
+                   f'<path d="M110 170 q10 -26 34 -14 q16 -18 34 2 q20 0 16 20 Z" fill="#fff" stroke="{INK}" stroke-width="2.4"/>')
+            shade, word = "", "DAY"
+        else:
+            sky = (f'<path d="M150 46 A40 40 0 1 0 172 112 A32 32 0 1 1 150 46Z" fill="#fff" stroke="{INK}" stroke-width="2.6"/>'
+                   + "".join(f'<path d="M{x} {y} l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="#fff" stroke="{INK}" stroke-width="1.6"/>'
+                             for x, y in [(40, 60), (90, 120), (60, 200), (150, 230), (30, 300), (120, 330)]))
+            shade = "".join(f'<path d="M{x} 0 L{x - H} {H}" stroke="#C9C9C9" stroke-width="1.6"/>' for x in range(0, W + H, 22))
+            word = "NIGHT"
+        label = (f'<rect x="40" y="{H / 2 - 30}" width="120" height="60" rx="14" fill="#fff" stroke="{FOREST}" stroke-width="3"/>'
+                 f'<text x="100" y="{H / 2}" dy=".36em" text-anchor="middle" font-family="\'Baloo 2\'" font-weight="800" font-size="34" fill="{FOREST}">{word}</text>')
+        return (f'<svg viewBox="0 0 {W} {H}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block">'
+                f'<clipPath id="c39{day}"><rect width="{W}" height="{H}" rx="14"/></clipPath><g clip-path="url(#c39{day})">{shade}{sky}{trunks}{trees}</g>'
+                f'{label}<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="14" fill="none" stroke="{INK}" stroke-width="2.5"/></svg>')
+    rows = "".join(f'<div style="display:flex;align-items:center;gap:6pt;min-height:0">{DOT}{med(s, "19mm")}'
+                   f'<div style="flex:1;line-height:1.05">{name_tag(en(s), 11.5)}</div>{DOT}</div>' for s in DAYNIGHT)
+    mid = f'<div style="display:grid;grid-template-rows:repeat(8,minmax(0,1fr));gap:3pt;min-height:0">{rows}</div>'
+    scene = (f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 64mm 1fr;gap:9pt">'
+             f'<div style="min-height:0">{panel(1)}</div>{mid}<div style="min-height:0">{panel(0)}</div></div>')
     bonus = box(f"{level(3)} Bonus", f'<div style="display:flex;align-items:flex-end;gap:8pt;font-size:13pt">Look at the night animals. '
-                f'Many night animals have very big <div style="flex:1;border-bottom:1.6px solid {INK};height:20pt"></div>.</div>', "margin-top:13pt;flex:none")
+                f'Many night animals have very big <div style="flex:1;border-bottom:1.6px solid {INK};height:20pt"></div>.</div>', "margin-top:12pt;flex:none")
     day = [en(s) for s in DAYNIGHT if fact("active", s) == "day"]
     night = [en(s) for s in DAYNIGHT if fact("active", s) == "night"]
     key = {"Day or night": "DAY: " + ", ".join(day) + " · NIGHT: " + ", ".join(night) + " · Bonus: eyes"}
-    return page(titled("Day or Night?", 2), "Is each animal awake in the <b>day</b> or at <b>night</b>? Circle the sun or the moon.",
-                grid + bonus, 39), key
+    return mpage(39, 2, "Some animals work the day shift, some the night shift. Draw a line from each animal to <b>DAY</b> or <b>NIGHT</b>.",
+                 scene + bonus), key
 
 
 # --- p40 Dot-to-dot ------------------------------------------------------------------------------------
@@ -412,12 +603,23 @@ def dot_svg(slug, solved=False):
 
 def p40():
     s = "rajah_brookes_birdwing"
-    body = (f'<div style="height:118mm;flex:none">{dot_svg(s)}</div>'
-            + box(f"{level(1)} Draw a flower", '<div style="font-size:12.5pt">This butterfly drinks sweet <b>nectar</b> from flowers. '
-                  'Draw a big flower for it in this space!</div>', "flex:1;margin:4pt 0 12pt")
-            + tapi_says(f"This is <b>Rajah Brooke's birdwing</b>, Malaysia's national butterfly. When you finish, colour it in! "
-                        f"Its real colours are on page {PAGE_OF[s]}."))
-    return page(titled("Dot-to-Dot Butterfly", 2), "Join the dots from 1 to 30, then back to 1.", body, 40), {"dots": dot_svg(s, True)}
+    stems = "".join(f'<path d="M{x} 250 C{x - 8} 200 {x + 8} 150 {x} {90 + (i % 2) * 30}" stroke="{INK}" stroke-width="3.4" fill="none"/>'
+                    + _leaf(x, 200 - (i % 2) * 20, 44, -30 if i % 2 else 210)
+                    for i, x in enumerate((70, 200, 330)))
+    garden = (f'<div style="display:flex;gap:10pt;align-items:stretch;flex:1;min-height:0">'
+              f'<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet" style="flex:1.3;height:100%;display:block">'
+              f'<path d="M0 250 H400" stroke="{INK}" stroke-width="3"/>{stems}</svg>'
+              f'<div style="flex:1;font-size:12pt;line-height:1.5"><b>1.</b> Draw a round middle on top of each stem.<br>'
+              f'<b>2.</b> Add five petals around it.<br><b>3.</b> Colour your flowers.</div></div>')
+    body = (f'<div style="height:112mm;flex:none">{dot_svg(s)}</div>'
+            + box(f"{level(1)} Grow a garden for it", f'<div style="font-size:12pt;margin-bottom:4pt">This butterfly drinks sweet <b>nectar</b> from flowers.</div>{garden}',
+                  "flex:1;margin:4pt 0 0;display:flex;flex-direction:column")
+            + box("Who is it?", f'<div style="display:flex;align-items:flex-end;gap:8pt;font-size:12.5pt">Hint: it is Malaysia\'s national butterfly. Its name: '
+                  f'<div style="flex:1;border-bottom:1.6px solid {INK};height:20pt"></div></div>'
+                  f'<div style="font-size:10.5pt;margin-top:3pt">Check on page 48, then colour it with its real colours from page {PAGE_OF[s]}.</div>',
+                  "flex:none;margin-top:13pt"))
+    return (mpage(40, 2, "Someone is hiding in the mist. Join the dots from 1 to 30, then back to 1, to find out!", body),
+            {"dots": dot_svg(s, True), "name": en(s)})
 
 
 # --- p41 Draw the other half --------------------------------------------------------------------------
@@ -432,18 +634,25 @@ def half_panel(slug, grid_cols, h_mm):
         grid = "".join(f'<path d="M{i * cell:.1f} 0 V{rows * cell:.1f}" stroke="#9A9A9A" stroke-width="2" stroke-dasharray="7 6"/>' for i in range(grid_cols + 1))
         grid += "".join(f'<path d="M0 {j * cell:.1f} H{W}" stroke="#9A9A9A" stroke-width="2" stroke-dasharray="7 6"/>' for j in range(rows + 1))
     H = rows * cell if grid_cols else h
-    mid = f'<path d="M{w} -10 V{H + 10:.0f}" stroke="{FOREST}" stroke-width="4"/>'
-    return (f'<div style="height:{h_mm}mm;display:flex;justify-content:center"><svg viewBox="-4 -12 {W + 8} {H + 24:.0f}" height="100%" style="display:block">'
-            f'<image href="{img("half_" + slug)}" x="0" y="{(H - h) / 2:.1f}" width="{w}" height="{h}"/>{grid}{mid}</svg></div>')
+    rnd = random.Random(slug)
+    tear = f"M{w} -30 " + " ".join(f"L{w + rnd.uniform(-12, 12):.0f} {y:.0f}" for y in range(-10, int(H) + 30, 26))
+    frame = f'<rect x="-30" y="-30" width="{W + 60}" height="{H + 60:.0f}" fill="none" stroke="{INK}" stroke-width="4"/>'
+    corners = "".join(f'<path d="M{x} {y} l{40 * sx} 0 l{-40 * sx} {40 * sy}Z" fill="{GOLD}" stroke="{INK}" stroke-width="2.4"/>'
+                      for x, y, sx, sy in [(-30, -30, 1, 1), (W + 30, -30, -1, 1), (-30, H + 30, 1, -1), (W + 30, H + 30, -1, -1)])
+    return (f'<div style="height:{h_mm}mm;display:flex;justify-content:center"><svg viewBox="-36 -36 {W + 72} {H + 72:.0f}" height="100%" style="display:block">'
+            f'<image href="{img("half_" + slug)}" x="0" y="{(H - h) / 2:.1f}" width="{w}" height="{h}"/>{grid}{frame}{corners}'
+            f'<path d="{tear}" fill="none" stroke="{FOREST}" stroke-width="5" stroke-linejoin="round"/></svg></div>')
 
 
 def p41():
-    body = (box(f"{level(2)} Atlas moth: use the squares to help you", half_panel("atlas_moth", 12, 98), "flex:none")
-            + box(f"{level(3)} Rajah Brooke's birdwing: no squares this time!", half_panel("rajah_brookes_birdwing", 0, 86), "flex:none;margin-top:14pt")
-            + f'<p class="txt" style="margin-top:10pt">Moths and butterflies are <b>symmetrical</b>: the left wings and the right wings match, like a mirror.</p>')
+    body = (box(f"{level(2)} Photo 1: atlas moth. Use the squares to help you", half_panel("atlas_moth", 12, 82)
+                + '<div style="font-size:11pt;margin-top:3pt">Look closely at the shapes on the wing tip.</div>', "flex:none")
+            + box(f"{level(3)} Photo 2: Rajah Brooke's birdwing. No squares this time!", half_panel("rajah_brookes_birdwing", 0, 70)
+                  + '<div style="font-size:11pt;margin-top:3pt">Count the tooth-shaped bands, then draw the same number.</div>', "flex:none;margin-top:14pt")
+            + f'<p class="txt" style="margin-top:8pt">Moths and butterflies are <b>symmetrical</b>: the left wings and the right wings match, like a mirror.</p>')
     key = {"Other half": f"Drawings will differ. Compare with the atlas moth on page {PAGE_OF['atlas_moth']} "
                          f"and the birdwing on page {PAGE_OF['rajah_brookes_birdwing']}."}
-    return page("Draw the Other Half", "Copy the wing on the left to draw the matching wing on the right.", body, 41), key
+    return mpage(41, 0, "Oh no! The ranger's photos are torn. Draw the missing half of each wing.", body), key
 
 
 # --- p42 Rainforest layers ------------------------------------------------------------------------------
@@ -543,8 +752,7 @@ def p42():
     lay = {s: fact("layer", s) for s in LAYER_ANIMALS + ["sun_bear"]}
     key = {"Layers": " · ".join(f"{en(s)} {('C or D' if v == 'CD' else v)}" for s, v in lay.items() if s != "sun_bear")
            + " · Bonus: sun bear A and C"}
-    return page(titled("Who Lives Where?", 3),
-                "A rainforest has layers, like a tall building. Write the letter of the place where each animal spends most of its time.", body, 42), key
+    return mpage(42, 3, "Every animal needs a home! Write the letter of the place where each animal spends most of its time.", body), key
 
 
 # --- p43 Word search -------------------------------------------------------------------------------------
@@ -613,17 +821,23 @@ def words_svg(size, solved=False):
             f'<rect x="1" y="1" width="{size - 2}" height="{size - 2}" rx="12" fill="#fff" stroke="{INK}" stroke-width="2.5"/>{hl}{txt}</svg>')
 
 
+WORD_PIC = {"ORANGUTAN": "bornean_orangutan", "HORNBILL": "rhinoceros_hornbill", "PANGOLIN": "sunda_pangolin", "TARSIER": "western_tarsier",
+            "GIBBON": "white_handed_gibbon", "SIAMANG": "siamang", "COLUGO": "colugo", "PYTHON": "reticulated_python", "TAPIR": "malayan_tapir",
+            "TIGER": "malayan_tiger", "KANCIL": "lesser_mouse_deer", "GAJAH": "asian_elephant"}
+
+
 def p43():
     def words(ws):
-        return "".join(f'<div style="display:flex;align-items:center;gap:5pt;font-size:12pt;margin:2pt 0"><div class="tick" style="width:14pt;height:14pt"></div>{w}</div>' for w in ws)
+        return "".join(f'<div style="display:flex;align-items:center;gap:5pt;font-size:12pt;margin:2pt 0">{med(WORD_PIC[w], "11mm")}'
+                       f'<div class="tick" style="width:13pt;height:13pt"></div>{w}</div>' for w in ws)
     def head(t, n):
-        return f'<div style="font-family:\'Baloo 2\';font-weight:800;color:{FOREST};font-size:13pt;margin:6pt 0 2pt">{t}</div>{level(n)}'
+        return f'<div style="font-family:\'Baloo 2\';font-weight:800;color:{FOREST};font-size:13pt;margin:5pt 0 1pt">{t}</div>{level(n)}'
     side = box("Find these words", head("Across →", 2) + words(WS_ACROSS) + head("Down ↓", 2) + words(WS_DOWN) + head("Malay words (slanting)", 3)
                + words(WS_DIAG) + '<div style="font-size:10pt;line-height:1.25;margin-top:3pt">Kancil = mouse-deer<br>Gajah = elephant</div>',
-               "width:47mm;flex:none")
+               "width:56mm;flex:none")
     grid = f'<div style="flex:1;min-width:0;display:flex;align-items:center;justify-content:center"><div style="width:100%;aspect-ratio:1">{words_svg(600)}</div></div>'
     body = f'<div style="flex:1;min-height:0;display:flex;gap:11pt;align-items:center">{side}{grid}</div>'
-    return page("Rainforest Word Search", "Find the animal names. Tick each word when you find it.", body, 43), {"words": words_svg(600, True)}
+    return mpage(43, 0, "The ranger lost the animal name tags in this grid! Find each name and tick it.", body), {"words": words_svg(600, True)}
 
 
 # --- p45 Record breakers -----------------------------------------------------------------------------------
@@ -633,21 +847,31 @@ RECORDS = [("reticulated_python", ["water_monitor", "flying_dragon"]), ("gaur", 
            ("atlas_moth", ["orchid_mantis", "blue_crowned_hanging_parrot"]), ("asian_elephant", ["malayan_tapir", "gaur"])]
 
 
+def record_icon(text):
+    t = text.lower()
+    k = f'fill="#fff" stroke="{INK}" stroke-width="3"'
+    if "longest" in t:
+        s = f'<rect x="4" y="20" width="52" height="20" rx="3" {k}/>' + "".join(f'<path d="M{x} 20 v{8 if i % 2 else 12}" stroke="{INK}" stroke-width="2.4"/>' for i, x in enumerate(range(10, 54, 7)))
+    elif "smallest" in t:
+        s = f'<circle cx="24" cy="24" r="15" {k}/><path d="M35 35 L52 52" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
+    else:
+        s = (f'<path d="M12 50 L18 22 H42 L48 50Z" {k}/><circle cx="30" cy="15" r="6" {k}/>'
+             f'<text x="30" y="44" text-anchor="middle" font-family="\'Baloo 2\'" font-weight="800" font-size="14">BIG</text>')
+    return f'<svg viewBox="0 0 60 60" style="width:12mm;height:12mm;flex:none;display:block">{s}</svg>'
+
+
 def p45():
-    rnd = random.Random(45)
-    cards, key = "", []
-    for i, (champ, others) in enumerate(RECORDS, 1):
-        assert champ not in others and len(set(others)) == 2
-        three = [champ] + others
-        rnd.shuffle(three)
-        key.append(f"{i}. {en(champ)} (p{PAGE_OF[champ]})")
-        cards += (f'<div class="box" style="padding:7pt 8pt;background:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:0">'
-                  f'<div style="display:flex;gap:6pt;align-items:flex-start"><div class="num">{i}</div>'
-                  f'<div style="font-family:\'Baloo 2\';font-weight:700;font-size:12.5pt;line-height:1.1">{E(fact("record", champ))}</div></div>'
-                  f'<div style="display:flex;justify-content:space-around">' + "".join(med(s, "27mm") for s in three) + '</div></div>')
-    grid = f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:9pt">{cards}</div>'
-    body = grid + tapi_says("Not sure? Each champion's Wild Facts are on its animal page.")
-    return page(titled("Record Breakers of Malaysia", 3), "Read each record. Circle the animal that holds it.", body, 45), {"Records": " · ".join(key)}
+    champs = [c for c, _ in RECORDS]
+    assert len(set(champs)) == len(champs)
+    left = [(c, f'<div style="display:flex;align-items:center;gap:6pt;width:74mm;border:2px solid {GOLD};border-radius:6pt 20pt 20pt 6pt;'
+                f'padding:2pt 8pt 2pt 4pt;background:#fff">{record_icon(fact("record", c))}'
+                f'<div style="font-family:\'Baloo 2\';font-weight:700;font-size:11.5pt;line-height:1.08">{E(fact("record", c))}</div></div>') for c in champs]
+    right = [(c, f'<div style="display:flex;align-items:center;gap:6pt">{med(c, "19mm")}{name_tag(en(c), 11)}</div>') for c in champs]
+    rows, k = match_rows(left, right, seed=45)
+    body = box(f"{level(3)} Draw a line from each record to its champion", rows, "flex:1;display:flex;flex-direction:column")
+    body += tapi_says("Not sure? Each champion's Wild Facts are on its animal page.")
+    key = {"Records": " · ".join(f"{n}–{l} {en(champs[n - 1])} (p{PAGE_OF[champs[n - 1]]})" for n, l in k.items())}
+    return mpage(45, 0, "Every champion gets a ribbon. Match each record to the animal that holds it.", body), key
 
 
 # --- p48 Answer key -----------------------------------------------------------------------------------------
@@ -664,12 +888,12 @@ def p48(keys):
             + text(36, "Count", [k[36]["Count"]]) + text(38, "Who eats what", k[38]["Who eats what"].split(" · "))
             + text(39, "Day or night", k[39]["Day or night"].split(" · ")) + text(42, "Layers", [k[42]["Layers"]])
             + text(45, "Record breakers", k[45]["Records"].split(" · ")) + text(41, "Other half", [k[41]["Other half"]]))
-    right = (pic_box(37, "Maze", k[37]["maze"], "46mm") + pic_box(44, "Maze", k[44]["maze"], "52mm")
-             + pic_box(43, "Word search", k[43]["words"], "56mm") + pic_box(40, "Dot-to-dot", k[40]["dots"], "36mm").replace("aspect-ratio:1", "aspect-ratio:1.6"))
+    right = (pic_box(37, "Maze · " + k[37]["ants"], k[37]["maze"], "46mm") + pic_box(44, "Maze", k[44]["maze"], "52mm")
+             + pic_box(43, "Word search", k[43]["words"], "56mm") + pic_box(40, "Dot-to-dot · " + k[40]["name"], k[40]["dots"], "36mm").replace("aspect-ratio:1", "aspect-ratio:1.6"))
     body = (f'<div style="flex:1;min-height:0;display:flex;gap:11pt">'
             f'<div style="flex:1.25;min-width:0;display:flex;flex-direction:column;gap:12pt">{left}</div>'
             f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12pt">{right}</div></div>')
-    return page("Answer Key", "", body, 48)
+    return page("Ranger's Notebook: Answers", "", body, 48)
 
 
 def build(passport, certificate):

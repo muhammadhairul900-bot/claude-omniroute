@@ -92,14 +92,14 @@ def p3():
              ("Look", "at <b>Real Colours</b> for colours to try."),
              ("Find", "the <b>Where I live</b> map to see where the animal lives in Malaysia."),
              ("Trace", "the animal's name on the dotted letters."),
-             ("Stamp", f"your Rainforest Passport on page 46 after every animal.")]
+             ("Stamp", f"your Ranger Passport on page 46 after every animal.")]
     rows = "".join(f'<div style="display:flex;gap:14pt;align-items:center;flex:1"><div class="num" style="width:30pt;height:30pt;font-size:16pt">{i}</div>'
                    f'<div style="font-size:17pt"><b style="font-family:\'Baloo 2\';color:{FOREST}">{a}</b> {b}</div></div>'
                    for i, (a, b) in enumerate(steps, 1))
     grown = """<ul style="list-style:none;font-size:11.2pt;line-height:1.4">
 <li>• <b>Printing:</b> use the A4 file for A4 paper or the US Letter file for Letter paper. Print at 100% / "Actual size", not "Fit". Pages 1 and 50 are covers: skip them to save ink.</li>
 <li>• <b>Wildlife safety:</b> the Kind Explorer Tips teach children to watch wild animals from a distance and never touch or feed them.</li>
-<li>• <b>Activities:</b> pages 35–45. Leaves show the level: 1 leaf ages 4–6, 2 leaves ages 6–8, 3 leaves ages 8–10. On food pages, an arrow → means "is food for". Passport page 46, certificate page 47, answers page 48.</li>
+<li>• <b>Activities:</b> pages 35–45 are the 11 stops of <b>Tapi's Ranger Trail</b>. Leaves show three trails: 1 leaf <b>Sprout</b> (about ages 4–6), 2 leaves <b>Explorer</b> (6–8), 3 leaves <b>Ranger</b> (8–10). Let children choose any trail. Each page ends with a Grown-up tip. On food pages, an arrow → means "is food for". Passport page 46, certificate page 47, answers page 48.</li>
 <li>• <b>Facts:</b> every Wild Fact has a numbered source (for example 5a = page 5, fact a). The list is on page 49.</li>
 <li>• <b>Licence:</b> print as many copies as you need for your own family or one classroom.</li></ul>"""
     body = (f'<div style="flex:1;display:flex;flex-direction:column;padding:8pt 0 18pt">{rows}</div>'
@@ -150,12 +150,25 @@ def p4():
 # --- Activities --------------------------------------------------------------
 # --- Ranger Trail rewards: passport (46) and certificate (47). Activities 35-45 + key 48 are in activities.py.
 def passport():
+    perf = "".join(f'<circle cx="{x}" cy="{y}" r="3.2" fill="#fff" stroke="{FOREST}" stroke-width="1.4"/>'
+                   for x in range(6, 100, 11) for y in (4, 96))
+    perf += "".join(f'<circle cx="{x}" cy="{y}" r="3.2" fill="#fff" stroke="{FOREST}" stroke-width="1.4"/>'
+                    for y in range(15, 90, 11) for x in (4, 96))
+    stamp = (f'<svg viewBox="0 0 100 100" style="width:21mm;height:21mm;display:block"><rect x="4" y="4" width="92" height="92" fill="#fff" '
+             f'stroke="{FOREST}" stroke-width="2"/>{perf}<rect x="14" y="14" width="72" height="72" fill="none" stroke="#BDBDBD" '
+             f'stroke-width="1.5" stroke-dasharray="4 4"/></svg>')
     cells = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding-top:2pt">'
-                    f'<div style="width:20mm;height:20mm;border-radius:50%;border:2px dashed {FOREST};background:#fff"></div>'
-                    f'<div style="font-family:\'Baloo 2\';font-weight:700;font-size:9.5pt;margin-top:2pt;line-height:1;height:2em;display:flex;align-items:flex-start">{E(a["en"])}</div>'
+                    f'{stamp}<div style="font-family:\'Baloo 2\';font-weight:700;font-size:9.5pt;margin-top:2pt;line-height:1;height:2em;'
+                    f'display:flex;align-items:flex-start">{E(a["en"])}</div>'
                     f'<div style="font-size:8pt;color:{SOFT}">page {a["n"] + 4}</div></div>' for a in ANIMALS)
-    body = f'<div style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(6,1fr);gap:3pt">{cells}</div>'
-    return page("My Rainforest Passport", "Finished an animal page? Draw a stamp or a tick in its circle!", body, 46)
+    cover = (f'<div style="display:flex;align-items:center;justify-content:space-between;border:2px solid {FOREST};border-radius:12pt;'
+             f'padding:4pt 12pt;margin-bottom:6pt;flex:none">'
+             f'<div><div style="font-family:\'Baloo 2\';font-weight:800;font-size:15pt;color:{FOREST};line-height:1">RANGER PASSPORT</div>'
+             f'<div style="font-size:10pt">Republic of the Rainforest</div></div>'
+             f'<div style="display:flex;align-items:flex-end;gap:6pt;font-size:11pt">Ranger name:'
+             f'<div style="width:58mm;border-bottom:1.6px solid {INK};height:16pt"></div></div></div>')
+    body = cover + f'<div style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(6,1fr);gap:3pt">{cells}</div>'
+    return page("My Ranger Passport", "Visited an animal page? Draw a little stamp of that animal in its frame, in any order you like!", body, 46)
 
 
 PROMISES = ["I will never buy anything made from wild animals.", "I will never feed wild animals or monkeys.",
@@ -179,10 +192,10 @@ def certificate():
 <text x="400" y="265" text-anchor="middle" font-family="'Baloo 2'" font-weight="700" font-size="32" fill="{INK}">Junior Rainforest Ranger</text>
 <text x="400" y="330" text-anchor="middle" font-family="Andika" font-size="25">This certifies that</text>
 <line x1="150" y1="400" x2="650" y2="400" stroke="{INK}" stroke-width="2.5"/>
-<text x="400" y="445" text-anchor="middle" font-family="Andika" font-size="23">has met all 30 rainforest animals of Malaysia,</text>
-<text x="400" y="477" text-anchor="middle" font-family="Andika" font-size="23">finished the Ranger Trail and makes these promises:</text>
+<text x="400" y="445" text-anchor="middle" font-family="Andika" font-size="23">for exploring the rainforest and meeting its 30 animals,</text>
+<text x="400" y="477" text-anchor="middle" font-family="Andika" font-size="23">for walking Tapi's Ranger Trail, and for these promises:</text>
 {prom}
-<text x="400" y="628" text-anchor="middle" font-family="'Baloo 2'" font-weight="700" font-size="19" fill="{FOREST}">Ranger Trail: colour a leaf for each activity page you finish</text>
+<text x="400" y="628" text-anchor="middle" font-family="'Baloo 2'" font-weight="700" font-size="19" fill="{FOREST}">Ranger Trail: colour a leaf for each stop you visited</text>
 {trail}
 <line x1="180" y1="790" x2="380" y2="790" stroke="{INK}" stroke-width="2"/><text x="280" y="820" text-anchor="middle" font-family="Andika" font-size="20">Date</text>
 <line x1="420" y1="790" x2="620" y2="790" stroke="{INK}" stroke-width="2"/><text x="520" y="820" text-anchor="middle" font-family="Andika" font-size="20">Parent / teacher</text>
