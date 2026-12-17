@@ -589,7 +589,23 @@ def dot_svg(slug, solved=False):
         vx, vy = x - cx, y - cy
         L = (vx * vx + vy * vy) ** .5 or 1
         lx, ly = x + vx / L * W * .03, y + vy / L * W * .03
-        labels.append((lx, ly))
+        labels.append([lx, ly])
+    # 3.9: two numbers must never run together (22 and 23 read as "2322"): push close pairs apart sideways
+    gap = W * .05
+    for _ in range(20):
+        moved = False
+        for i in range(len(labels)):
+            for j in range(i + 1, len(labels)):
+                (ax, ay), (bx, by) = labels[i], labels[j]
+                if abs(ay - by) < W * .03 and abs(ax - bx) < gap:
+                    push = (gap - abs(ax - bx)) / 2 + 1
+                    sgn = 1 if (bx >= ax) else -1
+                    labels[i][0] -= sgn * push
+                    labels[j][0] += sgn * push
+                    moved = True
+        if not moved:
+            break
+    for i, ((x, y), (lx, ly)) in enumerate(zip(pts, labels)):
         out += (f'<circle cx="{x}" cy="{y}" r="{r * (1.6 if i == 0 else 1):.1f}" fill="{INK}"/>'
                 f'<text x="{lx:.1f}" y="{ly:.1f}" dy=".35em" text-anchor="middle" font-family="Andika" font-weight="700" font-size="{W * .026:.1f}">{i + 1}</text>')
     # every number must sit clear of the other dots (so a child never mistakes which dot it belongs to)
