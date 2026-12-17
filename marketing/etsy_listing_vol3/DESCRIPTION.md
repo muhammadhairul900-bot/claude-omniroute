@@ -24,7 +24,7 @@ From the Malayan tiger and the orangutan to the tiny western tarsier and Rajah B
 • 30 animal coloring pages, including Malayan Tiger, Malayan Tapir, Bornean Orangutan, Rhinoceros Hornbill, Sun Bear, Proboscis Monkey, Clouded Leopard, Sunda Pangolin, Western Tarsier and Wallace's Flying Frog
 • On every animal page: Where I Live map, 3 Wild Facts, Real Colours, Kind Explorer Tip and Trace the name
 • Tapi's Ranger Trail: 11 activity pages with a counting scene, a pangolin maze, a food-chain match, day-and-night animals, a dot-to-dot, a forest-layers "find a home" page, a word search with picture clues and more
-• Three trail levels on every activity (Sprout, Explorer, Ranger), so brothers and sisters of different ages can share one book
+• Activities marked with 1, 2 or 3 leaves (Sprout, Explorer, Ranger), so children of different ages can pick their own level
 • Bonus: Ranger Passport with 30 stamp frames and a Junior Rainforest Ranger certificate
 • Answer key, a simple glossary and a list of sources
 
@@ -68,7 +68,7 @@ Little Blooms by Legacy 🌸
 - 30 haiwan, 50 halaman, A4 dan US Letter: `output/` dan senarai dalam `data/animals.py`.
 - 10 haiwan yang dinamakan dalam deskripsi semuanya ada dalam buku.
 - Ranger Trail 11 halaman (p35–45), pasport p46 (30 bingkai setem), sijil p47, kunci jawapan p48, glosari dan sumber p49: disahkan daripada teks halaman 3.
-- Tiga tahap Sprout / Explorer / Ranger: disebut di halaman 3.
+- Tahap Sprout / Explorer / Ranger: disebut di halaman 3. Setiap halaman aktiviti ada satu hingga dua tahap, bukan ketiga-tiganya.
 - Umur 4–8: sama dengan kulit depan. Lesen "own family or one classroom": sama dengan ayat di halaman 3.
 - Tiada kuiz dalam buku ini, jadi kuiz tidak disebut.
 - "Illustrations were made with the help of digital tools": Etsy mewajibkan pendedahan ini untuk gambar yang dibuat dengan AI.
