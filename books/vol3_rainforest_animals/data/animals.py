@@ -13,7 +13,7 @@ ANIMALS = [
         sci="Panthera tigris", range="peninsula",
         habitat="Lowland and hill forest", eats="Deer, wild pigs and other large animals", active="Mostly dawn, dusk and night",
         art="An adult Malayan tiger walking forward among big rainforest leaves, stripes drawn as clear closed shapes.",
-        colours=[("Orange", "#E07A2E"), ("Black stripes", "#1F1F1F"), ("White", "#F6F3EA"), ("Leaf green", "#5F8F3E")],
+        colours=[("Orange", "#E07A2E"), ("Black stripes", "#1F1F1F"), ("White", "#F6F3EA"), ("Amber eyes", "#D9A21B")],
     ),
     dict(
         n=2, slug="malayan_tapir", en="Malayan Tapir", ms="Tapir / Cipan / Tenuk",
@@ -37,7 +37,7 @@ ANIMALS = [
         sci="Pongo pygmaeus", range="borneo",
         habitat="Lowland rainforest and peat swamp", eats="Mostly fruit, also leaves and bark", active="Day",
         art="A mother orangutan hanging from a branch with one long arm, baby holding on to her chest.",
-        colours=[("Red-orange hair", "#A0462A"), ("Dark grey face", "#3E3532"), ("Branch brown", "#7A5A3A")],
+        colours=[("Red-orange hair", "#A0462A"), ("Dark grey face", "#3E3532")],
         verify=["Orangutans also live in Sumatra: say 'In Malaysia, only in Sabah and Sarawak'."],
     ),
     dict(
@@ -59,7 +59,7 @@ ANIMALS = [
         sci="Elephas maximus", range="pen_sabah",
         habitat="Forest and forest edge", eats="Grass, leaves, bark and fruit", active="Day and night",
         art="A mother Asian elephant and calf walking through forest, small rounded ears.",
-        colours=[("Grey", "#7E7B76"), ("Pink freckles", "#D9A898"), ("Grass green", "#7FA34A")],
+        colours=[("Grey", "#7E7B76"), ("Pink freckles", "#D9A898")],
         verify=["In Borneo, only north-east Sabah."],
     ),
     dict(

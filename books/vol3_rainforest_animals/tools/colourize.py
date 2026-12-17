@@ -214,6 +214,14 @@ def colourize(name, assign, palette):
         near = gap & (ndi.distance_transform_edt(~filled) <= CLOSE[name] + 1)
         rgb[near] = rgb[iy[near], ix[near]]
     rgb[ink] = (27, 27, 27)
+    for cname, (x0, y0, x1, y1), keepout in assign.get("fill_in", []):   # 3.8: white gaps inside an animal part (a head open at the neck)
+        c = tuple(int((palette.get(cname) or EXTRA[cname])[i:i + 2], 16) for i in (1, 3, 5))
+        sub = rgb[y0:y1, x0:x1]
+        m = np.all(sub == c, axis=2) | ink[y0:y1, x0:x1]
+        holes = ndi.binary_fill_holes(ndi.binary_closing(m, iterations=2)) & ~ink[y0:y1, x0:x1] & np.all(sub >= 250, axis=2)
+        for a0, b0, a1, b1 in keepout:
+            holes[max(b0 - y0, 0):max(b1 - y0, 0), max(a0 - x0, 0):max(a1 - x0, 0)] = False
+        sub[holes] = c
     if assign.get("animal_only", True):        # 3.7: keep the animal only; plants, branches and rocks go
         hx = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
         drop = {"leaf", "leaf2", "wood", "rafflesia", "stem", "bark"} | set(assign.get("drop", ()))
@@ -261,10 +269,21 @@ def colourize(name, assign, palette):
             a[np.isin(labc, small)] = 255
             img = Image.fromarray(a)
             img = img.crop(Image.fromarray(~(np.all(a >= 250, axis=2)) * np.uint8(255)).getbbox())
-    if assign.get("erase_out"):                # boxes in the cropped picture's own pixels
+    if assign.get("erase_out") or assign.get("patch_out"):   # boxes / polygons in the cropped picture's own pixels
         a = np.array(img)
-        for x0, y0, x1, y1 in assign["erase_out"]:
+        for x0, y0, x1, y1 in assign.get("erase_out", []):
             a[y0:y1, x0:x1] = 255
+        for pts, cname, *edges in assign.get("patch_out", []):   # 3.8: close a gap left where a branch crossed (paper pixels only)
+            c = tuple(int((palette.get(cname) or EXTRA[cname])[i:i + 2], 16) for i in (1, 3, 5))
+            mk = Image.new("L", img.size, 0)
+            ImageDraw.Draw(mk).polygon(pts, fill=255)
+            sel = (np.array(mk) > 0) & np.all(a >= 250, axis=2)
+            a[sel] = c
+            if edges:                              # outline the new edges in ink
+                im2 = Image.fromarray(a)
+                for e in edges[0]:
+                    ImageDraw.Draw(im2).line(e, fill=(27, 27, 27), width=5, joint="curve")
+                a = np.array(im2)
         img = Image.fromarray(a)
         bb = Image.fromarray(~(np.all(a == 255, axis=2)) * np.uint8(255)).getbbox()
         img = img.crop(bb)
