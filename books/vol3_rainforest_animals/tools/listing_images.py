@@ -63,6 +63,18 @@ class C:
         self.im.paste(img, (x, y), g)
         return img.size
 
+    def badge(self, img, cx, cy, r, ring=None):
+        """Coloured animal inside a white circle: its white paper blends in, so no cut-out halo."""
+        ring = ring or GOLD
+        self.d.ellipse((cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14), fill=ring)
+        self.d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255))
+        box = int(r * 1.62)
+        img = img.copy(); img.thumbnail((box, box), Image.LANCZOS)
+        x0, y0 = cx - img.width // 2, cy - img.height // 2
+        m = Image.new("L", img.size, 0)
+        ImageDraw.Draw(m).ellipse((cx - r - x0, cy - r - y0, cx + r - x0, cy + r - y0), fill=255)
+        self.im.paste(img, (x0, y0), m)
+
     def chip(self, x, y, s, fill=FOREST, fg=(255, 255, 255), size=52):
         w = F(HEAD, size).getlength(s) + 90
         self.d.rounded_rectangle((x, y, x + w, y + size * 2), size, fill=fill)
@@ -92,8 +104,11 @@ def img01():
     x = 145
     for s in ("Ages 4–8", "50 pages", "A4 + US Letter"):
         x += c.chip(x, y + 60, s, GOLD, FOREST) + 30
-    for k, s in enumerate(("malayan_tiger", "bornean_orangutan", "rhinoceros_hornbill")):
-        c.cut(colour(s), 150 + k * 470, 1500, 520)
+    for k, (s, name) in enumerate((("malayan_tiger", "Malayan Tiger"), ("bornean_orangutan", "Orangutan"),
+                                    ("rhinoceros_hornbill", "Hornbill"))):
+        cx = 360 + k * 480
+        c.badge(colour(s), cx, 1640, 200)
+        c.text((cx, 1900), name, HEAD, 54, (255, 255, 255), "ma")
     c.save("01_cover.jpg")
 
 
