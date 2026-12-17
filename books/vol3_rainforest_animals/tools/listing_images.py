@@ -124,7 +124,7 @@ def img02():
 
 def img03():
     c = C(); frame(c, "WHAT'S INSIDE", "30 real Malaysian animals", 3)
-    for k, n in enumerate((7, 9, 13, 16, 17, 22, 25, 33)):
+    for k, n in enumerate((7, 8, 9, 16, 17, 20, 25, 33)):
         c.paste(page(n), 170 + (k % 4) * 680, 380 + (k // 4) * 900, h=820, border=4)
     c.save("03_whats_inside.jpg")
 
@@ -189,8 +189,10 @@ def img07():
         c.d.line((170, y + 170, 1750, y + 170), fill=(220, 210, 180), width=4)
         c.text((170, y + 50), a, HEAD, 64, FOREST)
         c.text((820, y + 62), b, BODY, 56, INK)
-    c.paste(page(1), 1950, 380, h=1240, border=0, angle=4)
-    c.paste(page(50), 2150, 1180, h=820, border=0, angle=-5)
+    for k, (n, t) in enumerate(((1, "Front cover"), (50, "Back cover"))):
+        x = 1820 + k * 545
+        c.paste(page(n), x, 560, h=740, border=4)
+        c.text((x + 740 * 0.707 / 2, 1350), t, HEAD, 50, FOREST, "ma")
     c.save("07_product_details.jpg")
 
 
@@ -202,12 +204,14 @@ def img08():
              ("3", "Print", "At 100% / Actual size, at home or a print shop."), ("4", "Explore!", "Print favourite pages again for siblings.")]
     for k, (n, t, s) in enumerate(steps):
         x = 170 + k * 680
-        c.d.rounded_rectangle((x, 700, x + 620, 1500), 50, fill=CREAM)
-        c.d.ellipse((x + 230, 760, x + 390, 920), fill=GOLD)
-        c.text((x + 310, 842), n, HEAD, 100, FOREST, "mm")
-        c.text((x + 310, 1010), t, HEAD, 80, FOREST, "mm")
-        c.para(x + 60, 1110, s, BODY, 50, INK, 500)
-    c.text((W / 2, 1720), "Digital product: nothing will be shipped.", BODY_B, 60, (235, 240, 230), "mm")
+        c.d.rounded_rectangle((x, 660, x + 620, 1300), 50, fill=CREAM)
+        c.d.ellipse((x + 230, 720, x + 390, 880), fill=GOLD)
+        c.text((x + 310, 802), n, HEAD, 100, FOREST, "mm")
+        c.text((x + 310, 970), t, HEAD, 80, FOREST, "mm")
+        c.para(x + 60, 1060, s, BODY, 50, INK, 500)
+    for k, s in enumerate(("malayan_tapir", "sun_bear", "sunda_pangolin", "rhinoceros_hornbill")):
+        c.badge(colour(s), 480 + k * 680, 1540, 150)
+    c.text((W / 2, 1830), "Digital product: nothing will be shipped.", BODY_B, 60, (235, 240, 230), "mm")
     c.text((W / 2, 2050), "Little Blooms by Legacy  ·  Colour · Learn · Explore", HEAD, 64, GOLD, "mm")
     c.save("08_digital_download.jpg")
 
