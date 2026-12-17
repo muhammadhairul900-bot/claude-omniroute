@@ -300,5 +300,7 @@ if __name__ == "__main__":
         from colour_map import COLOUR_MAP
         only = sys.argv[2:]
         for a in ANIMALS:
+            if (ROOT / f"art/colour_ai/{a['slug']}.png").exists():   # 3.9: a hand-picked Gemini picture wins
+                continue
             if a["slug"] in COLOUR_MAP and (not only or a["slug"] in only):
                 print(colourize(a["slug"], COLOUR_MAP[a["slug"]], dict(a["colours"])))
